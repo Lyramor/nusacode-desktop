@@ -19098,6 +19098,7 @@
   "a615ef88ebb1a9d0": "Inactivity does not settle threads with a pull request. Merge and close still do.",
   "2817cd8f9d90912d": "Text generation",
   "2853fd05d87932f7": "For thread titles and other generated text. Source control has its own setting. Text generators from Providers also appear here.",
+  "0f13621eae7d6f3b": "For thread titles and other generated text, written by NusaCode through NusaGate. Source control has its own setting.",
   "539e8eba01e1978b": "Reset text generation model to default",
   "05747a6c1e5a21d8": "Text generation model not saved",
   "cd3bbca43f9ed096": "The selected targets use different streaming modes.",

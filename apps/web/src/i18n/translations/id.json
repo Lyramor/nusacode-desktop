@@ -19202,6 +19202,7 @@
   "a615ef88ebb1a9d0": "Thread yang punya pull request tidak dituntaskan karena tidak aktif. Merge dan tutup tetap menuntaskannya.",
   "2817cd8f9d90912d": "Pembuatan teks",
   "2853fd05d87932f7": "Untuk judul thread dan teks lain yang dibuat otomatis. Source control punya pengaturannya sendiri. Pembuat teks dari Provider juga muncul di sini.",
+  "0f13621eae7d6f3b": "Untuk judul thread dan teks lain yang dibuat otomatis, ditulis oleh NusaCode lewat NusaGate. Source control punya pengaturannya sendiri.",
   "539e8eba01e1978b": "Reset model pembuat teks ke default",
   "05747a6c1e5a21d8": "Model pembuat teks tidak tersimpan",
   "cd3bbca43f9ed096": "Target yang dipilih memakai mode streaming yang berbeda.",

@@ -19321,6 +19321,7 @@
   "a615ef88ebb1a9d0": "La inactividad no resuelve los hilos con pull request. Fusionar y cerrar sí.",
   "2817cd8f9d90912d": "Generación de texto",
   "2853fd05d87932f7": "Para los títulos de hilos y otros textos generados. El control de versiones tiene su propio ajuste. Los generadores de texto de Proveedores también aparecen aquí.",
+  "0f13621eae7d6f3b": "For thread titles and other generated text, written by NusaCode through NusaGate. Source control has its own setting.",
   "539e8eba01e1978b": "Restablecer el modelo de generación de texto al valor predeterminado",
   "05747a6c1e5a21d8": "No se guardó el modelo de generación de texto",
   "cd3bbca43f9ed096": "Los destinos seleccionados usan modos de streaming distintos.",

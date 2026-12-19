@@ -19383,6 +19383,7 @@
   "a615ef88ebb1a9d0": "Inaktivität erledigt keine Threads mit Pull Request. Mergen und Schließen schon.",
   "2817cd8f9d90912d": "Textgenerierung",
   "2853fd05d87932f7": "Für Thread-Titel und andere generierte Texte. Die Versionskontrolle hat eine eigene Einstellung. Textgeneratoren aus „Anbieter“ erscheinen ebenfalls hier.",
+  "0f13621eae7d6f3b": "For thread titles and other generated text, written by NusaCode through NusaGate. Source control has its own setting.",
   "539e8eba01e1978b": "Modell für Textgenerierung auf Standard zurücksetzen",
   "05747a6c1e5a21d8": "Modell für Textgenerierung nicht gespeichert",
   "cd3bbca43f9ed096": "Die ausgewählten Ziele verwenden unterschiedliche Streaming-Modi.",
