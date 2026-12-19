@@ -4,6 +4,10 @@ T3 Code can run any coding agent from the official [ACP Registry](https://agentc
 
 T3 Code negotiates ACP v2 preview when supported and falls back to ACP v1 automatically. For `claude-agent-acp`, set `CLAUDE_AGENT_ACP_EXPERIMENTAL_V2=0` in the instance's environment overrides if you need ACP v1.
 
+## NusaCode
+
+NusaCode is the built-in agent and is set up on first start; other agents are hidden in this build. Sign in from its card in **Settings → Providers** with **Sign in with NusaGate**, or add `NUSAGATE_API_KEY` under the card's **Environment**. To run a different NusaCode engine, set `NUSACODE_DESKTOP_ENGINE` to a NusaCode checkout (or its `bin/nusacode.js`) before starting.
+
 ## Add an agent
 
 - **From the ACP Registry**: Open **Settings → Providers → Add provider → Show more**, search for an agent compatible with your server, click **Add**, and complete sign-in. Registry agents are third-party code—review an agent's source and license before adding it.

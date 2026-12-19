@@ -25,6 +25,7 @@ import {
   CommandId,
   AuthOrchestrationOperateScope,
   isManagedDriverAllowed,
+  PROVIDER_ADDING_OFFERED,
   ProviderDriverKind,
   ThreadId,
   withProviderUsageAccess,
@@ -605,7 +606,9 @@ function AgentsSection({
     setMoreOpen(true);
   }
   const showMore = moreOpen ?? false;
-  const acpAllowed = isManagedDriverAllowed(serverConfig?.managedPolicy, ACP_REGISTRY_DRIVER_KIND);
+  const acpAllowed =
+    PROVIDER_ADDING_OFFERED &&
+    isManagedDriverAllowed(serverConfig?.managedPolicy, ACP_REGISTRY_DRIVER_KIND);
   const settings = serverConfig?.settings;
   const stateOf = (provider: ServerProvider) => welcomeAgentState(provider, settings);
   const setupModeLocked = (provider: ServerProvider) =>
@@ -852,54 +855,56 @@ function AgentsSection({
               {note}
             </p>
           ))}
-          <Collapsible open={showMore} onOpenChange={setMoreOpen}>
-            <CollapsibleTrigger className="group flex min-h-10 w-full items-center gap-3 rounded-md text-left outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
-              <RowIcon>
-                <PlusIcon className="size-4" />
-              </RowIcon>
-              <span
-                className={cn(
-                  "text-sm group-hover:text-foreground",
-                  listsAgents ? "text-muted-foreground" : "text-foreground",
-                )}
-              >
-                {listsAgents ? gt`Add more agents` : gt`Set up an agent`}
-              </span>
-              {showMore ? null : <AgentLogoStack providers={available} acp={acpAllowed} />}
-              <ChevronDownIcon className="ml-auto size-4 text-muted-foreground group-data-panel-open:rotate-180" />
-            </CollapsibleTrigger>
-            <CollapsiblePanel>
-              <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
-                {available.map((provider) => (
-                  <AgentRow
-                    key={provider.instanceId}
-                    provider={provider}
-                    state={stateOf(provider)}
-                    compact
-                    action={actionFor(provider)}
-                  />
-                ))}
-              </div>
-              {acpAllowed ? (
-                <div className="flex min-h-9 items-center gap-3">
-                  <RowIcon>
-                    <ACPRegistryIcon className="size-4" />
-                  </RowIcon>
-                  <span className="min-w-0 flex-1 text-sm text-muted-foreground">
-                    <T>More agents in the ACP Registry</T>
-                  </span>
-                  <Button
-                    size="xs"
-                    variant="outline"
-                    disabled={!canManageProviders}
-                    onClick={() => setAddingProvider(true)}
-                  >
-                    <T>Browse</T>
-                  </Button>
+          {available.length > 0 || acpAllowed ? (
+            <Collapsible open={showMore} onOpenChange={setMoreOpen}>
+              <CollapsibleTrigger className="group flex min-h-10 w-full items-center gap-3 rounded-md text-left outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
+                <RowIcon>
+                  <PlusIcon className="size-4" />
+                </RowIcon>
+                <span
+                  className={cn(
+                    "text-sm group-hover:text-foreground",
+                    listsAgents ? "text-muted-foreground" : "text-foreground",
+                  )}
+                >
+                  {listsAgents ? gt`Add more agents` : gt`Set up an agent`}
+                </span>
+                {showMore ? null : <AgentLogoStack providers={available} acp={acpAllowed} />}
+                <ChevronDownIcon className="ml-auto size-4 text-muted-foreground group-data-panel-open:rotate-180" />
+              </CollapsibleTrigger>
+              <CollapsiblePanel>
+                <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
+                  {available.map((provider) => (
+                    <AgentRow
+                      key={provider.instanceId}
+                      provider={provider}
+                      state={stateOf(provider)}
+                      compact
+                      action={actionFor(provider)}
+                    />
+                  ))}
                 </div>
-              ) : null}
-            </CollapsiblePanel>
-          </Collapsible>
+                {acpAllowed ? (
+                  <div className="flex min-h-9 items-center gap-3">
+                    <RowIcon>
+                      <ACPRegistryIcon className="size-4" />
+                    </RowIcon>
+                    <span className="min-w-0 flex-1 text-sm text-muted-foreground">
+                      <T>More agents in the ACP Registry</T>
+                    </span>
+                    <Button
+                      size="xs"
+                      variant="outline"
+                      disabled={!canManageProviders}
+                      onClick={() => setAddingProvider(true)}
+                    >
+                      <T>Browse</T>
+                    </Button>
+                  </div>
+                ) : null}
+              </CollapsiblePanel>
+            </Collapsible>
+          ) : null}
           {isPrimary ? <CliPathSetup /> : null}
           {terminalSession !== null ? (
             <AgentInstallTerminal

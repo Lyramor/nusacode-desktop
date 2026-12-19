@@ -28,6 +28,11 @@ function settingsWith(overrides: Partial<ServerSettings>): ServerSettings {
 }
 
 describe("deriveProviderInstanceConfigMap", () => {
+  // A fresh install lists only NusaCode; an upstream merge must not bring the other agents back.
+  it("creates no default instance for drivers this build does not offer", () => {
+    expect(deriveProviderInstanceConfigMap(settingsWith({}))).toEqual({});
+  });
+
   it("turns a machine-disabled instance on when a project enables it", () => {
     const settings = settingsWith({
       providerInstances: {

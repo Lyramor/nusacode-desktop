@@ -232,12 +232,21 @@ vi.mock("@t3tools/client-runtime/state/runtime", () => ({
 const environmentId = EnvironmentId.make("environment-1");
 const IDLE_MS = 30_000;
 const DISMISSED_KEY = "t3code:github-star-prompt:dismissed";
+// The app ships with the prompt dismissed; these tests drive it as an upstream build would.
+const UNDISMISSED_CLIENT_SETTINGS = {
+  ...DEFAULT_CLIENT_SETTINGS,
+  githubStarPromptDismissed: false,
+};
+const UNDISMISSED_SERVER_SETTINGS = {
+  ...DEFAULT_SERVER_SETTINGS,
+  githubStarPromptDismissed: false,
+};
 
 function setEnvironment(id: EnvironmentId, state: Partial<MockEnvState> = {}) {
   const next: MockEnvState = {
     phase: "connected",
     generation: 1,
-    settings: DEFAULT_SERVER_SETTINGS,
+    settings: UNDISMISSED_SERVER_SETTINGS,
     scopes: [AuthOrchestrationReadScope, AuthSettingsWriteScope],
     ...registryState.envs.get(id),
     ...state,
@@ -279,7 +288,7 @@ function setup({
   alreadyStarred = false,
   clientHydrated = true,
   clientHydrateError = null as Error | null,
-  serverSettings = DEFAULT_SERVER_SETTINGS as ServerSettings | null,
+  serverSettings = UNDISMISSED_SERVER_SETTINGS as ServerSettings | null,
   localDismissed = false,
 } = {}) {
   vi.clearAllTimers();
@@ -318,7 +327,7 @@ function setup({
   registryState.envs.clear();
   setEnvironment(environmentId, { settings: serverSettings });
 
-  clientSettingsState.value = DEFAULT_CLIENT_SETTINGS;
+  clientSettingsState.value = UNDISMISSED_CLIENT_SETTINGS;
   clientSettingsState.hydrated = clientHydrated;
   clientSettingsState.hydrateError = clientHydrateError;
   clientSettingsState.listeners.clear();
@@ -389,7 +398,7 @@ describe("recordPromptSent", () => {
 
     // A reinstall or a new browser has empty client stores; the server still holds the dismissal.
     store.delete(DISMISSED_KEY);
-    clientSettingsState.value = DEFAULT_CLIENT_SETTINGS;
+    clientSettingsState.value = UNDISMISSED_CLIENT_SETTINGS;
     session = await startSession();
     for (let sent = 0; sent < 10; sent++) await session.send();
     expect(add).toHaveBeenCalledTimes(2);

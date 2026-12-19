@@ -158,7 +158,17 @@ it.effect("lists a server several agents share once, with each file", () =>
     Effect.scoped,
     Effect.provide(
       AgentMcpServers.layer.pipe(
-        Layer.provideMerge(ServerSettings.ServerSettingsService.layerTest()),
+        // Only the bundled agent has a default instance, so the two agents read are set up.
+        Layer.provideMerge(
+          ServerSettings.ServerSettingsService.layerTest({
+            providerInstances: {
+              [ProviderInstanceId.make("claudeAgent")]: {
+                driver: ProviderDriverKind.make("claudeAgent"),
+              },
+              [ProviderInstanceId.make("cursor")]: { driver: ProviderDriverKind.make("cursor") },
+            },
+          }),
+        ),
         Layer.provideMerge(NodeServices.layer),
       ),
     ),
