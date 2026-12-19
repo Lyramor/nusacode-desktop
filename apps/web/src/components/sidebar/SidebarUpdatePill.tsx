@@ -499,7 +499,7 @@ function SidebarUpdateControl() {
       rows={everything.rows}
       notes={
         manualVersion
-          ? [gt`Update T3 Code to ${{ version: manualVersion }} manually on this machine.`]
+          ? [gt`Update NusaCode to ${{ version: manualVersion }} manually on this machine.`]
           : []
       }
       restarts={everything.restarts}

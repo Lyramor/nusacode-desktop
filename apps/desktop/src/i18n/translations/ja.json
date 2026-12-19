@@ -1,6 +1,6 @@
 {
   "527b76c736c9b789": "NusaCode の起動に失敗しました",
-  "eb7a98801da6a8d7": "この T3 ホームは利用できません",
+  "b90e97d3bb8572ac": "この NusaCode ホームは利用できません",
   "a296e790f9a214aa": [["requestedApp"], " に切り替えますか？"],
   "0ce4afa127b42905": [
     "切り替えると ",
@@ -49,47 +49,43 @@
   "e343f96fe4a4f86a": "今回の起動では Windows バックエンドを使用し、次回アプリの起動時に WSL を再試行します。",
   "1d2cdba7f33a334f": "WSL バックエンドを起動できませんでした",
   "8c25821abbf6e36f": "NusaCode を開けるように Windows バックエンドに切り替えます。WSL ディストリビューションを修正したら、設定 > 共有とアクセスで WSL バックエンドを再度有効にしてください。",
-  "f2fcf18e12c0e62e": "バックグラウンドサービスなどの別の T3 Code サーバーがこのデータディレクトリを使用しているか、古いバックグラウンドサービスがこのディレクトリ用に設定されています。そのサーバーを停止するか、`t3 update` を試してください。古いランチャーが更新できない場合は、`t3 service uninstall` を実行し、必要に応じて最新の CLI から `t3 service install` で再インストールしてください。`t3` がない、または古い場合は `npx t3@latest` を使い、各コマンドにサービスの T3 ホームを指定した `--base-dir` を渡してください。その後、T3 Code を開き直してください。別の T3CODE_HOME を設定して、実行中のサーバーとペアリングすることもできます。",
-  "f0c0472d40ded9c8": [
-    "バックグラウンドサービスなどの別の T3 Code サーバーがこのデータディレクトリを使用しているか、古いバックグラウンドサービスがこのディレクトリ用に設定されています。そのサーバーを停止するか、`t3 update` を試してください。古いランチャーが更新できない場合は、`t3 service uninstall` を実行し、必要に応じて最新の CLI から `t3 service install` で再インストールしてください。`t3` がない、または古い場合は `npx t3@latest` を使い、各コマンドに `",
-    ["flag"],
-    "` を渡してください。その後、T3 Code を開き直してください。別の T3CODE_HOME を設定して、実行中のサーバーとペアリングすることもできます。"
+  "4298df09ab5153d4": "Another NusaCode server is using this data folder. Quit any other NusaCode app or server that uses it, then reopen NusaCode. You can also give this app its own folder with T3CODE_HOME.",
+  "f515f52249f609e1": [
+    "Another NusaCode server is using the data folder ",
+    ["folder"],
+    ". Quit any other NusaCode app or server that uses it, then reopen NusaCode. You can also give this app its own folder with T3CODE_HOME."
   ],
-  "da633553704329ef": [
-    "T3 Code のバックグラウンドサービスがこの T3 ホームを使用しています (PID ",
+  "51828d770cb76098": [
+    "A NusaCode background service is using this data folder (PID ",
     ["pid"],
-    "、ポート ",
+    ", port ",
     ["port"],
-    "、バージョン ",
+    ", version ",
     ["version"],
-    ")。`",
-    ["command"],
-    "` で停止し、T3 Code を開き直してください。別の T3CODE_HOME を設定して、実行中のサーバーとペアリングすることもできます。"
+    "). Stop that service, then reopen NusaCode. You can also give this app its own folder with T3CODE_HOME."
   ],
-  "8d2a42527fff502b": [
-    "T3 Code のバックグラウンドサービスがこの T3 ホームを使用しています (PID ",
+  "727066536876fc83": [
+    "A NusaCode background service is using this data folder (PID ",
     ["pid"],
-    "、ポート ",
+    ", port ",
     ["port"],
-    ")。`",
-    ["command"],
-    "` で停止し、T3 Code を開き直してください。別の T3CODE_HOME を設定して、実行中のサーバーとペアリングすることもできます。"
+    "). Stop that service, then reopen NusaCode. You can also give this app its own folder with T3CODE_HOME."
   ],
-  "57a607f86f2e172e": [
-    "別の T3 Code サーバー (`t3 serve` や SSH 経由で起動したものなど) がこの T3 ホームを使用しています (PID ",
+  "2c7d0f62db4e9a9c": [
+    "Another NusaCode server is using this data folder (PID ",
     ["pid"],
-    "、ポート ",
+    ", port ",
     ["port"],
-    "、バージョン ",
+    ", version ",
     ["version"],
-    ")。別のマシンの T3 Code アプリが SSH 経由で起動した場合、そのアプリが再起動します。そのアプリで SSH 環境を削除するか切断するか、アプリを終了してください。その後サーバーを停止し、T3 Code を開き直してください。別の T3CODE_HOME を設定して、実行中のサーバーとペアリングすることもできます。"
+    "). If a NusaCode app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen NusaCode. You can also give this app its own folder with T3CODE_HOME."
   ],
-  "ced465c680b76749": [
-    "別の T3 Code サーバー (`t3 serve` や SSH 経由で起動したものなど) がこの T3 ホームを使用しています (PID ",
+  "db520fdc15b86110": [
+    "Another NusaCode server is using this data folder (PID ",
     ["pid"],
-    "、ポート ",
+    ", port ",
     ["port"],
-    ")。別のマシンの T3 Code アプリが SSH 経由で起動した場合、そのアプリが再起動します。そのアプリで SSH 環境を削除するか切断するか、アプリを終了してください。その後サーバーを停止し、T3 Code を開き直してください。別の T3CODE_HOME を設定して、実行中のサーバーとペアリングすることもできます。"
+    "). If a NusaCode app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen NusaCode. You can also give this app its own folder with T3CODE_HOME."
   ],
   "8d0e24a49eef1cd1": "開発サーバーを確認してから、もう一度お試しください。",
   "84da4a267b180590": "このフォルダーに Web アプリをビルドしてください。index.html が現れるとウィンドウが再読み込みされます。",
@@ -225,8 +221,8 @@
   "d0e24bc088b596e9": "参照…",
   "823f1de841139edb": "信頼できるコードのみを使用してください。",
   "bcc8af7701664bbc": "このフロントエンドと今後の変更は、接続済みの環境にアクセスし、あなたの権限でコマンドを実行できます。",
-  "913be9aaf7c9ef7c": "ご自身の責任でご使用ください。T3 Tools の責任には制限があります。",
-  "5b9857a9cd0e7a6f": "利用規約",
+  "9b663e1ac0ed3a28": "Use at your own risk. This app comes with no warranty.",
+  "df881fa7016bc429": "License",
   "da5fddb339325f89": "カスタムフロントエンドガイド",
   "cb27bf7770f47446": "信頼して使用",
   "0b5b18ce5695dd0c": "フロントエンドサーバーの識別情報が変わりました",

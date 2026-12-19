@@ -23,10 +23,10 @@
   "ece7c59acc26a52f": "Menyelesaikan delta",
   "72ff7998c0bc5796": "Checkout file",
   "f999afca00c8768e": "Macet",
-  "1c0b60942485e277": [["organization"], " mengelola pembaruan T3 Code."],
-  "3790963245580be2": [
+  "491d6faa01ea2fe0": [["organization"], " mengelola pembaruan NusaCode."],
+  "37ee908ee79f5ba4": [
     ["organization"],
-    " mengelola pembaruan T3 Code. Hanya rilis stabil yang bisa diinstal."
+    " mengelola pembaruan NusaCode. Hanya rilis stabil yang bisa diinstal."
   ],
   "78f24f0bffc911e5": [["organization"], " membatasi thread ke Diawasi."],
   "3d01047596ba4f86": [["organization"], " membatasi thread ke Terima edit otomatis."],
@@ -54,12 +54,12 @@
     ["organization"],
     " tidak mengizinkan perintah tata letak worktree proyek."
   ],
-  "b13dfb8a465528df": [
+  "95362243eb3667fa": [
     "Siapkan konteks selagi agent bekerja dengan ",
     ["providers"],
     ". Untuk ",
     ["openCode"],
-    ", perubahan berlaku saat T3 Code memulai server berikutnya. Di pengujian Codex, jeda turun dari 7–8 detik jadi sekitar 20 ms. Codex butuh remote compaction v2 dan menerapkan perubahan di giliran berikutnya."
+    ", perubahan berlaku saat NusaCode memulai server berikutnya. Di pengujian Codex, jeda turun dari 7–8 detik jadi sekitar 20 ms. Codex butuh remote compaction v2 dan menerapkan perubahan di giliran berikutnya."
   ],
   "5d32a2f2dc3fa825": "Pakai default",
   "9166fb07e13f1ba7": "Saat kamu kembali",
@@ -68,7 +68,7 @@
   "173fdc5b4643db9d": "Tidak terinstal di mesin ini.",
   "844111bf06abda7b": "Butuh akses Keychain untuk membaca cookie-nya.",
   "5200d1e06ba2b6af": "Tidak ada kunci enkripsi di Keychain kamu. Masuk ke browser itu sekali, lalu coba lagi.",
-  "5ca851d41763ed6e": "Beri T3 Code Full Disk Access di System Settings → Privacy & Security, lalu coba lagi.",
+  "36a5d59954143722": "Beri NusaCode Full Disk Access di System Settings → Privacy & Security, lalu coba lagi.",
   "0014fd338f658c7e": "Tutup browser dulu supaya database cookie-nya bisa dibaca.",
   "a9c9b92f663fa340": "Impor dari browser ini tidak bisa dilakukan di platform ini.",
   "d8429a8868b599d8": "Keyring sistem tidak bisa diakses. Pastikan keyring desktop kamu berjalan dan tidak terkunci, lalu coba lagi.",
@@ -222,12 +222,6 @@
   "883d489d2c10e9c0": ["Diterima untuk ", ["machine"]],
   "9438f05ee269d191": "Ditolak",
   "d507ee6caf81d7fd": "Ditutup",
-  "127f416f5b8ac336": "macOS bisa memasukkan agent lokal dan tool-nya ke total memori T3 Code.",
-  "0720c6a62e83b5b4": [
-    "Agent lokal dan tool-nya memakai sekitar ",
-    ["usage"],
-    ". macOS bisa memasukkan ini ke total memori T3 Code."
-  ],
   "cd1f04ec5213bc69": ["menutup ini sebagai ", ["reason"]],
   "37e7b53aa3d58048": "menutup ini",
   "1dde5015333c008e": "membuka ulang ini",
@@ -2731,23 +2725,23 @@
     ["host"],
     "."
   ],
-  "c74f5d4944999841": [
-    "Klien ini butuh server yang lebih baru. Perbarui T3 Code di ",
+  "aa588a029819c512": [
+    "Klien ini butuh server yang lebih baru. Perbarui NusaCode di ",
     ["host"],
     " untuk terhubung."
   ],
   "061db4286660c980": "Perangkat ini offline",
   "7ada273df5553bca": "Perangkat ini masih memuat login T3 Connect-nya",
   "bc1e9f13486ec3a5": [["host"], " menunggu seseorang menyetujui perangkat ini"],
-  "48914c27b7c236c1": [["host"], " menjalankan T3 Code versi lama"],
+  "ed0d0953c1a60a6f": [["host"], " menjalankan NusaCode versi lama"],
   "1264a8595d7f54c0": "Jam perangkat ini tidak tepat",
   "7f1fbbeca06af652": [["host"], " tidak tertaut ke akun T3 Connect kamu"],
   "a74cb03733de05dd": "T3 Connect mengembalikan error",
   "9cb566bb725d2984": ["Tunnel ", ["host"], " masih disiapkan"],
   "57dea97fc7fb406f": ["T3 Connect belum diaktifkan untuk ", ["host"]],
   "ec84381209552a7a": ["Tunnel ", ["host"], " sedang offline"],
-  "ff7dd3aab2eb7853": ["Tunnel berfungsi, tapi T3 Code di ", ["host"], " tidak menjawab"],
-  "d5e292bd317ce0f5": ["T3 Code di ", ["host"], " mengirim jawaban yang tidak terduga"],
+  "2673288c486b262f": ["Tunnel berfungsi, tapi NusaCode di ", ["host"], " tidak menjawab"],
+  "829730a950c6f14f": ["NusaCode di ", ["host"], " mengirim jawaban yang tidak terduga"],
   "1eaee247ae41504e": ["Alamat tunnel ", ["host"], " tidak bisa di-resolve"],
   "e10f24b8aaffb6cc": ["Koneksi aman ke tunnel ", ["host"], " gagal"],
   "89afd6fd3f7e1da0": ["Tunnel ", ["host"], " menolak koneksi"],
@@ -2757,16 +2751,14 @@
   "c987a6d0235cc6c4": "Perangkat ini tidak bisa menjangkau T3 Connect",
   "8f820ec6dbabefd2": ["Perangkat ini tidak bisa menjangkau tunnel ", ["host"]],
   "5ec39810fe974f5c": ["T3 Connect tidak bisa menjangkau tunnel ", ["host"]],
-  "51ae508ed80acee6": ["T3 Code di ", ["host"], " tidak menerima perangkat ini"],
-  "0bdc021cb93821d7": ["T3 Code di ", ["host"], " tidak menjawab"],
   "bb54c41bcdcd711b": [
     "Di ",
     ["host"],
     ", periksa Pengaturan > Berbagi & akses atau jalankan `t3 connect status`."
   ],
-  "b3fb340aca1c3cf1": "Hubungkan perangkat ini ke internet. T3 Code akan tersambung ulang sendiri.",
-  "6c121f1343c70355": "Tunggu sebentar. T3 Code akan mencoba lagi sendiri.",
-  "50aa3d832d08ed63": "Kalau masih terus menunggu, muat ulang atau mulai ulang T3 Code di perangkat ini.",
+  "1015a29294dc8d2b": "Hubungkan perangkat ini ke internet. NusaCode akan tersambung ulang sendiri.",
+  "a1387c859a54bf25": "Tunggu sebentar. NusaCode akan mencoba lagi sendiri.",
+  "c5e0821065848f9d": "Kalau masih terus menunggu, muat ulang atau mulai ulang NusaCode di perangkat ini.",
   "d8acbd125d2486c5": [
     "Di perangkat yang sudah terhubung ke ",
     ["host"],
@@ -2786,7 +2778,7 @@
     ["host"],
     "."
   ],
-  "2cdb53a074eaf3e2": ["Perbarui T3 Code di ", ["host"], "."],
+  "39a80374aa5c0753": ["Perbarui NusaCode di ", ["host"], "."],
   "1bac9f2b328d0f1a": [
     "Aktifkan tanggal dan waktu otomatis di perangkat ini dan di ",
     ["host"],
@@ -2798,18 +2790,18 @@
     ["host"],
     ", buka Pengaturan > Berbagi & akses lalu aktifkan T3 Connect."
   ],
-  "5aa542d96a0586e4": "Tunggu satu menit. T3 Code akan mencoba lagi sendiri.",
-  "da20a85d67fc4a71": "Tunggu beberapa menit. T3 Code akan mencoba lagi sendiri.",
+  "a24cbdde5c4fff7f": "Tunggu satu menit. NusaCode akan mencoba lagi sendiri.",
+  "f73f31d95c379593": "Tunggu beberapa menit. NusaCode akan mencoba lagi sendiri.",
   "e3f82d69d5f4af68": "Kalau terus gagal, salin diagnostik lalu laporkan.",
-  "22c061bbf746d551": ["Pastikan ", ["host"], " menyala dan T3 Code berjalan di sana."],
+  "98445f061ff0b6b0": ["Pastikan ", ["host"], " menyala dan NusaCode berjalan di sana."],
   "39eb7a38b5f05efa": [
     "VPN atau exit node Tailscale di ",
     ["host"],
     " bisa memblokir tunnel (port 7844). Matikan atau izinkan tunnel-nya."
   ],
-  "3819e28f9f4791d8": ["Buka atau mulai ulang T3 Code di ", ["host"], "."],
+  "e55cfd37f25812e5": ["Buka atau mulai ulang NusaCode di ", ["host"], "."],
   "9bf7e48e6694d2cf": ["Pastikan ", ["host"], " menyala dan online."],
-  "66be29976146fa46": "Mulai ulang T3 Code di perangkat ini.",
+  "d58abd1accc1c17a": "Mulai ulang NusaCode di perangkat ini.",
   "a06bdd94d9a766d7": [
     "Kalau terus gagal, hapus ",
     ["host"],
@@ -2827,11 +2819,11 @@
     ["host"],
     "."
   ],
-  "af6e26f55b8534f4": ["Pastikan T3 Code berjalan di ", ["host"], "."],
+  "468a683d074aa564": ["Pastikan NusaCode berjalan di ", ["host"], "."],
   "908211dc25baaa25": "Coba lagi. Kalau terus gagal, salin diagnostiknya.",
   "d794ec1b0592d85a": "Perangkat ini",
   "febd60fc49e52e52": ["Tunnel ", ["host"]],
-  "77cf0dd437e97fc8": ["T3 Code di ", ["host"]],
+  "bcfee00532b8d7cd": ["NusaCode di ", ["host"]],
   "19525502f7f9d83d": "Penyebab",
   "142615b813f083e3": "Status HTTP",
   "5097e97ca9105f0b": "Percobaan",
@@ -2845,8 +2837,8 @@
   "1a0b465bc6ae14a6": [["host"], " tidak menjawab di rute tersimpan mana pun."],
   "f5ab5f07f6647836": ["Profil koneksi ", ["connectionId"], " tidak tersedia."],
   "1b71a62f4551088c": ["Kredensial koneksi ", ["connectionId"], " tidak tersedia."],
-  "14c3786a3f156c23": [
-    "Alamat ini sekarang menjalankan instalasi T3 Code yang berbeda (",
+  "aea7faf11cf8e8d8": [
+    "Alamat ini sekarang menjalankan instalasi NusaCode yang berbeda (",
     ["actual"],
     ", bukan ",
     ["expected"],
@@ -2873,7 +2865,7 @@
     ],
     ")."
   ],
-  "c8b5aa11f271a13f": ["T3 Code di ", ["host"], " terlalu sibuk untuk menjawab."],
+  "037a180789514d4d": ["NusaCode di ", ["host"], " terlalu sibuk untuk menjawab."],
   "8abbb805af80b2a5": "Detail pairing tidak valid.",
   "f0d1a3ad1f6a872f": [
     "Alamat itu mengarah ke ",
@@ -2883,12 +2875,12 @@
   "9e0bfb0117e752dd": "URL environment tidak valid.",
   "78b74c9039fcde9a": "Hanya environment bearer tersimpan yang bisa diedit.",
   "3aebd53b885b54da": "Kredensial bearer tersimpan tidak tersedia.",
-  "b621c5f18bf15dbe": [
-    "Perbarui T3 Code di ",
+  "54896357e409c742": [
+    "Perbarui NusaCode di ",
     ["host"],
     " secara manual; ia tidak bisa memperbarui dirinya sendiri."
   ],
-  "eb5348123c451d7e": [["host"], " tidak kembali dengan versi T3 Code yang kompatibel."],
+  "4217eb8d3a758a80": [["host"], " tidak kembali dengan versi NusaCode yang kompatibel."],
   "967e098b5f1cd486": "Tersedia",
   "7ca97056e5a14fad": "Offline",
   "e5178e2feb17b236": "Menghubungkan...",
@@ -3014,7 +3006,7 @@
   "95690dfe04bff138": ["Relay mengalami error internal (", ["reason"], ")."],
   "451052f59781a678": "Relay kehabisan waktu sebelum permintaan selesai (HTTP 504). Coba lagi dalam beberapa menit. Kalau terus gagal, salin trace ID saat kamu melaporkannya.",
   "cd1b7f7fe4209f60": ["Relay mengembalikan HTTP ", ["status"], " yang tidak terduga."],
-  "9aaa21da01497d8d": "Offline cukup lama, jadi tunnel T3 Connect-nya dihapus. Jalankan T3 Code di komputer itu dan perbarui ke versi terbaru untuk tersambung lagi.",
+  "6e1cfa812e3b21f6": "Offline cukup lama, jadi tunnel T3 Connect-nya dihapus. Jalankan NusaCode di komputer itu dan perbarui ke versi terbaru untuk tersambung lagi.",
   "2047a3b7ca77f365": "Tidak bisa memuat key bukti DPoP relay.",
   "9516251633488486": "Pertukaran access token DPoP relay kehabisan waktu.",
   "1860144bdea16f13": "Daftar environment relay kehabisan waktu.",
@@ -3147,7 +3139,7 @@
   "805d4132c9755233": "Versi belum diperiksa. Sambungkan ulang host lalu periksa versinya.",
   "ee8f10f9673d9aa2": "Pembaruan tertunda. Tool yang dibutuhkan akan terinstal otomatis saat dipakai berikutnya. Host butuh akses jaringan; instalasi lama tidak dipakai sebagai cadangan.",
   "97ecf466ac79272d": "Tool yang dibutuhkan terinstal otomatis saat diperlukan. Memeriksa versi tidak menginstal atau menjalankan apa pun.",
-  "6f99299bcc321604": "Server T3 environment ini memilih versi tool perangkat untuk dirinya sendiri dan host SSH-nya. Perbarui server itu untuk mendapatkan versi tool yang lebih baru; memperbarui browser atau aplikasi seluler saja tidak memperbarui server remote.",
+  "a590eb6b39e66f13": "Server NusaCode environment ini memilih versi tool perangkat untuk dirinya sendiri dan host SSH-nya. Perbarui server itu untuk mendapatkan versi tool yang lebih baru; memperbarui browser atau aplikasi seluler saja tidak memperbarui server remote.",
   "eb6ece736b73c30b": "Tidak ada penanda tangan DPoP untuk mengotorisasi permintaan environment.",
   "1cc3606699b32265": "Tidak bisa membuat bukti otorisasi permintaan environment.",
   "80f2e896f90df81a": "Environment tidak terhubung.",
@@ -3391,12 +3383,11 @@
   "94e485621988ab44": ["Path: ", ["path"]],
   "ff56417bdb195448": ["Environment: ", ["environment"]],
   "d4c2ae84e841347e": ["Ini menghapus ", ["count"], " entri proyek yang dikelompokkan."],
-  "883dcb0264d65bf1": "Thread tersebut dan thread yang diarsipkan akan dihapus dari T3 Code. Sesi provider tetap disimpan.",
-  "f8991a490732b907": "Thread yang diarsipkan akan dihapus dari T3 Code. Sesi provider tetap disimpan.",
+  "10987ba9ee23fc16": "Thread tersebut dan thread yang diarsipkan akan dihapus dari NusaCode. Sesi provider tetap disimpan.",
+  "061a74f359942578": "Thread yang diarsipkan akan dihapus dari NusaCode. Sesi provider tetap disimpan.",
   "bebcd316dae945d9": "Ini hanya menghapus entri proyek, bukan file di disk.",
   "35dbd4fa0d95b57e": "Entri lain di proyek yang dikelompokkan ini tidak terpengaruh.",
   "0e54bead1984a4c7": "Aksi ini tidak bisa diurungkan.",
-  "fc2ffe5f298d89fa": "Sesi environment ini sudah tidak valid (invalid_credential). Segarkan halaman atau tutup lalu buka lagi T3 Code.",
   "f35ed412353e4761": "Environment tidak merespons permintaan PR.",
   "fbd8f6c6e68baa18": "Environment sudah dihapus.",
   "d08ccb18ce9f350f": "Koneksi HTTP environment belum siap.",
@@ -3458,7 +3449,7 @@
     "."
   ],
   "bea831d808c58a30": "Pembaruan server gagal:",
-  "806f44c2bf6a1aa6": "Tool T3 Code",
+  "787cefc88e2f0563": "Tool NusaCode",
   "4794fd5ae2302a97": [["count"], " selalu diizinkan"],
   "7d58eea9b7b3617b": "Tidak bisa menyinkronkan data environment.",
   "1f18ce565b54190e": [
@@ -3654,7 +3645,7 @@
   "86fd5e56fce46f08": "Hook yang dikonfigurasi",
   "983f531acc51c3c2": "Kenapa aku ditanya ini?",
   "2f74dfe54d8347e3": "Akses penuh melewati persetujuan, tapi ada aturan ask di pengaturan agent itu sendiri yang cocok dengan aksi ini, jadi tetap ditanyakan. Hapus atau persempit aturan itu supaya prompt ini berhenti.",
-  "ec72bcb7a2beb08b": "Akses penuh melewati persetujuan, tapi agent tetap berhenti untuk beberapa pemeriksaan keamanannya sendiri yang tidak bisa dilewati pengaturan apa pun, misalnya penghapusan yang path-nya tidak bisa diverifikasi. T3 Code tidak bisa mematikannya, jadi periksa permintaannya dan setujui kalau memang sesuai harapan kamu.",
+  "1f079f9ead7e3b3b": "Akses penuh melewati persetujuan, tapi agent tetap berhenti untuk beberapa pemeriksaan keamanannya sendiri yang tidak bisa dilewati pengaturan apa pun, misalnya penghapusan yang path-nya tidak bisa diverifikasi. NusaCode tidak bisa mematikannya, jadi periksa permintaannya dan setujui kalau memang sesuai harapan kamu.",
   "1c7d050a23500052": [
     [
       "count",
@@ -4432,87 +4423,87 @@
       }
     ]
   ],
-  "f07ed192005ff2e7": [
+  "c46126444b0eedad": [
     [
       "status",
       "select",
       {
-        "completed": "Sudah membuat thread T3",
-        "declined": "Menolak membuat thread T3",
-        "failed": "Gagal membuat thread T3",
-        "inProgress": "Membuat thread T3",
-        "other": "Membuat thread T3",
-        "stopped": "Berhenti membuat thread T3"
+        "completed": "Sudah membuat thread NusaCode",
+        "declined": "Menolak membuat thread NusaCode",
+        "failed": "Gagal membuat thread NusaCode",
+        "inProgress": "Membuat thread NusaCode",
+        "other": "Membuat thread NusaCode",
+        "stopped": "Berhenti membuat thread NusaCode"
       }
     ]
   ],
-  "8cba2374c6af2325": [
+  "ba21a4898bea7496": [
     [
       "status",
       "select",
       {
-        "completed": "Sudah memulai thread T3",
-        "declined": "Menolak memulai thread T3",
-        "failed": "Gagal memulai thread T3",
-        "inProgress": "Memulai thread T3",
-        "other": "Memulai thread T3",
-        "stopped": "Berhenti memulai thread T3"
+        "completed": "Sudah memulai thread NusaCode",
+        "declined": "Menolak memulai thread NusaCode",
+        "failed": "Gagal memulai thread NusaCode",
+        "inProgress": "Memulai thread NusaCode",
+        "other": "Memulai thread NusaCode",
+        "stopped": "Berhenti memulai thread NusaCode"
       }
     ]
   ],
-  "7143e444132a8d5a": [
+  "76d0171a86953fc5": [
     [
       "status",
       "select",
       {
-        "completed": "Sudah melihat daftar thread T3",
-        "declined": "Menolak melihat daftar thread T3",
-        "failed": "Gagal melihat daftar thread T3",
-        "inProgress": "Melihat daftar thread T3",
-        "other": "Melihat daftar thread T3",
-        "stopped": "Berhenti melihat daftar thread T3"
+        "completed": "Sudah melihat daftar thread NusaCode",
+        "declined": "Menolak melihat daftar thread NusaCode",
+        "failed": "Gagal melihat daftar thread NusaCode",
+        "inProgress": "Melihat daftar thread NusaCode",
+        "other": "Melihat daftar thread NusaCode",
+        "stopped": "Berhenti melihat daftar thread NusaCode"
       }
     ]
   ],
-  "9361a5a94ab1a281": [
+  "45ce6b6469d9fd76": [
     [
       "status",
       "select",
       {
-        "completed": "Sudah membaca thread T3",
-        "declined": "Menolak membaca thread T3",
-        "failed": "Gagal membaca thread T3",
-        "inProgress": "Membaca thread T3",
-        "other": "Membaca thread T3",
-        "stopped": "Berhenti membaca thread T3"
+        "completed": "Sudah membaca thread NusaCode",
+        "declined": "Menolak membaca thread NusaCode",
+        "failed": "Gagal membaca thread NusaCode",
+        "inProgress": "Membaca thread NusaCode",
+        "other": "Membaca thread NusaCode",
+        "stopped": "Berhenti membaca thread NusaCode"
       }
     ]
   ],
-  "6a0a61799496d235": [
+  "b1f81d7fcf1f3ebb": [
     [
       "status",
       "select",
       {
-        "completed": "Sudah mengirim ke thread T3",
-        "declined": "Menolak mengirim ke thread T3",
-        "failed": "Gagal mengirim ke thread T3",
-        "inProgress": "Mengirim ke thread T3",
-        "other": "Mengirim ke thread T3",
-        "stopped": "Berhenti mengirim ke thread T3"
+        "completed": "Sudah mengirim ke thread NusaCode",
+        "declined": "Menolak mengirim ke thread NusaCode",
+        "failed": "Gagal mengirim ke thread NusaCode",
+        "inProgress": "Mengirim ke thread NusaCode",
+        "other": "Mengirim ke thread NusaCode",
+        "stopped": "Berhenti mengirim ke thread NusaCode"
       }
     ]
   ],
-  "3632732db1ce1416": [
+  "91bd7a9ae8671899": [
     [
       "status",
       "select",
       {
-        "completed": "Sudah menunggu thread T3",
-        "declined": "Menolak menunggu thread T3",
-        "failed": "Gagal menunggu thread T3",
-        "inProgress": "Menunggu thread T3",
-        "other": "Menunggu thread T3",
-        "stopped": "Berhenti menunggu thread T3"
+        "completed": "Sudah menunggu thread NusaCode",
+        "declined": "Menolak menunggu thread NusaCode",
+        "failed": "Gagal menunggu thread NusaCode",
+        "inProgress": "Menunggu thread NusaCode",
+        "other": "Menunggu thread NusaCode",
+        "stopped": "Berhenti menunggu thread NusaCode"
       }
     ]
   ],
@@ -4544,17 +4535,17 @@
       }
     ]
   ],
-  "0f51af35ebc9e0b0": [
+  "340e351cfedad1e4": [
     [
       "status",
       "select",
       {
-        "completed": "Meminta interupsi thread T3",
-        "declined": "Menolak menginterupsi thread T3",
-        "failed": "Gagal menginterupsi thread T3",
-        "inProgress": "Menginterupsi thread T3",
-        "other": "Menginterupsi thread T3",
-        "stopped": "Berhenti menginterupsi thread T3"
+        "completed": "Meminta interupsi thread NusaCode",
+        "declined": "Menolak menginterupsi thread NusaCode",
+        "failed": "Gagal menginterupsi thread NusaCode",
+        "inProgress": "Menginterupsi thread NusaCode",
+        "other": "Menginterupsi thread NusaCode",
+        "stopped": "Berhenti menginterupsi thread NusaCode"
       }
     ]
   ],
@@ -5202,17 +5193,17 @@
       }
     ]
   ],
-  "8b317df13b514c87": [
+  "ac34993e868b1bf2": [
     [
       "status",
       "select",
       {
-        "completed": "Sudah memperbarui metadata thread T3",
-        "declined": "Menolak memperbarui metadata thread T3",
-        "failed": "Gagal memperbarui metadata thread T3",
-        "inProgress": "Memperbarui metadata thread T3",
-        "other": "Memperbarui metadata thread T3",
-        "stopped": "Berhenti memperbarui metadata thread T3"
+        "completed": "Sudah memperbarui metadata thread NusaCode",
+        "declined": "Menolak memperbarui metadata thread NusaCode",
+        "failed": "Gagal memperbarui metadata thread NusaCode",
+        "inProgress": "Memperbarui metadata thread NusaCode",
+        "other": "Memperbarui metadata thread NusaCode",
+        "stopped": "Berhenti memperbarui metadata thread NusaCode"
       }
     ]
   ],
@@ -5705,19 +5696,19 @@
   "b6696b946a92478c": [["name"], " (setup, saat tuntas)"],
   "28876a1af0f91aaf": [["name"], " (setup)"],
   "88cabe9d3d76aa3c": [["name"], " (saat tuntas)"],
-  "1d532ae8b2574e59": [
+  "e19c5e4928bc7c2a": [
     "Prompt ini lebih dari ",
     ["maxLength"],
-    " karakter, jadi T3 Code tidak membukanya."
+    " karakter, jadi NusaCode tidak membukanya."
   ],
-  "6c259b0d84925fb1": "Prompt ini hanya berisi karakter tersembunyi, jadi mungkin berbahaya. T3 Code tidak membukanya.",
-  "5ce2e1997e265e92": "Tautan ini menunjuk pull request yang tidak bisa dibaca T3 Code.",
+  "6d57d351f7c2316d": "Prompt ini hanya berisi karakter tersembunyi, jadi mungkin berbahaya. NusaCode tidak membukanya.",
+  "b457b28992ff995e": "Tautan ini menunjuk pull request yang tidak bisa dibaca NusaCode.",
   "7e2a2a42f64ae9aa": "Tautan ini tidak berisi prompt.",
-  "a1c2c8fb58478ef7": "Tautan ini menunjuk repositori yang tidak bisa dibaca T3 Code.",
-  "f6dd82054d2c8b75": [
+  "da79bf5ea90d503d": "Tautan ini menunjuk repositori yang tidak bisa dibaca NusaCode.",
+  "67487ff551459fe1": [
     "Setelah kamu berhenti, ",
     ["environment"],
-    " mengirim rekaman ke OpenRouter. OpenRouter yang memilih siapa yang menjalankan model kamu. T3 meminta tanpa retensi data; akun OpenRouter kamu mungkin mengizinkan retensi demi keamanan."
+    " mengirim rekaman ke OpenRouter. OpenRouter yang memilih siapa yang menjalankan model kamu. NusaCode meminta tanpa retensi data; akun OpenRouter kamu mungkin mengizinkan retensi demi keamanan."
   ],
   "3dddfb8a85fbfab9": [
     "Setelah kamu berhenti, ",
@@ -5762,15 +5753,15 @@
   "40c8e225eed10ca7": "Perbarui tugas terjadwal",
   "0e50139ae52e8574": "Hapus tugas terjadwal",
   "426e688beafeafb5": "Minta secret",
-  "65c6ae1b8c479bd9": "Buat thread T3",
-  "0bf893cf81f4d690": "Mulai thread T3",
-  "991645bf3b64de7e": "Lihat daftar thread T3",
-  "fd3ad10da61be23e": "Baca thread T3",
-  "a4ec28193a956093": "Kirim ke thread T3",
-  "aff5dac41c1f2c66": "Tunggu thread T3",
+  "f50ba508e612cae5": "Buat thread NusaCode",
+  "94442a1fa9c5a22e": "Mulai thread NusaCode",
+  "caadffb3023bbfeb": "Lihat daftar thread NusaCode",
+  "0b9a7e47bf0a73d1": "Baca thread NusaCode",
+  "fa4833aa9b408875": "Kirim ke thread NusaCode",
+  "2430a0c410d33161": "Tunggu thread NusaCode",
   "6c0f36e93d8e8707": "Hentikan workflow",
   "ad9eee7524568002": "Perbarui penantian latar belakang",
-  "19b48fcc52328f1a": "Interupsi thread T3",
+  "29e1b729f9403d39": "Interupsi thread NusaCode",
   "c2df5bdda884d8bc": "Serahkan thread ke git worktree",
   "d27ed5407327d529": "Ambil status worktree thread",
   "fc504215ae399b8d": "Ambil status browser pratinjau",
@@ -5817,7 +5808,7 @@
   "b8f026420851a65e": "Cari isi thread",
   "5f92fd5ae0997594": "Baca transfer thread",
   "51dba0dc3fafe4af": "Atur thread",
-  "aabc7679b1936396": "Perbarui metadata thread T3",
+  "47ff9d9a253164b6": "Perbarui metadata thread NusaCode",
   "bfe15d7f26aa7012": "Lihat daftar branch workspace",
   "509b376752a0aaac": "Lihat daftar tab pratinjau",
   "289a225a6b746ff3": "Tutup tab pratinjau",
@@ -6253,8 +6244,8 @@
   "71ef516a6e88d519": "Could not load DPoP proof key.",
   "3f9563182b529c14": "Could not sign DPoP proof.",
   "ff1dd4ea3170126c": "Could not check relay client availability.",
-  "a70625f38285bc8f": [
-    "T3 Code cannot install the relay client automatically on ",
+  "2254a00b33d15612": [
+    "NusaCode tidak bisa memasang relay client otomatis di ",
     ["platform"],
     "-",
     ["arch"],
@@ -6557,7 +6548,7 @@
   "a3bf0c85c10be78d": "Chat samping tidak bisa memulai chat samping.",
   "809d0e3585ae77f9": "Thread subagent tidak bisa memulai chat samping.",
   "2bf8fbd744403f7e": "Chat samping belum siap. Coba lagi sebentar lagi.",
-  "d8eefaa63f4e7c6d": "Perbarui server T3 Code di environment ini untuk memakai chat samping.",
+  "ee3112179febe299": "Perbarui server NusaCode di environment ini untuk memakai chat samping.",
   "7ce4baaec52762dd": "Kembali ke jendela utama untuk memulai chat samping.",
   "04c97ae61f290b83": "Chat samping bisa dimulai setelah pesan pertama.",
   "48b6684ebd5e0190": "Tersedia setelah worktree thread ini siap.",
@@ -6624,7 +6615,7 @@
   "7ad1ff3a368cfe88": "Thread baru di...",
   "571ffaa4bc0b1432": "Thread baru tanpa proyek",
   "9a9813c9ac981d18": "Triase issue",
-  "e11e974339bb75ad": "Agent menyelidiki masalah T3 Code dan membantu mengajukan issue",
+  "6722b736b247fa5e": "Agent menyelidiki masalah NusaCode dan membantu mengajukan issue",
   "f6386ab1adfc0f0a": "Cari di thread saat ini",
   "0a11016604287688": "Cari di halaman browser",
   "1e4799a24780496c": "Salin tautan prompt",
@@ -6641,7 +6632,7 @@
   "5e80a98bcdfca4b7": "Buka folder WSL",
   "62b66356b58cb841": "Buka pull request",
   "6e63446be265174c": "Buka issue",
-  "c239ef746faef305": "Pakai T3 Code di aplikasi lain (MCP)",
+  "3d8878ad22c9127c": "Pakai NusaCode di aplikasi lain (MCP)",
   "c4a57796810f295b": "Buka workflow",
   "cb786d50180baabf": "Buka penggunaan",
   "43bf8f748f083289": "Fokus ke area workspace berikutnya",
@@ -6960,7 +6951,7 @@
   "2c7dd1701c1e4878": "Provider mencatat isi file tanpa diff.",
   "7af7238975f15a8f": "Memuat kode...",
   "0b9f7b7a24d4faf3": ["Mesin, ", ["label"]],
-  "6d1ddb14a32cd331": "Environment T3 Code",
+  "4b54c8d0180f17dd": "Environment NusaCode",
   "6f06b922ea9c03e7": "Mesin tidak ada di aplikasi ini",
   "ad68fc61081a248e": "Cloud VM",
   "4d1054ac404cc03d": "Linux/WSL",
@@ -7295,9 +7286,9 @@
   "809d74fd98dd8b0f": "Checkout branch fitur & lanjutkan",
   "cfb1a85746fe42a4": "Memberi bintang…",
   "567b7f461cf778d0": "Terima kasih atas bintangnya!",
-  "db949852ac5b4c41": "Ini sangat membantu T3 Code berkembang.",
+  "2ca9a84a5b53af78": "Ini sangat membantu NusaCode berkembang.",
   "3c5be802ccc64b05": "Buka GitHub",
-  "dd3a8796f47ecdb8": "Suka T3 Code?",
+  "deecd37af909e19d": "Suka NusaCode?",
   "99020a2649fd8ba8": "Beri kami bintang di GitHub biar kami tahu!",
   "0bd1b8f50cb4b363": "Beri bintang di GitHub",
   "a9c009ddc444e832": "Tutup",
@@ -7305,7 +7296,7 @@
   "ae659281075cedc6": "Tidak ada komputer yang terhubung",
   "3ad17519c118edf8": "Nyalakan lagi, atau hubungkan komputer lain.",
   "1fa714c0c7855545": "Agent kamu berjalan di komputer kamu.",
-  "5ba39b13f1bfe4f5": "Agent kamu berjalan di komputer kamu. Jalankan T3 Code di sana dulu.",
+  "c3fb1db9a3c38c10": "Agent kamu berjalan di komputer kamu. Jalankan NusaCode di sana dulu.",
   "0e2f68b7c6915c72": "Buka Environment",
   "6b4bbecf3df324fa": "Coba masuk lagi",
   "83be7aade7ff6360": "Sudah masuk",
@@ -7652,7 +7643,7 @@
   "d71dae2d1974f886": ["Tekan ", ["shortcut"], " lagi untuk keluar"],
   "95edd468c7119d8f": "Tidak bisa membuka ulang tampilan",
   "158a785cabe10dda": "Panel workspace",
-  "bd64f274f3a7c225": "Pratinjau browser hanya tersedia di aplikasi desktop T3 Code.",
+  "f186ff58506f25c9": "Pratinjau browser hanya tersedia di aplikasi desktop NusaCode.",
   "0391227db64b87f9": "Terminal hanya tersedia dari thread proyek.",
   "102c7f0fb471514a": "File hanya tersedia saat ada proyek yang terbuka.",
   "f50dec606ae09c8d": "Diff hanya tersedia untuk thread server di repositori Git.",
@@ -7769,8 +7760,8 @@
   "a44c52a5872e5f6a": "Gagal menyalin perintah pembaruan ke clipboard.",
   "d301890d58e8e79d": "Clipboard API tidak tersedia saat menyalin perintah jalankan ulang.",
   "2bf4d5fc40e2f0fa": "Gagal menyalin perintah jalankan ulang ke clipboard.",
-  "5212684812814585": [
-    "Perbarui aplikasi desktop T3 Code di ",
+  "d594af93429df2cc": [
+    "Perbarui aplikasi desktop NusaCode di ",
     ["servers"],
     "? Aplikasinya akan ditutup lalu dijalankan ulang di mesin-mesin itu."
   ],
@@ -7792,8 +7783,8 @@
     "` memakai subcommand dan opsi yang sama. Ini tidak memperbarui perintah t3 yang terinstal."
   ],
   "bb3c0629dd10fa7b": "Gagal menyalin perintah pembaruan",
-  "1b9a7ec8537ef018": [
-    "Perbarui aplikasi desktop T3 Code yang menjalankan ",
+  "ed207314ddba00e6": [
+    "Perbarui aplikasi desktop NusaCode yang menjalankan ",
     ["serverLabel"],
     "? Aplikasinya akan ditutup lalu dijalankan ulang di mesin itu."
   ],
@@ -8640,13 +8631,13 @@
     ["label"],
     ", mesin yang berbeda. Tambahkan sebagai environment tersendiri."
   ],
-  "5931f5f876e1383d": [
+  "37b3205dcf43e829": [
     ["label"],
-    " menjalankan T3 Code ",
+    " menjalankan NusaCode ",
     ["serverVersion"],
     ", tapi desktop ini versi ",
     ["appVersion"],
-    ", dan server itu tidak bisa menerima pairing-nya. Mulai ulang server T3 di ",
+    ", dan server itu tidak bisa menerima pairing-nya. Mulai ulang server NusaCode di ",
     ["label"],
     " supaya menjalankan ",
     ["appVersion"],
@@ -8822,7 +8813,7 @@
   "d13cfe60eca8e859": ["Created ", ["name"], " without a first commit"],
   "9415847bb6dca558": [["error"], " The project is in ", ["path"], "."],
   "6d9a543832f6486a": [["error"], " It will appear in the sidebar once this client catches up."],
-  "d2c9a067a5175e4c": "T3 Code could not add the project.",
+  "380b8c97154984a2": "NusaCode tidak bisa menambahkan project.",
   "fb68ae7ea4686b5e": "Connect the selected environment and try again.",
   "12c17fc60b42a941": ["Connect ", ["environment"], " and try again."],
   "03a98c96b3759e56": [["title"], " on the current environment"],
@@ -8860,7 +8851,7 @@
     ["command"],
     " in a terminal on that machine instead."
   ],
-  "540d71acaee1e158": "T3 Code could not open a new thread.",
+  "fd45b8407cc93358": "NusaCode tidak bisa membuka thread baru.",
   "6e01e12de3f3f856": "This machine cannot start threads without a project.",
   "2154e532c4f5d9e7": "Starting triage…",
   "73a5d7d37a9886ae": "Thread actions unavailable",
@@ -9094,7 +9085,7 @@
     " untuk mengubah pengaturannya."
   ],
   "886648d451e3a22e": "Preview is desktop-only",
-  "5941315e5a7107f4": "Open T3 Code in the desktop app to use the in-app preview.",
+  "3b0e7e6332cfafea": "Buka NusaCode di aplikasi desktop untuk memakai preview di dalam aplikasi.",
   "ea57f4b5a0a6b25f": [
     [
       "mode",
@@ -9265,8 +9256,8 @@
   ],
   "c54cc9c75db9dc58": "Setujui hanya proses masuk yang baru saja kamu mulai.",
   "e9f4b93c4ec30453": "Kode masuk",
-  "33194f3e1b80f838": [
-    "Dapatkan dari Pakai T3 Code di aplikasi lain (MCP), Pengaturan → Berbagi & akses, atau",
+  "fd48e6aea1ba7407": [
+    "Dapatkan dari Pakai NusaCode di aplikasi lain (MCP), Pengaturan → Berbagi & akses, atau",
     " ",
     {
       "t": "code",
@@ -10026,16 +10017,16 @@
       "v": "v"
     }
   ],
+  "f0ade05be528dbdd": ["Nonaktifkan ", ["server"], " untuk agent di NusaCode"],
   "247271111f0b1553": ["Masuk ke ", ["server"]],
   "44217ed844aab32e": ["Jangan minta masuk ke ", ["server"], " lagi"],
   "7833bb766b06f6d4": "Jangan tanya lagi",
-  "6a8ce5846e51d3bd": ["Nonaktifkan ", ["server"], " untuk agent di T3 Code"],
   "34866ffe6c166212": "Nonaktifkan",
   "f43fa890850a3e27": "Dinonaktifkan",
-  "2354a8fa6832f30f": ["Turn ", ["server"], " back on for agents in T3 Code"],
   "6e033e6754f40bdd": "Turn on",
+  "689a69910b21503e": "Server dari config agent kamu sendiri. Menambahkan satu akan menyalinnya ke NusaCode tanpa mengubah file mereka.",
   "03266c0790a8be16": ["Sudah masuk ke ", ["server"]],
-  "f52e87345a345e4a": [["server"], " perlu masuk di T3 Code"],
+  "0ac04c41bf53cc76": [["server"], " perlu masuk di NusaCode"],
   "40444c5493b45927": "Agent butuh login ini untuk memakai server. Kamu akan menyelesaikannya di browser.",
   "8aecbd38f1facf71": "Setujui akses di browser. Setelah itu browser membuka halaman yang mungkin tidak termuat: salin alamat halaman itu dan tempel di sini.",
   "2281dc87b05d4a4c": "Memulai proses masuk…",
@@ -10315,13 +10306,12 @@
   "0a390286be34ef82": "Menyimpan",
   "aa48b4d278b7fae5": "Sedang diedit di kotak pesan",
   "49414ffb9aed57ab": "Hapus dari antrean",
-  "de5c52c3f47ff209": "Dikirim oleh T3 Code",
   "ded43a280aed9f20": "Buka thread",
   "7635dd64bbbe10ec": "Buka otomatisasi",
   "6f0e108a57a89d78": "Pull request tidak tersedia",
-  "41a63028636d3638": "Perbarui server T3 Code di environment ini untuk menjelajahi pull request.",
+  "889d362e7f64bdd3": "Perbarui server NusaCode di environment ini untuk menjelajahi pull request.",
   "9d4dd7d1d3c2c1bf": "Issue tidak tersedia",
-  "c9036646186708d6": "Perbarui server T3 Code di environment ini untuk menjelajahi issue.",
+  "7fb75d7e98ff2ce0": "Perbarui server NusaCode di environment ini untuk menjelajahi issue.",
   "d11234c744676a1e": ["Tampilkan ", ["label"]],
   "fe7cbb7c366db384": "Key lengkap akan muncul di draf dan riwayat chat kalau kamu mengirimnya.",
   "993dcd04611f9571": "Simpan dengan aman",
@@ -11059,7 +11049,7 @@
   "75cdbffdefbbae3a": "Mode Ultrafast aktif",
   "79c3a186139f8c86": "Mode cepat aktif",
   "a772b49a38a3db40": "Apa yang salah?",
-  "0cb5a221e9e13a4e": "Di sini agent membaca log dan source T3 Code, lalu bertanya dulu sebelum menerapkan perbaikan atau memposting apa pun.",
+  "9f06f53c4152f1a2": "Di sini agent membaca log dan source NusaCode, lalu bertanya dulu sebelum menerapkan perbaikan atau memposting apa pun.",
   "b29e1856c4aab31f": "Mesin ini",
   "275a97b4af3c6482": "Salin perintah, untuk terminal",
   "e7588632064e0364": "Tersalin",
@@ -11667,7 +11657,7 @@
   "5f22769ea6e0ca23": "Mobile clients",
   "e3fdf96d0915cc82": "Mobile devices that get notifications from your environments.",
   "fe4e834cd36123fe": "No mobile clients",
-  "3260726e13a6882b": "Install T3 Code on your phone and sign in to T3 Connect to get push notifications and Live Activities.",
+  "e339deca647a0efc": "Pasang NusaCode di ponselmu dan masuk ke T3 Connect untuk mendapat notifikasi push dan Live Activities.",
   "de111af2fe5653a6": "Could not load mobile clients",
   "789f6d23627d33da": "T3 Connect settings",
   "095fd3460c161958": "It's no longer on your T3 Connect account.",
@@ -11850,20 +11840,20 @@
   "cc1b93a186ef9ecd": "Validating executable",
   "3d8d39f959fa89d0": "Activating installation",
   "3b60fb128c3c1e17": "Install relay client?",
-  "cf6558acffa20924": "T3 Code is preparing this environment for secure access through T3 Connect.",
-  "c9916e8ceda11dc2": "T3 Code needs the relay client to make this environment available through T3 Connect.",
+  "294b3d73d9c09b84": "NusaCode sedang menyiapkan environment ini untuk akses aman lewat T3 Connect.",
+  "3cd8d704d6b3aa18": "NusaCode butuh relay client agar environment ini tersedia lewat T3 Connect.",
   "6ea64dac7a097177": [["step"], " of ", ["total"]],
   "8ad71d41ce8a808e": "Relay client installation progress",
-  "2eadb8e0944eeee6": "Keep T3 Code open while the relay client is installed.",
+  "3f62a6041e886f94": "Biarkan NusaCode tetap terbuka selama relay client dipasang.",
   "0932e0330e2f409d": "Managed relay client",
-  "09e245b0d699fee4": [
-    "T3 Code will download and install version",
+  "9de95fee7814b123": [
+    "NusaCode akan mengunduh dan memasang versi",
     " ",
     {
       "i": 1,
       "v": "v"
     },
-    " locally."
+    " secara lokal."
   ],
   "f042fc0f38af7e57": "Download and install",
   "07aba5247a9f1d38": [
@@ -11909,8 +11899,8 @@
   "be40f211fbbc30c2": "SSH verification prompt failed.",
   "525b4957642458df": "This SSH verification prompt expired. Try connecting again.",
   "f76ea65218a25f9f": "SSH verification required",
-  "cfbb06329c48922a": [
-    "Enter the password or verification code required by",
+  "1509de3370c851e3": [
+    "Masukkan kata sandi atau kode verifikasi yang diminta oleh",
     " ",
     {
       "t": "code",
@@ -11920,7 +11910,7 @@
         "v": "v"
       }
     },
-    ". T3 Code passes your response to the local SSH process and keeps it in memory to reuse for this host. T3 Code does not write it to disk."
+    ". NusaCode meneruskan jawabanmu ke proses SSH lokal dan menyimpannya di memori untuk dipakai lagi di host ini. NusaCode tidak menulisnya ke disk."
   ],
   "1c26f62937f27d39": "SSH keys may replace a password, but your server can still require a verification code.",
   "542ef10ed251b050": "Fold command timed out.",
@@ -12855,7 +12845,7 @@
     " that address. Each app still needs your approval."
   ],
   "0433d09e488ada99": ["Connect to ", ["environment"], " first."],
-  "dfeb121b3d5b58c6": ["Update T3 Code on ", ["environment"]],
+  "78d468554361c532": ["Perbarui NusaCode di ", ["environment"]],
   "77270e69fabec88c": ["This device needs the View relay permission on ", ["environment"], "."],
   "a9698336bd4db2c3": ["Fix: ", ["fix"]],
   "36416b5a3acb3ea3": ["Turn on T3 Connect for ", ["environment"]],
@@ -12890,8 +12880,8 @@
   "9ec433045537acfc": "Check again",
   "88f60e3d23ebcdd8": "Memeriksa T3 Connect…",
   "5492129175e04f8d": "Your T3 Connect account is out of tunnels.",
-  "303d2bfe3f92dfd1": [
-    "Restart T3 Code on ",
+  "5907fa1944cf2ca9": [
+    "Mulai ulang NusaCode di ",
     {
       "i": 1,
       "v": "v"
@@ -12985,7 +12975,7 @@
   "4c55f95d7bf70897": "Tidak bisa membaca pengaturan",
   "a88b5d1676f9a308": "Masih menyambungkan",
   "a57764994115b134": "Pengaturan yang kamu simpan tidak bisa dimuat.",
-  "ea18b97c64846a15": "T3 Code tidak bisa memastikan workspace ini.",
+  "836246a4ffc89f71": "NusaCode tidak bisa memastikan workspace ini.",
   "cc423ba542c74378": "Muat ulang",
   "148cf2b3cf1dc68a": "Clipboard API tidak tersedia saat menyalin kode masuk.",
   "462408c0af7ee994": "Gagal menyalin kode masuk ke clipboard.",
@@ -13143,7 +13133,7 @@
   ],
   "7f07dbeb56cf7789": ["Tidak bisa memeriksa ulang proyek. ", ["error"]],
   "37594e7aadec2c39": "Ponsel",
-  "a561dea696a57dbd": "Aplikasi T3 Code untuk iPhone dan Android",
+  "e41080ca122d9068": "Aplikasi NusaCode untuk iPhone dan Android",
   "d555ef79e7e50037": "Periksa T3 Connect",
   "13cf23e550bff7c3": "T3 Connect aktif, tapi aplikasi tidak bisa menjangkau komputer ini.",
   "2a87380f9cfca8b4": "Sudah masuk. Bagikan komputer ini supaya aplikasi bisa menjangkaunya.",
@@ -13193,9 +13183,8 @@
   ],
   "e91952ce5869d80c": "sekarang",
   "216ab7514aea1d61": "Mulai tanpa agent",
-  "3ea437f214bc0c1d": "Kembali",
-  "b089e0792d542bed": [
-    "T3 Code mengumpulkan data penggunaan produk secara pseudonim untuk meningkatkan aplikasi. Untuk berhenti ikut serta, lihat",
+  "793dddb8099355cc": [
+    "NusaCode tidak mengirim data pemakaian produk. Untuk tahu apa saja yang keluar dari komputermu, lihat",
     " ",
     {
       "t": "a",
@@ -13204,6 +13193,7 @@
     },
     "."
   ],
+  "3ea437f214bc0c1d": "Kembali",
   "b33f35083757b42c": [
     "Lihat",
     " ",
@@ -13253,7 +13243,7 @@
     },
     " kamu"
   ],
-  "0070a15f6b693068": "Pakai T3 Code di ponsel kamu",
+  "5abbe3571b2cc472": "Pakai NusaCode di ponsel kamu",
   "37c66042ce1906da": "Pindai dengan ponsel kamu untuk mendapatkan aplikasinya.",
   "1b4364ef89b07f35": "Tidak bisa memeriksa T3 Connect.",
   "7b10d40dd15938e5": "Ponsel kamu bisa menjangkau komputer ini. Masuk ke aplikasi dengan akun yang sama.",
@@ -13357,7 +13347,7 @@
   ],
   "ea8745cfdf25286d": "Clear cookies",
   "2f7b5572591cd41e": "Clear cache",
-  "08f60905277199d4": "Preview is only available in the T3 Code desktop app.",
+  "c639e790d251efbe": "Preview hanya tersedia di aplikasi desktop NusaCode.",
   "4c3c081c81a78125": "Pair this client again with preview access to control browser previews.",
   "62b5ae473fdf126c": ["Remove ", ["url"], " from history"],
   "88520f583bd9918c": "Sembunyikan detail",
@@ -13426,7 +13416,7 @@
   "b0a1af4e89b4e8f3": "Could not capture the picked element",
   "41ac21fdaa637d6d": "The annotation was kept without the screenshot.",
   "9549a160004549ab": "Page didn't load. Pick is unavailable until the page renders",
-  "770d6036de8dbcb7": "This tab is open in the T3 Code desktop app.",
+  "b4f178bb9eb50bdb": "Tab ini terbuka di aplikasi desktop NusaCode.",
   "f106196e1bc1a00a": "Unable to pop out preview",
   "0e3e43dd1a4b9723": "Floating browser preview",
   "8e68e7854bab1b9f": "Close popped-out preview",
@@ -13457,23 +13447,23 @@
   "38227f5b6b4c543f": "Open this prompt",
   "167cf684e9d85641": "It opens as a draft. Nothing runs until you press Send.",
   "7c0f0bd5e505a698": "Open this thread",
-  "f66c1ed8d17e4dd5": "It opens in T3 Code if you're connected to the machine it runs on.",
+  "f7a86bac7b756027": "Link ini terbuka di NusaCode kalau kamu tersambung ke mesin tempatnya berjalan.",
   "cbc73ea0c2e9b6cb": "Opens one of your threads.",
   "368639f5fb5b6e49": ["Pull request ", ["pullRequest"]],
   "b70691c3397cbb6f": ["Repository ", ["repository"]],
   "cd186c9e57ca07aa": ["Model ", ["model"]],
-  "69ece49dd9a80d0f": [
+  "e214ddce17c5c521": [
     [
       "count",
       "plural",
       {
         "one": [
-          "T3 Code menghapus ",
+          "NusaCode menghapus ",
           ["count"],
           " karakter tersembunyi. Baca prompt sebelum kamu mengirimnya."
         ],
         "other": [
-          "T3 Code menghapus ",
+          "NusaCode menghapus ",
           ["count"],
           " karakter tersembunyi. Baca prompt sebelum kamu mengirimnya."
         ]
@@ -13484,7 +13474,7 @@
   "60abb7032bfcfda5": "Open in desktop app",
   "74da45ffb53c3ab1": "This prompt had hidden characters, it may be malicious",
   "2053d7c11214c657": "Continue here",
-  "5765f408ae142259": "Get T3 Code",
+  "f671600b421752e1": "Dapatkan NusaCode",
   "d2e48075c05360e5": "Remember my choice",
   "f3498c9e655a4498": [
     "The link asked for ",
@@ -13499,7 +13489,7 @@
     " does not offer here, so its default model is used."
   ],
   "4b20f4873b1cf837": "None of your machines can start a thread without a project right now.",
-  "fb8af8e37b486a3b": "This machine cannot clone from a link. Update T3 Code on it, or clone the repository from the command palette.",
+  "4d9828c7d3acce2d": "Mesin ini tidak bisa clone dari link. Perbarui NusaCode di mesin itu, atau clone repository dari command palette.",
   "d15324f768b3e25e": "The clone started, but its project did not appear.",
   "59be9c259fa76f57": ["Cloning ", ["repository"]],
   "1fe57bd1a1dcff23": "Open this link again when the clone finishes.",
@@ -15189,7 +15179,7 @@
   "a29603c0eaad2794": "Cari pull request, atau label:bug",
   "15ee8bc75c1646fe": "Pilih pull request dulu",
   "73b5306b70c02abc": "Memuat pull request…",
-  "7b70b87449bbc2ac": "Perbarui server T3 Code kamu untuk menjelajahi pull request.",
+  "f932d522fee94572": "Perbarui server NusaCode kamu untuk menjelajahi pull request.",
   "afacf4f25b6a2a2a": [["error"], " Menampilkan pull request yang terakhir dimuat."],
   "0dbb6316a2cd3f42": "Memperbarui pull request",
   "46980a32845968e2": "Memuat lainnya",
@@ -15618,7 +15608,7 @@
   "20f3cb39c1f669d7": "Could not disable ACP provider",
   "47d6ece51d3ebbb2": "Could not log out of ACP agent",
   "d625821545e3ae43": "Native sessions",
-  "d92270ccb20ba9fd": "Resume agent-owned conversations as T3 threads.",
+  "164eb445c42f6361": "Lanjutkan percakapan milik agent sebagai thread NusaCode.",
   "e516960215bf709e": "Add a project before importing sessions.",
   "8b3cdd5bc557db66": "Logging out",
   "5271f62a8c9e39ef": "Log out",
@@ -16002,8 +15992,8 @@
   "cd5e05a529847cb4": "Could not open System Settings. Try Allow again.",
   "47fc369e9a4a7dd4": "Full Disk Access",
   "a7d90441942c4c42": ["Read ", ["browser"], "'s cookies for this import."],
-  "77251d338cdf52b3": "Access is still required. Quit and reopen T3 Code if you just allowed it, then retry the import.",
-  "21e392c4f60f319d": "If access doesn't update after you allow it, quit and reopen T3 Code, then retry the import.",
+  "2ee0a6b57c5f3bef": "Akses masih dibutuhkan. Tutup lalu buka lagi NusaCode kalau kamu baru saja mengizinkannya, lalu coba impor lagi.",
+  "a310bfb2f041820d": "Kalau akses belum berubah setelah kamu mengizinkannya, tutup lalu buka lagi NusaCode, lalu coba impor lagi.",
   "e4955b221bd7c8ed": "You've reached the profile limit. Choose an existing profile to import into.",
   "85ad4f28189b521f": "From",
   "d61bde17529b8cf1": "Into",
@@ -16080,21 +16070,20 @@
     " is open, so its cookies can’t be read yet. Quit it, then continue."
   ],
   "33e46d95a6e43975": "I’ve quit it",
-  "9623c035979e93f8": [
-    "Let T3 Code read ",
+  "5a4cbd0da6c786c7": [
+    "Izinkan NusaCode membaca cookie ",
     {
       "i": 1,
       "v": "v"
-    },
-    "’s cookies"
+    }
   ],
-  "a3129436abe86cbd": [
-    "To import cookies from ",
+  "46cb7d7f0d068a38": [
+    "Untuk mengimpor cookie dari ",
     {
       "i": 1,
       "v": "v"
     },
-    ", T3 Code needs Full Disk Access. Turn it on in System Settings, then come back to finish the import. You can revoke it again once the import is done."
+    ", NusaCode butuh Full Disk Access. Nyalakan di System Settings, lalu kembali ke sini untuk menyelesaikan impor. Kamu bisa mencabutnya lagi setelah impor selesai."
   ],
   "defcbc970d66a405": [
     "Import from ",
@@ -16145,7 +16134,7 @@
   "23c1cb8450787fa4": "Preparing changes…",
   "e5303c69b96c06dc": "Review changes",
   "c2ab637b0bf64772": "Connecting to your desktop…",
-  "a0b6b4d806b5ec1a": "Restart T3 Code to finish connecting your shortcut.",
+  "65580fb1f224f5fa": "Mulai ulang NusaCode untuk menyelesaikan penyambungan shortcut-mu.",
   "85474a0da7454f91": "Use your desktop's shortcut settings file. A custom --config or NIRI_CONFIG can change its location.",
   "b62fb1454a000d47": "Use your desktop's shortcut settings file. On Omarchy, use your own bindings file, not its defaults.",
   "1fea9b88e86bfcea": ["Backup: ", ["path"]],
@@ -16159,10 +16148,10 @@
   "256a718904049152": "Shortcut",
   "8e69f303e7e62311": "Press your shortcut. Esc cancels.",
   "8ab8ef3dc5c9ccbe": "Only these changes will be saved. We'll keep a backup.",
-  "95e47bf4ef6fd9ca": "Allow T3 Code to read your desktop settings. You'll review any changes here before saving.",
+  "3873b3f62038301b": "Izinkan NusaCode membaca pengaturan desktop-mu. Kamu akan meninjau setiap perubahan di sini sebelum disimpan.",
   "0f3ce8b38a3b806f": "Troubleshooting",
   "b472a7b2482b54bf": "Settings file",
-  "09015c1f17899798": "T3 Code also reads any files included by this file.",
+  "d456a7b6b0d38085": "NusaCode juga membaca file apa pun yang disertakan oleh file ini.",
   "527020f2ae8b43af": [
     "Linked to ",
     {
@@ -16175,14 +16164,14 @@
   "e1fcc4b74faaae02": "Remove shortcut…",
   "efa55bbb1d3aa45e": "Review changes",
   "3e02b74615e20d82": "Manual setup",
-  "5d5c589966c37d41": [
-    "Turn capture off in T3 Code to stop it. Remove the shortcut from ",
+  "76f29eb4d1b09615": [
+    "Matikan capture di NusaCode untuk menghentikannya. Hapus shortcut dari ",
     {
       "i": 1,
       "v": "v"
     },
     " ",
-    "to free up the keys."
+    "untuk membebaskan tombolnya."
   ],
   "4bf700ad94c0c486": "I've added the shortcut",
   "cfbbe439fd61d6dd": "ChatGPT account to connect",
@@ -16192,7 +16181,7 @@
   "647aa17e2ff223b1": "Remove connection",
   "182883a609f139c2": "Continue with ChatGPT",
   "6b9b6ebc5d641bc1": "Your ChatGPT plan is connected",
-  "8eadb8b01f860f30": "Eligible usage in T3 Code uses your ChatGPT plan. Manage your shared usage and any credit settings in ChatGPT.",
+  "cd8586001e4ac716": "Pemakaian yang memenuhi syarat di NusaCode memakai paket ChatGPT-mu. Kelola pemakaian bersama dan pengaturan kredit di ChatGPT.",
   "9fab133b45263f32": [
     {
       "i": 1,
@@ -16207,12 +16196,16 @@
   "e2965944edd98775": "Could not install t3",
   "53d25c6a8148e181": "Could not remove t3",
   "c5e4d388ae5d901d": "Could not add t3 to PATH",
-  "c194e14b8355cfd1": [
-    "Another t3 at ",
+  "30937eb759ea496d": [
+    "t3 lain di ",
     ["path"],
-    " runs first in a new terminal. Remove it to use T3 Code's."
+    " berjalan lebih dulu di terminal baru. Hapus itu untuk memakai milik NusaCode."
   ],
-  "fa6555b0b7d0ae5c": ["Run T3 Code's CLI as `t3` from any terminal in WSL (", ["distro"], ")."],
+  "6b0839fb63670f46": [
+    "Jalankan CLI NusaCode sebagai `t3` dari terminal mana pun di WSL (",
+    ["distro"],
+    ")."
+  ],
   "985671631c3dd1db": [
     "Installed in WSL (",
     ["distro"],
@@ -16227,7 +16220,7 @@
     ["path"],
     ", which is not on your PATH yet. Add its folder to your PATH to run `t3`."
   ],
-  "003d296d65c98d09": "Run T3 Code's CLI as `t3` from any terminal.",
+  "9fbdc47e09cc4a32": "Jalankan CLI NusaCode sebagai `t3` dari terminal mana pun.",
   "497204e7b2dfae2d": ["Installed at ", ["path"], ". Open a new terminal to use it."],
   "08a21c563e58a6e1": [
     "Installed at ",
@@ -16336,10 +16329,10 @@
   "73e395d4cb08ad28": "Installing Codex.",
   "2d911c334e9f2a0d": "Checking Codex.",
   "cbbe7293960a5d6f": ["Using your installed Codex · v", ["version"], "."],
-  "8ab39dcbb580141d": ["Managed by T3 Code · v", ["version"], "."],
+  "371555b10e3a2fda": ["Dikelola oleh NusaCode · v", ["version"], "."],
   "ce84e0c74d921247": "Using your installed Codex.",
-  "971ac9e4c3a1fbad": "Managed by T3 Code.",
-  "76b43259ce12e1d7": "T3 Code downloads and manages Codex for you.",
+  "ca039f1fc0571e04": "Dikelola oleh NusaCode.",
+  "eb15f839da220cc6": "NusaCode mengunduh dan mengelola Codex untukmu.",
   "66f98835467ce801": "Finishing sign-in...",
   "222f13f4adfb81ed": ["Continue as ", ["email"], " on OpenAI."],
   "ba40572040ee5f0f": "Selesaikan proses masuk di browser.",
@@ -16360,7 +16353,7 @@
   "06356117a40f80ea": "Reconnect account",
   "564d9e9e3de4ea8d": "Could not read Codex setup status. Reconnect and try again.",
   "9a12ec418f919ea5": "Path binary",
-  "1e1898a41b16669f": "Selected by T3 Code.",
+  "01b63638d9e0644d": "Dipilih oleh NusaCode.",
   "5154ad8f04662671": "Codex binary path",
   "3dade534f028d632": "Could not read runtime path",
   "9fe8ab688d5a67b8": "Path CODEX_HOME",
@@ -16382,11 +16375,11 @@
     },
     "."
   ],
-  "631ca7968ee42f73": "If sign-in doesn't return to T3 Code, paste the URL from the final localhost page.",
+  "e33b1e54b1a1ac11": "Kalau sign-in tidak kembali ke NusaCode, tempel URL dari halaman localhost terakhir.",
   "90f46dbf8782cfde": "Hubungkan",
   "2c2103f711ffceb5": "Try sign-in in your browser",
   "f2400365e53495c3": "Other ways to connect",
-  "90ad13e5c4703e22": "Use T3 desktop for automatic return",
+  "cf9ad875d74f4577": "Pakai NusaCode desktop untuk kembali otomatis",
   "ee07cdc25d1562d0": "Update Codex",
   "c4e68ca143d1cb28": "Change account",
   "d356add77d113720": "Disconnect",
@@ -16526,7 +16519,7 @@
   "4b3ae2362abf9fda": "Backend WSL",
   "40054beb65cb31c5": "(default)",
   "d239ed7c6e542da6": "WSL only",
-  "b9afdfa7a2a0bdc8": "Run only the WSL backend. T3 Code restarts when this changes.",
+  "0e787a4bd59767a2": "Jalankan backend WSL saja. NusaCode dimulai ulang saat ini diubah.",
   "ba3bf51fa2a6ae22": "Run WSL only",
   "6a8d63ab52d247dd": "Use Tailscale Serve to expose this backend through a MagicDNS HTTPS URL.",
   "98d6a6eacdf5ff2b": "Enable Tailscale HTTPS",
@@ -16549,8 +16542,8 @@
   "a353886ba6693ab7": "Klien yang diizinkan",
   "320abbac2c297ca3": "Enable network access?",
   "e3f8e8aa11137a18": "Disable network access?",
-  "3b8f7de77090e308": "Let your other devices connect to T3 Code over the network. Pair devices to give them access. T3 Code will restart.",
-  "c54e82dfb776c756": "Devices connected over your local network will disconnect. Existing tunnels, such as T3 Connect or Tailscale HTTPS, keep working. T3 Code will restart.",
+  "a0418587009dbc5e": "Izinkan perangkatmu yang lain tersambung ke NusaCode lewat jaringan. Pasangkan perangkat untuk memberinya akses. NusaCode akan dimulai ulang.",
+  "c4816a1708892657": "Perangkat yang tersambung lewat jaringan lokalmu akan terputus. Tunnel yang sudah ada, seperti Tailscale HTTPS, tetap berjalan. NusaCode akan dimulai ulang.",
   "cbe80eca0e698d0a": "Restart and enable",
   "2628614d596fcd69": "Restart and disable",
   "a2d5eb6f5a1d67ea": "Turn off WSL and switch back to Windows?",
@@ -16559,12 +16552,12 @@
   "25514bc3306419ab": "Start the WSL backend",
   "05274816cd0b8669": "Run only the WSL backend?",
   "c3e67c8230a47a12": "Re-enable the Windows backend?",
-  "3cc29418bc44d000": "T3 Code will restart on the Windows backend. Threads and projects opened against WSL stay safe inside the distro and become available again when you re-enable WSL.",
-  "fe18ba9e7509e759": "The WSL backend will stop. Threads and projects opened against WSL stay safe inside the distro, but they'll be unavailable in T3 Code until you re-enable WSL.",
-  "fbf7274fe7a1fbfe": "T3 Code will restart the WSL backend on the new distro. Sessions still running on the current distro will be interrupted.",
+  "89d8ff2c9759a191": "NusaCode akan dimulai ulang di backend Windows. Thread dan project yang dibuka di WSL tetap aman di dalam distro dan tersedia lagi saat kamu menyalakan WSL kembali.",
+  "ce77eef18032f43f": "Backend WSL akan berhenti. Thread dan project yang dibuka di WSL tetap aman di dalam distro, tapi tidak tersedia di NusaCode sampai kamu menyalakan WSL kembali.",
+  "e54030e6447710f2": "NusaCode akan memulai ulang backend WSL di distro baru. Sesi yang masih berjalan di distro saat ini akan terhenti.",
   "bf5ef5a44a36a059": "Run the WSL backend alongside the Windows one, or stop the Windows backend and use only WSL? You can change this later from Settings.",
-  "0255a98cce960cf6": "T3 Code will restart and start only the WSL backend. Your Windows-side projects won't be accessible until you turn this off again.",
-  "1014abcc6eb046f1": "T3 Code will restart and bring the Windows backend back up alongside WSL.",
+  "f360a16ccdc682fd": "NusaCode akan dimulai ulang dan hanya menjalankan backend WSL. Project di sisi Windows tidak bisa diakses sampai kamu mematikan ini lagi.",
+  "3d1aba8572f99530": "NusaCode akan dimulai ulang dan menyalakan lagi backend Windows bersama WSL.",
   "033c5775e5fb5b00": "Use only WSL",
   "c920939b5c6dd8af": "Run both backends",
   "81c78109f4ae0e38": "Switch to Windows",
@@ -16594,10 +16587,10 @@
   "5efa21c55ba2ac54": "This connection can create access links but cannot view authorized clients.",
   "40335d08877bc746": "Applying…",
   "84fc63fcbcce915e": "Disable Tailscale HTTPS?",
-  "ffc4349140138783": "T3 Code will restart the local backend without Tailscale Serve.",
+  "2fb434a45d40c8e7": "NusaCode akan memulai ulang backend lokal tanpa Tailscale Serve.",
   "336b538d6e55ed78": "Restarting…",
   "cd7ad8d91a063d09": "Set up Tailscale HTTPS?",
-  "fba4061567111460": "T3 Code will restart the local backend with Tailscale Serve enabled and ask Tailscale to proxy HTTPS traffic to this backend.",
+  "edeeb1d53879640f": "NusaCode akan memulai ulang backend lokal dengan Tailscale Serve menyala dan meminta Tailscale meneruskan lalu lintas HTTPS ke backend ini.",
   "2a0148ea9068a814": "HTTPS port",
   "7f4f2ba57d3d1c76": "Enter a port from 1 to 65535.",
   "82af9c66caf2f40c": "HTTPS endpoint",
@@ -16629,12 +16622,16 @@
   "60edca873aeab5aa": "These databases still hold space freed by history cleanup. Run the command on each machine to reclaim it. It restarts the background service. Quit the desktop app first if it hosts the environment.",
   "63e94f9165c2d8be": [["amount"], " on ", ["environment"]],
   "5e566004b35a229c": ["Reclaiming ", ["amount"], " on ", ["environment"]],
-  "b1212aaa86cd9e37": ["T3 Code there restarts and is back in about ", ["minutes"], " min."],
-  "891e6a0042a5823d": ["Could not reclaim space on ", ["environment"]],
-  "ef19ce3a31623053": [
-    "Restarts T3 Code there. It will be offline for about ",
+  "c5b4ee247a86bcc5": [
+    "NusaCode di sana dimulai ulang dan kembali dalam sekitar ",
     ["minutes"],
-    " min."
+    " menit."
+  ],
+  "891e6a0042a5823d": ["Could not reclaim space on ", ["environment"]],
+  "d9f54f8cdd83ba6c": [
+    "Memulai ulang NusaCode di sana. NusaCode akan offline sekitar ",
+    ["minutes"],
+    " menit."
   ],
   "127d03b4d22e1c7e": ["The last attempt failed: ", ["reason"]],
   "2b083cdcf213ce2f": "Reclaim",
@@ -16652,18 +16649,18 @@
     },
     "?"
   ],
-  "40864ced7f2450e1": [
-    "T3 Code on ",
+  "822d66809e65f6d1": [
+    "NusaCode di ",
     {
       "i": 1,
       "v": "v"
     },
-    " stops, rebuilds its database, and starts again. It will be offline for about ",
+    " berhenti, membangun ulang database-nya, lalu jalan lagi. NusaCode akan offline sekitar ",
     {
       "i": 2,
       "v": "v"
     },
-    " min. Running agents stop when it restarts."
+    " menit. Agent yang sedang berjalan berhenti saat dimulai ulang."
   ],
   "c56b618d212bf018": "Restart and reclaim",
   "2f712bd044f73b7d": "Checking environments…",
@@ -16770,7 +16767,7 @@
   "e2ac02a6e1c73828": ["Failed to send ", ["signal"], "."],
   "ce6972cd8f367f64": ["Could not send ", ["signal"]],
   "ffdd21efa04271ce": "Process already exited",
-  "9dc8e988e685158a": "The process is not a child of the T3 Server. It might already have exited.",
+  "a7404f80e4128137": "Proses ini bukan turunan dari server NusaCode. Mungkin proses itu sudah berhenti.",
   "ed33043f6024489c": "Connect an environment to see diagnostics.",
   "09dcfad3da6317c4": "Checking diagnostics access…",
   "3eb589386105b027": "Proses live",
@@ -16785,7 +16782,7 @@
   "d489f6ab9a0ef0cd": "Resource History",
   "2f19f17367b3ab23": "Refresh resource history",
   "cb4cf9fd738f6d4d": "CPU Time",
-  "4721d7f4ca1f7953": "Approximate active CPU time for the T3 server root process and its descendants during the selected window. It grows only while sampled processes use CPU and older samples leave as the window moves.",
+  "b1edcec4cfb56319": "Perkiraan waktu CPU aktif untuk proses root server NusaCode dan turunannya selama jendela yang dipilih. Nilainya hanya bertambah saat proses yang diambil sampelnya memakai CPU, dan sampel lama keluar saat jendela bergeser.",
   "683c45c1912cd9de": "Samples",
   "c3b9d0afcb711282": "In-memory process samples retained by the server. The server samples only while diagnostics is open, and this resets when the server restarts.",
   "6fc1033f8bf7f4ed": "Interval",
@@ -17253,9 +17250,9 @@
   "82af8a0e0d14fc69": "Custom search URL",
   "31d7676b713825e4": "Use %s where the search terms go.",
   "a34a786b38317a5a": "Enter an http or https URL containing %s. Searches use DuckDuckGo until then.",
-  "990d57f287b68a18": "Clicking a pull request link opens it in T3 Code. Turn off to open pull request links like any other link, on your git host.",
-  "7db68e9926f245ec": "Reset open pull requests in T3 Code to default",
-  "90aa1603550454ad": "Buka pull request di T3 Code",
+  "8da4eb9906c8c71c": "Mengklik link pull request membukanya di NusaCode. Matikan untuk membuka link pull request seperti link lain, di git host-mu.",
+  "a7569d270b3b3be2": "Kembalikan buka pull request di NusaCode ke bawaan",
+  "c45c9dd719b8caed": "Buka pull request di NusaCode",
   "62017ef7b25bf4cd": "Device settings not saved on all environments",
   "1fa14cc049b3d8bc": ["Could not update ", ["environments"], "."],
   "b54d5742ca89d371": "Update",
@@ -17483,7 +17480,7 @@
   "7baeba88b961ec4c": "Pengaturan untuk seluruh environment. Pilih Semua proyek untuk mengubahnya.",
   "ba861fd9cbf4595e": "Connect an environment to change keybindings.",
   "d2579ef5c9a5da83": "This connection can view keybindings but cannot change them.",
-  "64b7e0256ef5677d": "T3 Code does not recognize this condition yet. It can still be saved, but it may not match unless the runtime provides it.",
+  "978493ddd26d9377": "NusaCode belum mengenali kondisi ini. Kondisi ini tetap bisa disimpan, tapi mungkin tidak cocok kecuali runtime menyediakannya.",
   "be1f3ea0fa490562": "The most recent matching binding wins when both conditions can apply.",
   "bc73d7a0c9ccc021": "Fix the expression above to continue editing visually.",
   "7189314b73d9fe61": "Unassigned",
@@ -17496,7 +17493,7 @@
   "7649181bd2173f19": "Otomatis",
   "a0027242afc82925": "Agent tidak mengirim feedback ke tim T3.",
   "a5660eb857f3a3e2": "Saat kamu minta, agent menampilkan laporan singkat tentang T3 Code dan mengirimnya ke tim T3 kalau kamu setujui.",
-  "f3bab99c3035d8e4": "Agent juga melaporkan masalah T3 Code yang mereka temui sendiri, misalnya tool T3 yang gagal.",
+  "f3bab99c3035d8e4": "Agents also report T3 Code problems they hit on their own, such as a T3 tool that failed.",
   "9d32746c0e493ffb": "Beta",
   "305873990baf4738": "Group sidebar threads into project folders. Pinned threads stay on top, and Snoozed and Settled stay below the folders.",
   "36cb362e5532a52c": "Matikan sidebar polos",
@@ -17512,8 +17509,8 @@
   "0fe6e693462795bc": "beta grup thread warna tint latar sorotan sidebar",
   "53d1365efb943e75": "Share a thread with a guest who watches it live in a browser and sends messages you approve. Sign in to T3 Connect to use guest links.",
   "8d64869059ad6f90": "Link tamu",
+  "be78fd00d5e6e2b5": "Jalankan workflow bertahap dari file di folder workflows di folder data NusaCode server ini. Buka dari command palette. Saat mati, tidak ada yang berjalan dari folder itu; run menunggu sampai fitur ini menyala lagi.",
   "1c1929d5704758d3": "Environment tertaut",
-  "612cd1682e2c6ea7": "Run multi-step workflows from files in the workflows folder of this server's T3 home. Open them from the command palette. While off, nothing in that folder runs; runs wait until it is on again.",
   "b43641ed4dc3539a": "Workflow",
   "1740c3938dd7faa9": "How many skipped runs each workflow keeps in its history. Older skipped runs are deleted; runs that did something are always kept.",
   "a8db80235fa5f820": "Reset skipped runs kept to default",
@@ -17522,10 +17519,10 @@
   "8c876bf61f962449": "Tampilkan prediksi pesan berikutnya di kotak pesan kosong setelah satu giliran, untuk provider yang mendukungnya. Tab memakainya di web dan desktop, Space di mobile. Masing-masing adalah satu request cache tambahan di paket kamu. Thread yang terbuka mungkin perlu restart untuk menerapkan perubahan.",
   "ab8c13ed56c1c28b": "Sarankan prompt berikutnya",
   "bfe8496c33b2169d": "Pemadatan latar belakang",
-  "4674823505f89562": "Agents reach HTTP MCP servers through T3 Code, which signs them in and keeps the sign-in out of the agent's config. Servers signed in elsewhere sign in again here. Open threads switch over when their agent restarts.",
+  "221ac08e152d3d07": "Agent menjangkau server MCP HTTP lewat NusaCode, yang memasukkan sign-in untuk mereka dan menjauhkan sign-in itu dari config agent. Server yang sudah sign-in di tempat lain harus sign-in lagi di sini. Thread yang terbuka beralih saat agent-nya dimulai ulang.",
   "889c35cc22f62748": "Gateway MCP",
   "a9a30551ce8c448f": "Simlock device hosts",
-  "852caba091be79ab": "On a Mac, clone new worktrees from a checkout cached in the T3 home folder instead of writing every file. Uses Git’s normal checkout when it can’t. Turning it off deletes the cache.",
+  "e1f2a131d2c79e25": "Di Mac, clone worktree baru dari checkout yang di-cache di folder data NusaCode alih-alih menulis setiap file. Memakai checkout Git biasa kalau tidak bisa. Mematikannya akan menghapus cache.",
   "eaa192350a5a77de": "Checkout worktree cepat",
   "c883c4e2a030429c": "Mesin yang dipilih memakai mode feedback agent yang berbeda.",
   "81db114dcfa23e26": "Feedback agent",
@@ -17539,8 +17536,8 @@
     },
     ". Turning it off stops every guest link."
   ],
-  "ce6a3933a976ac7e": [
-    "Let the Device panel lease simulators and emulators from your own",
+  "b2d3efb5804c932c": [
+    "Izinkan panel Device meminjam simulator dan emulator dari pool",
     " ",
     {
       "t": "a",
@@ -17548,14 +17545,14 @@
       "c": "Simlock"
     },
     " ",
-    "pool, added in",
+    "milikmu sendiri, yang ditambahkan di",
     " ",
     {
       "t": "Link",
       "i": 2,
       "c": "Devices"
     },
-    ". An alpha that may change or break. T3 Code never installs Simlock."
+    ". Versi alpha yang bisa berubah atau rusak. NusaCode tidak pernah memasang Simlock."
   ],
   "3836976622328d61": "What agents here may do there",
   "b20c269e7ad96f42": "An agent never gets more access there than its own mode here. Below full access, it can change only threads this link started, not that machine's own threads, projects or settings.",
@@ -17643,7 +17640,7 @@
   "03860d65c4052ab5": "Checking which machines are already linked…",
   "6ae265d3fb660da8": "Could not load linked environments",
   "0b6c86f601844b68": "No linked environments",
-  "d50466100b38d76a": "Link another machine running T3 Code, such as a VPS, so agents here can launch and drive threads there.",
+  "dbb43b8ef82b9bd9": "Tautkan mesin lain yang menjalankan NusaCode, seperti VPS, supaya agent di sini bisa meluncurkan dan menjalankan thread di sana.",
   "193ef0f7d070bed2": [["via"], " could not get a pairing code from ", ["target"]],
   "bd3cdefd7c725f7f": "Enter its address and a pairing code from it instead.",
   "0e731b3862330fb5": "Could not link the environment",
@@ -17668,10 +17665,10 @@
     " ends too if it answers."
   ],
   "0c2beb684fd0c722": [["label"], " did not answer"],
-  "17acf807aa38a29a": [
-    "Revoke \"T3 Code · …\" in ",
+  "430f8944019b8a35": [
+    "Cabut \"NusaCode · …\" di Sharing & access milik ",
     ["label"],
-    "'s Sharing & access to end the session there too."
+    " untuk mengakhiri sesi di sana juga."
   ],
   "135dc50eb50cd920": "Could not forget the link",
   "130e51beb6cf5aad": "Link an environment",
@@ -17689,25 +17686,25 @@
   "0437f14dc850d81d": [["environment"], " load preference"],
   "a49a651079f9664d": "New threads in shared projects start on the machine with the most free CPU and memory, weighted by each machine's preference.",
   "eee9cceb562f819c": "Couldn't change this setting.",
-  "d05c902c7595fac6": "Run agents on this computer. Turn off to use T3 Code only with remote environments.",
+  "f65d3542dc91378a": "Jalankan agent di komputer ini. Matikan untuk memakai NusaCode hanya dengan environment remote.",
   "6dae9abc78e31699": "Turned off. Agents only run in remote environments.",
   "c876a52d35e9bda6": "Environment lokal",
   "98f22d2462790e6b": "Turn off local environment?",
   "b0923967c1b81c03": "Turn on local environment?",
-  "7df5338e0ff40aa1": "T3 Code will restart without running a server on this computer. Any agents and terminals running here will stop, and other devices will no longer be able to connect to this computer. Your projects, history, and remote environments are unaffected.",
-  "e23483a27292247a": "T3 Code will restart and start running a server on this computer again.",
+  "618d8cf3f2934f0a": "NusaCode akan dimulai ulang tanpa menjalankan server di komputer ini. Agent dan terminal yang berjalan di sini akan berhenti, dan perangkat lain tidak bisa lagi tersambung ke komputer ini. Project, riwayat, dan environment remote kamu tidak terpengaruh.",
+  "9f5ece14f4d61319": "NusaCode akan dimulai ulang dan menjalankan server di komputer ini lagi.",
   "ad4c0dc7cb149010": "Restart and turn off",
   "6cf55bab5d92fa90": "Restart and turn on",
   "46d479d1b152442f": ["Saved ", ["server"]],
   "d4a54e392cc7b9aa": ["Added ", ["server"]],
   "f59c4eab59b5c8dd": "Add an MCP server",
   "d3262164682ff1f5": ["Edit ", ["server"]],
-  "66436082d2f0231b": ["Add ", ["server"], " to T3 Code"],
-  "8c7e8e15a62e2dea": "How T3 Code reaches it",
+  "2dd6b4b6d3c481a5": ["Tambahkan ", ["server"], " ke NusaCode"],
+  "5edb6437eff216a7": "Cara NusaCode menjangkaunya",
   "b9c4c7d3dfe7987e": "Client registration",
   "e97d4e7821636f8b": "Saved. Type to replace it.",
   "29dd981bf838aad1": "Only if the client has one",
-  "a09e9567c6f08d66": ["T3 Code doesn't keep these settings: ", ["settings"], "."],
+  "c64bf67aa9b453f5": ["NusaCode tidak menyimpan pengaturan ini: ", ["settings"], "."],
   "be21b2f58d2e4c60": "Header name",
   "1894118c5ac15892": "Variable name",
   "3bcdb4aa83c99ebf": "Value",
@@ -17715,7 +17712,7 @@
   "9d81377ebcc1ad8c": ["Value of ", ["name"]],
   "305dbd9eab931373": "Remove header",
   "a8f1086a51ee475d": "Remove variable",
-  "6c0859dc1af3b156": "Every agent gets it from T3 Code. The agent's own config stays as it is.",
+  "d51d7bc4435dc1c1": "Setiap agent mendapatkannya dari NusaCode. Config agent itu sendiri tetap seperti apa adanya.",
   "c6441dec648218e1": "Every agent in this environment gets it.",
   "dc634d8a4725cea7": "URL",
   "4b38d6d240fa28ea": "Arguments, one per line",
@@ -17735,15 +17732,15 @@
   "8bc4b2121710b2ea": "Client registration",
   "5f35cdb6701a255d": "Automatic",
   "503855211a14e0ae": "Manual",
-  "f119b08bc6441449": "Use a client you registered with the server, for servers such as Google's that don't let T3 Code register one.",
-  "86e96d05466345ab": "T3 Code registers a client itself when the server signs in with OAuth and allows it.",
+  "f59ba94cc4f0b08a": "Pakai client yang kamu daftarkan di server, untuk server seperti milik Google yang tidak mengizinkan NusaCode mendaftarkan client sendiri.",
+  "dc89188c7d7c28ea": "NusaCode mendaftarkan client sendiri saat server memakai sign-in OAuth dan mengizinkannya.",
   "43c1f0f9ff920a00": "Client ID",
   "c684ff9c409fc8c0": "Client secret",
   "2645be659a9140fb": "Issuer, if not the server's own",
   "7cdd2d273988c65d": "Token endpoint, if not on the issuer's address",
   "ef9d2fa913e924e7": "This MCP server no longer exists.",
   "27b44316eab62b46": "Add server",
-  "47ad995f980033f7": "T3 Code already has a server with this name.",
+  "79de3f4241847c60": "NusaCode sudah punya server dengan nama ini.",
   "d5ae1220fef464ca": "Use lowercase letters, digits, - and _, starting with a letter.",
   "b8f689eb90bde889": "Enter the command that starts the server.",
   "5997d8db800cf069": "Enter the server's URL.",
@@ -17780,21 +17777,6 @@
   "9c44d877725e13a7": "Connect to your server from your phone or tablet.",
   "a70037f5ab490816": [["store"], " link"],
   "cdcdc54a444a3636": "Scan with your phone camera.",
-  "3f2d35c74165d3fb": [
-    "We do not recommend managing multiple ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " accounts in T3 Code.",
-    " ",
-    {
-      "t": "a",
-      "i": 2,
-      "c": "More info"
-    }
-  ],
-  "b98758fde5f1896b": "Notifikasi sistem saat thread selesai, gagal, atau butuh masukan atau persetujuan. Berlaku untuk perangkat ini selama T3 Code terbuka.",
   "8f3543ce0f2efc8f": "Notifikasi butuh browser yang didukung lewat HTTPS, atau aplikasi desktop. Opsi suara saja tetap tersedia.",
   "ef17f1556922239b": "Notifikasi tidak tersedia di browser ini. Opsi suara saja tetap tersedia.",
   "9ee6f063bf6f5ed6": "Izinkan notifikasi di pengaturan browser atau sistem, lalu pilih opsi ini lagi. Opsi suara saja tetap tersedia.",
@@ -18246,7 +18228,7 @@
   "49c842ce00271970": "Path ke binary Kiro CLI.",
   "8c50f508a32ef536": "Path ke binary Muse Code di environment ini. Masuk dengan muse login di host tersebut.",
   "55c5e772a15a272b": "Path ke binary OpenCode.",
-  "a52641d13d0ce376": "Kosongkan agar T3 Code menjalankan server saat dibutuhkan.",
+  "1500419fc0410f59": "Kosongkan agar NusaCode menjalankan server saat dibutuhkan.",
   "85ed7d87f9d82e97": "Disimpan terpisah di host.",
   "05100e67460b0231": "Path ke binary Pi coding agent.",
   "0cd1d572e8d4d0de": "Argumen CLI tambahan yang diteruskan ke pi --mode rpc saat sesi dimulai.",
@@ -18295,8 +18277,7 @@
   "e466d65f3252de93": ["Tidak bisa memperbarui ", ["provider"]],
   "f3d22b20bb1626fd": "Perintah pembaruan provider tidak bisa dijalankan.",
   "bf8dc75bfb03ff52": "Tidak bisa memperbarui instance provider",
-  "1e152e52e1854268": "Environment ini belum mendukung pengaturan ini. Perbarui T3 Code di sana.",
-  "16cd2351d95d9dbc": "This setting no longer exists in the T3 Code version this environment runs.",
+  "3c3e16b1ab12253e": "Environment ini belum mendukung pengaturan ini. Perbarui NusaCode di sana.",
   "169deb753849aaea": ["Hapus instance provider ", ["provider"], "?"],
   "c7cbf68c5346e288": "Tidak bisa menghapus instance provider",
   "e2b388715f77b641": "Provider dihapus, tapi file yang dikelola masih tersisa",
@@ -18364,6 +18345,7 @@
   "5970e844f127f37f": "Hapus runtime yang diunduh",
   "b539d9ac22f1d10e": "Cek ulang status setup",
   "47707c446d5d4f6b": "Lewati dulu",
+  "a639460b648c334d": "Selamat datang di NusaCode",
   "b745d481a18e6108": "Off",
   "66767f7dc1521327": "Read PRs",
   "37db37a785bc7fb1": "Read and act",
@@ -18373,7 +18355,7 @@
   "e91d7f236678f00d": [["environment"], " pull request routing"],
   "ae4761ddc038b102": "Machines you trust here can read PR data through each other's source control access. Enable both machines. Read and act may use broader permissions than the machine that owns them. This applies only to this device.",
   "add9fe899cdbb545": "Connect to this environment to rename it.",
-  "b628f596e7e9e45d": "Update T3 Code on this environment to rename it.",
+  "200e21ecdb9e0d6a": "Perbarui NusaCode di environment ini untuk mengganti namanya.",
   "d9b307729a2ddeaf": "Machine name",
   "7a5b4572ef7aeae7": "Rename environment",
   "5316e9d9a5da0eb9": [["value"], "s"],
@@ -18398,7 +18380,7 @@
   "400a0f9306c4cf67": "Renderer",
   "c087e1da0dc9378b": "Electron utility",
   "3cbac41eddac50a5": "Monitor",
-  "82d18b1120d49c38": "T3 process",
+  "7dbb1750389efafd": "Proses NusaCode",
   "addc78bb457301d6": "Storage bytes",
   "dbcb24b060cb8669": "Logical bytes",
   "002cdca641ce0cb6": "All I/O bytes",
@@ -18534,7 +18516,7 @@
   "cd6fd6913adfa373": "Count",
   "4d05417a58dd4fc2": "No instrumented application I/O has been recorded yet.",
   "ca04162de1fbce83": "Refresh telemetry snapshot",
-  "2b067fba95e3312b": "T3 system footprint",
+  "55eced15324d760a": "Jejak sistem NusaCode",
   "68adbf70a881158a": "Live native counters for the server, providers, terminals, desktop processes, and the monitor itself.",
   "d8aa38c63052c605": "Retry monitor",
   "1486685f8451aff4": "Host state",
@@ -18618,7 +18600,7 @@
   "62af7bbbac72b205": "T3 Connect is on. Reachability has not been checked yet.",
   "fecead165d17a845": "T3 Connect is out of sync. This environment is linked only to publish agent activity, so other devices cannot connect. Turn T3 Connect on to repair it.",
   "96c9afd98d0a44c0": "This environment was removed from T3 Connect. Run `t3 connect link` on the host to link it again.",
-  "a34cfac991ecd766": "Run `t3 connect link` on the host, then restart T3 Code there.",
+  "a297ec2132c61113": "Jalankan `t3 connect link` di host, lalu mulai ulang NusaCode di sana.",
   "6e2e0ba1e1976ebf": "Sign in to send activity to mobile notifications and Live Activities.",
   "ca17332d83eb1bd3": "Send activity to mobile notifications and Live Activities without T3 Connect.",
   "d7034d415686736e": "Publish agent activity to mobile clients",
@@ -18746,7 +18728,7 @@
   "4f24fa4f183c947d": "Invalid interval",
   "20ff7cde5d7004c3": "Enter an interval of at least one minute.",
   "5e234c337a1af33b": "Once is not available here",
-  "5c0fceefa6b12b2c": "This environment runs an older T3 Code. Update it to schedule a one-time task, or pick another schedule.",
+  "7ec159597c8e9391": "Environment ini menjalankan NusaCode versi lama. Perbarui untuk menjadwalkan task sekali jalan, atau pilih jadwal lain.",
   "99799e968e7056d2": "Checkout path is required",
   "cab08d42617e77cc": "Enter the path of the checkout to run in.",
   "e9cb2528597b7ea5": "Could not save scheduled task",
@@ -18891,13 +18873,13 @@
   "64f4418aeb64d5dc": "Add a 1Password account, then pick it as the source of a provider variable.",
   "89f807b5e63060fe": "Toggle account visibility",
   "c65abbd37077ac5b": ["Unsupported provider (", ["kind"], ")"],
-  "4894cdf29cd39a41": [
-    "Update T3 Code on ",
+  "833dd6acd212cd36": [
+    "Perbarui NusaCode di ",
     {
       "i": 1,
       "v": "v"
     },
-    " to manage its secret providers."
+    " untuk mengelola penyedia secret-nya."
   ],
   "13d4f258e93f1dc1": "Connect an environment to manage the secret providers its provider variables read from.",
   "613ad09677b05c45": "Environment-wide setting. Select All projects to change it.",
@@ -19226,7 +19208,7 @@
   ],
   "f21837892a7c1322": "Lihat agent kamu, impor proyek, dan siapkan ponselmu.",
   "4caaafb5bd6e5556": "Legal",
-  "3f03f3e80b3c8c28": "Cara kami menangani data kamu, termasuk data penggunaan produk pseudonim yang dikumpulkan T3 Code.",
+  "c90719bebc5b58a4": "Apa saja yang keluar dari komputermu. NusaCode tidak mengirim data pemakaian produk.",
   "839480a750be0623": ["Cara kami menangani data kamu. ", ["telemetryOff"]],
   "3f93163901c54d8f": "Pemberitahuan untuk dependensi, aset, dan tool opsional yang dipakai NusaCode.",
   "cb0d652b9dbe7e33": "Unofficial fork",
@@ -19594,7 +19576,7 @@
   "7c4ba57761477cff": "Couldn't allow app text capture",
   "f39eb68f8fe1edc6": "Could not check this shortcut.",
   "33de3826e1268c6a": "Press your shortcut. Esc cancels.",
-  "fe5dae7423558ddf": ["T3 Code already uses this for \"", ["command"], "\"."],
+  "a26e2b39fa3e5d2c": ["NusaCode sudah memakai ini untuk \"", ["command"], "\"."],
   "eb34ce091b425e55": "Checking shortcut…",
   "8babdbdd84de9c84": "Ready to save.",
   "3f6cbae9912730a2": "Try a shortcut such as Ctrl+Shift+2.",
@@ -19633,7 +19615,7 @@
   "2d192f49e02b8859": "Access",
   "17c269657b2c23a1": "Shortcut",
   "1815b62081d354ef": "Install the extension",
-  "61012ca3fada17ac": "The T3 Code GNOME extension lets you capture other windows and bring them into your draft. Sign out once after installing.",
+  "d4ce5cef495a2027": "Ekstensi GNOME NusaCode memungkinkanmu menangkap jendela lain dan membawanya ke draft. Keluar (sign out) sekali setelah memasangnya.",
   "08a52827eb121ee5": "Extension installed",
   "82803d4b15897dd5": "Save your work, then sign out and back in. Your setup will be waiting here.",
   "7fa9827113b721e0": "Update the extension",
@@ -19641,13 +19623,13 @@
   "c0b46f14d6e28750": "Allow GNOME extensions",
   "18d968335ebca0e2": "Open GNOME Extensions and turn on extensions, then check again.",
   "9f3f07294dea7d56": "Enable the extension",
-  "d68983a388835743": "Enable T3 Code SnapShots to start capturing windows.",
+  "ce8343788f0e2412": "Aktifkan NusaCode SnapShots untuk mulai menangkap jendela.",
   "a89203266254bb69": "Capture is ready",
   "f9e09253d998c3a3": "Next, choose your shortcut.",
   "76a265aaea458a65": "Automatic capture isn't available",
   "a34017c7bb90d72b": "Use Take snapshot from the command palette to choose a window.",
   "9368ba432b822921": "Couldn't set up the extension",
-  "b699ae86604091ff": "Check T3 Code SnapShots in GNOME Extensions, then try again.",
+  "8be12eca850e1608": "Periksa NusaCode SnapShots di GNOME Extensions, lalu coba lagi.",
   "b330a212b79494e3": "Let's try that again",
   "b2ade4e31e35e148": "Couldn't check snapshots. Try again to continue.",
   "40ad1b4baf743921": "Check capture access",
@@ -19656,7 +19638,7 @@
   "0cc7fef8947a1735": "Try reinstalling the capture helper, then check again.",
   "09b4a36d585552d2": "Update the capture helper",
   "b360e6afc4560223": "Allow snapshots",
-  "be40edef8eae1849": "T3 Code's capture helper lets you capture other apps and return to your draft. It's included with T3 Code.",
+  "d86914be03dca698": "Helper capture NusaCode memungkinkanmu menangkap aplikasi lain dan kembali ke draft. Sudah termasuk di NusaCode.",
   "1c17416799e52ded": "Choose a window each time",
   "83c414f0c86928ae": "Your desktop doesn't support automatic capture. You'll choose the window to capture instead.",
   "f23678ed61f02362": "Your desktop may ask for permission when you first capture.",
@@ -19687,7 +19669,7 @@
   "065d4e8c98bf7fd1": "Reinstall helper",
   "96f626130ea0ccc5": "Capture needs attention. Go back to check access.",
   "435b1ca4e061c17d": "Couldn't finish this step. Try again or check Advanced for help.",
-  "cb2d986e3d65b30a": "Included with T3 Code. No download needed.",
+  "c15c5233fe387ab2": "Sudah termasuk di NusaCode. Tidak perlu unduh.",
   "e67452f247cc5272": "Disable extension",
   "199401965e68b97b": "Remove capture helper",
   "1da20f6040c60f86": [
@@ -19874,7 +19856,6 @@
   "2cc1ee6977e4b43a": "Approve the app on GitHub to finish signing in.",
   "7979a498bb621ce5": "A far higher GitHub API rate limit than a personal token or gh login.",
   "f3884f4e29e50718": "Masuk dengan GitHub",
-  "edf393ff951b533a": "Selamat datang di T3 Code",
   "f932a5c20cca3fa7": "Masuk di bawah untuk pengalaman terbaik",
   "4ce0ed431793c08c": "Masuk dengan Google",
   "ac1c9d60f51adb0b": "Masuk dengan email",
@@ -20121,7 +20102,7 @@
   "4d6851557ad60082": "Uncommitted changes",
   "768b9a26068535b1": "Edited tracked files",
   "80efb3b748eec039": [["counts"], " on every machine"],
-  "a075d846d0c9faef": "Folder where new worktrees are created, on any drive, such as D:\\worktrees or ~/worktrees. Existing worktrees stay where they are. Leave empty to use the T3 home folder.",
+  "9ff21854053d6529": "Folder tempat worktree baru dibuat, di drive mana pun, seperti D:\\worktrees atau ~/worktrees. Worktree yang sudah ada tetap di tempatnya. Kosongkan untuk memakai folder data NusaCode.",
   "d8db23c37e3b4683": "Reset worktree location to default",
   "06488e13efb35ebc": "Lokasi worktree",
   "95e2dbc011342486": ["Decrease ", ["label"]],
@@ -20499,7 +20480,7 @@
   "2d5c2ae988aab0e2": "File tema itu tidak valid.",
   "e0dba26c06830eb7": "Pilih file",
   "7a0519cb192a9918": "Membaca…",
-  "d9faaa2e9a656592": "Lepas file .json T3 Code atau VS Code di sini",
+  "ebd1110b466c70cf": "Lepas file .json NusaCode atau VS Code di sini",
   "d9b33fc9ec6e71e5": "Tambah tema",
   "bd980445dcea2bc1": "atau impor file",
   "00980f2deaad3a4c": "JSON tema",
@@ -20641,8 +20622,10 @@
   "7f29049c25857579": ["Signed out of ", ["server"]],
   "50c4ca8304c74866": ["Couldn't remove ", ["server"]],
   "e63d54d19bfab6c5": ["Removed ", ["server"]],
+  "31b5ee41a8b46a03": ["Hapus ", ["server"], " dari NusaCode"],
   "3945df5ce3096fc9": ["Sign out of ", ["server"]],
   "ca1bdac0c5379462": ["Check ", ["server"], " again"],
+  "a37c80fe07044fe8": ["Nyalakan lagi ", ["server"], " untuk agent di NusaCode"],
   "68175de4e6df4d1d": ["Remove ", ["server"], "?"],
   "88159ef0732ea254": [
     [
@@ -20656,18 +20639,16 @@
   ],
   "7acaee18e3a7470e": [["provider"], " needs a sign-in"],
   "30a9a76e5bc07697": ["Failed to start in ", ["provider"]],
-  "961326a902d7b9df": ["Remove ", ["server"], " from T3 Code"],
-  "84f36e855a325b37": "Agents in T3 Code will stop loading this server. The original config stays in place. You can turn it back on under Found in your agents.",
   "ed16b7112186fcee": "Found in your agents",
   "ac0e43322ffe0fa7": "Show servers from",
-  "79a8700babd53540": "Already in T3 Code.",
-  "4d1ac47e59ac5c68": "Uses SSE, which T3 Code doesn't support.",
+  "cdb1ff3ac7282311": "Sudah ada di NusaCode.",
+  "c4ac7e9345fc19bd": "Memakai SSE, yang tidak didukung NusaCode.",
   "62f675cebd956a18": "Turned off",
-  "e2ee6e4a9f2bcaaa": "Turned off in settings. T3 Code still holds its sign-in.",
+  "8aa46a56a407ee4d": "Dimatikan di pengaturan. NusaCode masih menyimpan sign-in-nya.",
   "0462bb0803bc46c8": "Local",
-  "cc1a9b02fe13c9a9": "Runs on this machine. T3 Code still holds its sign-in.",
+  "ed1bf0e9c047c737": "Berjalan di mesin ini. NusaCode masih menyimpan sign-in-nya.",
   "4fb23f60717d69d3": "Plain HTTP",
-  "507dc2d8e54de112": "Plain HTTP to another machine; T3 Code won't send it a sign-in. T3 Code still holds its sign-in.",
+  "8a65d778d580afef": "HTTP biasa ke mesin lain; NusaCode tidak akan mengirim sign-in ke sana. NusaCode masih menyimpan sign-in-nya.",
   "eb18941d08cbd941": "Unreachable",
   "56f2dbd498ad43c7": "Couldn't reach it to check for a sign-in.",
   "6e26e63dc5feafca": "Uses headers",
@@ -20677,7 +20658,7 @@
   "9eac33b5dfe37339": "Needs no sign-in. Every agent gets it.",
   "c81395b5770debd2": "Needs no sign-in. Every agent in this project gets it.",
   "df44fd2648fe2216": "Runs on this machine; agents start it themselves.",
-  "9707bea3eb79cb1a": "Plain HTTP to another machine; T3 Code won't send it a sign-in.",
+  "d9a91620bca55a48": "HTTP biasa ke mesin lain; NusaCode tidak akan mengirim sign-in ke sana.",
   "87f474254f5564fe": "Turned off in settings.",
   "d7bf7c4fdd617190": "Checking your MCP servers…",
   "0b5843cf39b250c2": "Couldn't check your MCP servers",
@@ -20693,10 +20674,10 @@
   "1513719fec2eab1c": "Signed in",
   "09699211838572a5": "Needs sign-in",
   "4cfc9c05b5b568d7": "Other servers",
+  "73071cf56446b397": "Agent di NusaCode akan berhenti memuat server ini. Config aslinya tetap di tempatnya. Kamu bisa menyalakannya lagi di Found in your agents.",
+  "c0a1b4092fd677d0": "NusaCode akan sign out kecuali ada konfigurasi lain yang memakai sign-in ini.",
+  "5affa984970c8ab7": "Agent tidak lagi mendapatkannya dari NusaCode.",
   "ce3e67b64d87bb9c": "Signing out…",
-  "1982fcdabf3508e7": "T3 Code signs out unless another configuration uses this sign-in.",
-  "e1c877654d08f0ac": "Agents stop getting it from T3 Code.",
-  "871c4d2ef9412bb1": "Servers from your agents' own configs. Adding one copies it to T3 Code without changing their files.",
   "7d15dc75ec276b91": "Reading your agents' configs…",
   "14f96c8b70800339": "Couldn't read your agents' configs",
   "afa0931235ed3081": "No MCP servers found",
@@ -20743,7 +20724,7 @@
   "f33eefd0ed491c5f": ["This app downloaded ", ["downloaded"], ", not ", ["version"], " or newer."],
   "203b0c7de6b8a59b": ["Switch to ", ["label"], "?"],
   "b12bea69716ccd10": "This app's updates are off here, so reinstall it yourself to switch.",
-  "b5e89aa812a44aa8": "If T3 Code does not reopen after it restarts, open it again.",
+  "aee0d1f01030c7eb": "Kalau NusaCode tidak terbuka lagi setelah dimulai ulang, buka lagi secara manual.",
   "af1ffbe630449b72": ["Switch to ", ["label"]],
   "3f2a49a89d19f97d": [
     "Switch to ",
@@ -20925,6 +20906,21 @@
   "111dbc8f88feacff": "No languages match.",
   "003aa9115365f752": "Sort by",
   "736406a96ddadcd8": "Downloaded only",
+  "1f3663a66dc42159": [
+    "Kami tidak menyarankan mengelola banyak akun ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " di NusaCode.",
+    " ",
+    {
+      "t": "a",
+      "i": 2,
+      "c": "Info lebih lanjut"
+    }
+  ],
+  "8b6bebd0dba2d596": "Notifikasi sistem saat thread selesai, gagal, atau butuh masukan atau persetujuan. Berlaku untuk perangkat ini selama NusaCode terbuka.",
   "0b5ab0399461fdbd": "Use existing",
   "790951b4fc82052f": "Test model",
   "a3eda37e8d337ebb": "Say a sentence. Cleanup is skipped, so you see exactly what the model heard.",
@@ -20997,7 +20993,7 @@
   "d0e96f3fe761fab8": "Custom API endpoint",
   "8666717172688da8": "Checking provider status",
   "e855a298a345f695": "Waiting for the server to report installation and authentication details.",
-  "c0e943a50a58a9bf": "This provider is installed but disabled for new sessions in T3 Code.",
+  "91a68afffa9cf365": "Provider ini terpasang tapi dinonaktifkan untuk sesi baru di NusaCode.",
   "0e32cc7d63961210": "Not found",
   "f07b905ec4f8c3cb": "CLI not detected on PATH.",
   "08edaeb8f59af541": ["Not authenticated · ", ["method"]],
@@ -21050,6 +21046,7 @@
   "12036a935185b94f": "Connect an environment to save this setting.",
   "a13bf104e9658b64": "Connect the selected checkouts, or update their environments, to reset this override.",
   "ccbf9b85953438d9": "Connect the environments to reset these overrides.",
+  "70a995a702798d19": "Pengaturan ini sudah tidak ada di versi NusaCode yang dijalankan environment ini.",
   "bb07d11abf370eed": "Detail kebijakan latar belakang",
   "0a8e9faa011e7f80": ["Reset ", ["title"], " ke default"],
   "c0b6755ebd063022": "Reset override ke default",
@@ -21375,7 +21372,7 @@
   "559c03ba240f117f": "Server di komputer ini belum terhubung",
   "4f9941ad8ed5c541": "Coba lagi setelah terhubung.",
   "9a31dcf7a4717ebd": ["Tidak bisa menambahkan \"", ["name"], "\""],
-  "b77bc7ec08065beb": "T3 Code tidak bisa membaca path folder.",
+  "9b0aac22475f1e14": "NusaCode tidak bisa membaca path folder.",
   "975137f883225ea8": "Hanya folder yang bisa ditambahkan sebagai proyek",
   "b1334089f58d4000": "Lepas file di thread untuk melampirkannya.",
   "ba96aa0a018ba351": "Lepas folder untuk menambahkan proyek",
@@ -21395,13 +21392,19 @@
   "20de429f218cecde": [["name"], " kelebihan beban"],
   "cc68f10e6c5a1150": "Agent terus menunggu selagi sistem membebaskan memori, jadi bisa berhenti merespons. Menghentikan agent terbesar membantu yang lain.",
   "86bfd4007360f1b2": "Agent akan gagal begitu disk penuh. Hapus worktree yang sudah tidak kamu perlukan.",
-  "54088d2b7b56b87b": [
+  "fc79beb5986b6228": [
     "Tersisa ",
     ["free"],
-    " di tempat T3 Code menyimpan data dan worktree-nya. Agent akan gagal begitu penuh. Hapus worktree yang sudah tidak kamu perlukan."
+    " di tempat NusaCode menyimpan data dan worktree-nya. Agent akan gagal begitu penuh. Hapus worktree yang sudah tidak kamu perlukan."
   ],
   "a2ef71d438eccb33": "Beberapa tugas sedang menunggu CPU yang kosong.",
   "17fa2f20e4ca5c3f": "Beberapa tugas sedang menunggu baca atau tulis disk.",
+  "1aca66fcd0275390": "macOS bisa memasukkan agent lokal dan tool-nya ke total memori NusaCode.",
+  "d9e47570f0c80b03": [
+    "Agent lokal dan tool-nya memakai sekitar ",
+    ["usage"],
+    ". macOS bisa memasukkan ini ke total memori NusaCode."
+  ],
   "3bcac46e6636e88c": [
     [
       "count",
@@ -21579,6 +21582,7 @@
   "f2b9f0ec0a0cdd88": "Tidak bisa mulai mengunduh pembaruan",
   "090e7070ddac5217": "Memeriksa pembaruan…",
   "8c7ca771b5379228": "Tidak bisa memperbarui semuanya",
+  "12e54cfce4170a49": ["Perbarui NusaCode ke ", ["version"], " secara manual di mesin ini."],
   "59872434619c8cae": [["tooltip"], ": ", ["detail"]],
   "27800417c1db21cd": "Catatan rilis pembaruan",
   "9dd53d8800e2c835": "Build Intel di Apple Silicon",
@@ -21698,7 +21702,7 @@
   "3d9a2f6b9c114039": "Provider",
   "f4baf8deafbb227d": "Dilewati",
   "f938bb483eb3d189": "mulai ulang paling akhir",
-  "c7a96a282279387e": "perbarui T3 Code di mesin itu",
+  "5514ae9b0a23f57b": "perbarui NusaCode di mesin itu",
   "4a537961b4c9ed6d": "tidak terhubung",
   "b65827a0bb2842d9": "perlu pembaruan manual",
   "034c3b83bc55849a": ["di kanal ", ["channel"]],
@@ -21969,8 +21973,8 @@
   "ef55990f7990c126": [["machine"], ": ", ["failure"]],
   "a7be9c004ebea0fa": ["Belum kembali setelah ", ["minutes"], " menit"],
   "2d7f09fb99b5c4a9": "Pembaruan tidak terpasang",
-  "03deefc7f37055c1": [
-    "T3 Code masih di ",
+  "0b7a191d6f66bc47": [
+    "NusaCode masih di ",
     ["current"],
     ". Instal ",
     ["version"],
@@ -22002,13 +22006,13 @@
   "e7bc1ae8c3cc7ad1": [["step"], ", langkah ", ["number"], ", ", ["summary"]],
   "714f828e9d55616b": [["step"], ", langkah ", ["number"]],
   "8d802467f2a7f93b": "Tampilkan penggunaan agent?",
-  "7722abfa18e471c0": "T3 Code membaca data ini dari tiap agent, di seluruh sistem. Pilih agent mana yang diizinkan.",
+  "720180a1c28b9085": "NusaCode membaca data ini dari tiap agent, di seluruh sistem. Pilih agent mana yang diizinkan.",
   "d0eb90f0a42166b7": "Jangan izinkan",
   "c23c1f8ee3808edb": "Izinkan",
   "bdce0ad68690fdc1": "Membaca riwayat sesinya, dan login-nya untuk mencocokkan batas dengan akunmu serta meminta kredit reset kamu ke Anthropic.",
   "693a46777fff9c2c": "Membaca database penggunaannya, dan key Go-nya untuk meminta batas Go kamu ke OpenCode.",
   "642b2fc0473884a4": "Membaca riwayat percakapannya, dan login-nya untuk meminta batas kamu ke Google.",
-  "c28218a21b0c1bc4": "Meminta data penggunaan akunmu ke Grok Build, memakai API key yang kamu berikan ke T3 Code.",
+  "1fcf0422e48e56a4": "Meminta data penggunaan akunmu ke Grok Build, memakai API key yang kamu berikan ke NusaCode.",
   "dd05e52097323d6a": "Membaca riwayat sesinya.",
   "7c9ec5cf59c9dbda": "Di atas laju: pemakaian lebih cepat dari jalannya window",
   "5c8b7faca2aff2b3": "Sesuai laju window",
@@ -22079,8 +22083,8 @@
       "v": "v"
     }
   ],
+  "8f2426adc9f5e0d4": "NusaCode tidak bisa menampilkan batas untuk koneksi ChatGPT. Lihat penggunaanmu di ChatGPT, atau pakai login langganan Codex CLI untuk melihat batasnya di sini.",
   "8bd6f07136317c8f": "Tidak ada provider di environment terpilih yang melaporkan batas langganan.",
-  "2bebb2c9c65ced7b": "T3 Code tidak bisa menampilkan batas untuk koneksi ChatGPT. Lihat penggunaanmu di ChatGPT, atau pakai login langganan Codex CLI untuk melihat batasnya di sini.",
   "d57eef71f53204b9": "Biaya",
   "794c799ae95f95cd": "Tanpa harga",
   "f22f04439026c7a9": "Token",
@@ -22923,8 +22927,8 @@
   "8b883c038d6b98a6": "Could not reject machine",
   "d87189f4efe88d9a": "Try again in a moment.",
   "cd54512f1e4f9f95": "Machines waiting to join",
-  "d0f0ffdbc8828415": [
-    "Reported: ",
+  "e72f71460ccacf14": [
+    "Dilaporkan: ",
     {
       "i": 1,
       "v": "v"
@@ -22934,7 +22938,7 @@
       "i": 2,
       "v": "v"
     },
-    ", T3 Code",
+    ", NusaCode",
     " ",
     {
       "i": 3,
@@ -22974,10 +22978,12 @@
   "b71568956ab7ff02": ["Pin ", ["label"]],
   "4b3c32488aeb6888": ["Sesi perangkat ini di ", ["host"], " sudah kedaluwarsa"],
   "4f999b756625e3c9": ["Akses perangkat ini ke ", ["host"], " sudah dicabut"],
-  "2c0262f6931c8c4d": ["T3 Code di ", ["host"], " tidak menerima login perangkat ini"],
+  "4f9fa97915fea64a": ["NusaCode di ", ["host"], " tidak menerima login perangkat ini"],
   "96b19540d3b0d48b": "T3 Connect menolak bukti login perangkat ini",
-  "133b5b6c6db541b9": ["T3 Code di ", ["host"], " menolak bukti login perangkat ini"],
+  "ae491623b0eb320a": ["NusaCode di ", ["host"], " menolak bukti login perangkat ini"],
   "99764ff16fb386f2": ["Perangkat ini tidak punya izin untuk mengakses ", ["host"]],
+  "daeec3a33ec8aaf6": ["NusaCode di ", ["host"], " tidak menerima perangkat ini"],
+  "dfeaf2fba7b5130f": ["NusaCode di ", ["host"], " tidak menjawab"],
   "f121312ffb55e385": [
     "Sesi perangkat ini di ",
     ["host"],
@@ -23029,8 +23035,8 @@
     ["host"],
     " yang memberi izin yang diperlukan."
   ],
-  "a424fe10a4cfed9d": [
-    "T3 Code di ",
+  "ee41c569d813056b": [
+    "NusaCode di ",
     ["host"],
     " tidak menerima login perangkat ini. Coba lagi, atau keluar dari T3 Connect lalu masuk lagi."
   ],
@@ -23039,6 +23045,7 @@
   "3db2fe8775c0c11c": "Sesi environment sudah dicabut.",
   "dfed99393c514126": "Sesi environment ini sudah kedaluwarsa. Segarkan halaman atau pairing ulang perangkat ini.",
   "e86e515f1ecc08b7": "Sesi environment ini dicabut. Pairing ulang perangkat ini untuk memulihkan akses.",
+  "4b89c6bcc6e0ec82": "Sesi environment ini sudah tidak valid (invalid_credential). Segarkan halaman atau tutup lalu buka lagi NusaCode.",
   "34bb5bc6948a02bf": [
     "Tidak bisa memuat aktivitas ",
     [
@@ -23191,7 +23198,7 @@
   "a7ed9f047a895afc": "Skip code blocks when reading",
   "c4bc14284dfb850e": "Preview",
   "327315889483ee44": "Play a short sample using the selected speech provider.",
-  "184c28e16922152d": "This is T3 Code. Your agent’s response is ready to read aloud.",
+  "7233d66956200e74": "Ini NusaCode. Respons agent-mu siap dibacakan.",
   "95be9183d2878d55": "Stop preview",
   "92d17671e6a4dff8": "Play preview",
   "3b7e02db063aee0c": [
@@ -23224,13 +23231,13 @@
   "8aa9ad39cfb09049": "Relay sedang membatasi pembaruan aktivitas agent dari environment ini.",
   "a00650204a67f954": "Hanya alamat yang ditemukan T3 Connect yang bisa dipasangkan langsung.",
   "3706b4712aa54731": "Hubungkan ke environment ini sebelum pairing langsung.",
-  "19ec7f443ee94399": "Perbarui T3 Code di environment ini untuk pairing langsung.",
   "2f27f3ecb9bf8c15": ["Environment gagal menerbitkan kode pairing: ", ["cause"]],
   "fdf05ae83a79abfe": "Environment ini sudah tidak tersimpan.",
   "515cd49a93147b17": "Perangkat ini gagal menandatangani permintaan pairing.",
   "1ed563e1ec14a8ef": "Pair this address so it keeps working without T3 Connect. The host lists this device under Sharing & access.",
   "621b9cb6cfa5b290": "Pair directly",
   "4d46008614db6682": "Hubungkan ke environment ini lewat T3 Connect sebelum pairing langsung.",
+  "47f9b3cccec4368d": "Perbarui NusaCode di environment ini untuk pairing langsung.",
   "392aee0f679754d8": "Kamu keluar dari T3 Connect saat pairing.",
   "7277ba8fdbec9bf4": "paired directly",
   "cae9a2562d292fb2": "Removed when you sign out of T3 Connect or switch accounts.",
@@ -23351,8 +23358,8 @@
   "36f90da0385c22bf": ["Menghubungkan ke ", ["target"], "…"],
   "a225a064cdcfc41a": [["target"], " belum menyetujui perangkat ini."],
   "9a0dec0467a9d35e": ["Gagal terhubung ke ", ["target"], "."],
-  "308d0f4d21435be5": [["target"], " tidak online di T3 Code."],
-  "8b02d3cdb4d6ac64": "Jalankan T3 Code di sana, lalu hubungkan ulang untuk menautkan tanpa kode pairing.",
+  "3f2e9b540d600494": [["target"], " tidak online di NusaCode."],
+  "2e977da6e80f2832": "Jalankan NusaCode di sana, lalu hubungkan ulang untuk menautkan tanpa kode pairing.",
   "fa895ba7c209a3e5": [
     "Sesi kamu di ",
     {
@@ -23417,7 +23424,6 @@
   "138f9819b77d6e1e": "Build ini tidak ditandatangani, jadi tidak bisa memasang update sendiri. Unduh versi baru dari halaman rilis, lalu ganti aplikasi di folder Applications.",
   "c38ec1ad5100c82e": "Perlu pembaruan manual",
   "bfd4ecb7c3b3287e": "Buka unduhan",
-  "f463760dbdf1e4fa": ["Perbarui T3 Code ke ", ["version"], " secara manual di mesin ini."],
   "280f5129804c69ed": [["label"], " (opsional)"],
   "025dcc42eb22e58a": "Buka thread di pesan terakhirmu",
   "3b2d9ef9d4799c03": "Membuka thread",
@@ -23461,6 +23467,26 @@
       }
     ]
   ],
+  "7a2a56a27f11a141": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Mencari tool NusaCode ", ["count"], " kali"],
+        "other": ["Mencari tool NusaCode ", ["count"], " kali"]
+      }
+    ]
+  ],
+  "63a70ef2688dcc25": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Mencoba mencari tool NusaCode ", ["count"], " kali"],
+        "other": ["Mencoba mencari tool NusaCode ", ["count"], " kali"]
+      }
+    ]
+  ],
   "99d5c1ebf7b55fa5": [
     [
       "status",
@@ -23475,37 +23501,17 @@
       }
     ]
   ],
-  "7691b8f075264bbf": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Mencari tool T3 ", ["count"], " kali"],
-        "other": ["Mencari tool T3 ", ["count"], " kali"]
-      }
-    ]
-  ],
-  "8da6d26f2524bdc3": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Mencoba mencari tool T3 ", ["count"], " kali"],
-        "other": ["Mencoba mencari tool T3 ", ["count"], " kali"]
-      }
-    ]
-  ],
-  "0bbbf11cb77ddc50": [
+  "982774ba20a451ae": [
     [
       "status",
       "select",
       {
-        "completed": "Sudah mencari tool T3",
-        "declined": "Menolak mencari tool T3",
-        "failed": "Gagal mencari tool T3",
-        "inProgress": "Mencari tool T3",
-        "other": "Mencari tool T3",
-        "stopped": "Berhenti mencari tool T3"
+        "completed": "Sudah mencari tool NusaCode",
+        "declined": "Menolak mencari tool NusaCode",
+        "failed": "Gagal mencari tool NusaCode",
+        "inProgress": "Mencari tool NusaCode",
+        "other": "Mencari tool NusaCode",
+        "stopped": "Berhenti mencari tool NusaCode"
       }
     ]
   ],
@@ -23570,7 +23576,7 @@
     ]
   ],
   "c9dfe145a351c5d0": "Widget Layar Utama",
-  "f50e3d0a2b067ba7": "Widget Layar Utama belum didukung di platform ini. Versi berikutnya dari aplikasi ponsel T3 Code bisa menambahkan widget ini.",
+  "b10996108e2223f2": "Widget Layar Utama belum didukung di platform ini. Versi berikutnya dari aplikasi ponsel NusaCode bisa menambahkan widget ini.",
   "a0a40e4f3b7652dd": [["label"], " entries"],
   "6bfbb7478e35f0f6": "dictionary",
   "08af79b31299d04c": [

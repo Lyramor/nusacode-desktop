@@ -19,7 +19,6 @@ import {
   parseMcpApprovalCode,
   type RuntimeMode,
 } from "@t3tools/contracts";
-import { DEFAULT_HOSTED_APP_URL } from "@t3tools/shared/connectAuth";
 import { encodeOAuthScope } from "@t3tools/shared/oauthScope";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -33,7 +32,7 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import { HttpServerRequest } from "effect/http";
 
-import { hostedAppUrlConfig } from "../cloud/publicConfig.ts";
+import { configuredHostedAppUrlConfig } from "../cloud/publicConfig.ts";
 import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import * as McpHttpServer from "../mcp/McpHttpServer.ts";
@@ -88,7 +87,7 @@ export const protectedResourceMetadata = (
   authorization_servers: [urls.issuer],
   scopes_supported: MCP_OAUTH_SCOPES,
   bearer_methods_supported: ["header"],
-  resource_name: "T3 Code",
+  resource_name: "NusaCode",
 });
 
 export const authorizationServerMetadata = (
@@ -381,7 +380,7 @@ const make = Effect.gen(function* () {
       return yield* new McpOAuthPageError({
         // A local link opened on another computer reaches that computer's own server.
         description: LOOPBACK_HOSTNAMES.has(new URL(urls.issuer).hostname)
-          ? "This T3 Code server doesn't recognize the app. If your agent runs on another computer, open this link on that computer."
+          ? "This NusaCode server doesn't recognize the app. If your agent runs on another computer, open this link on that computer."
           : "This sign-in link names an unknown app. Start the sign-in again from it.",
       });
     }
@@ -627,10 +626,11 @@ export const layerMcpClientAuthenticator = Layer.effect(
     const environmentAuth = yield* EnvironmentAuth.EnvironmentAuth;
     const environment = yield* ServerEnvironment.ServerEnvironment;
     const environmentId = yield* environment.getEnvironmentId;
-    const hostedAppUrl = yield* hostedAppUrlConfig.pipe(
+    const hostedAppUrl = yield* configuredHostedAppUrlConfig.pipe(
+      Effect.map(Option.getOrUndefined),
       Effect.catch((cause) =>
-        Effect.logWarning("Outside MCP clients get app.t3.codes thread links", { cause }).pipe(
-          Effect.as(DEFAULT_HOSTED_APP_URL),
+        Effect.logWarning("Outside MCP clients get local thread links", { cause }).pipe(
+          Effect.as(undefined),
         ),
       ),
     );
@@ -650,7 +650,7 @@ export const layerMcpClientAuthenticator = Layer.effect(
                   access: client.access,
                   linked: client.peerLink,
                   linkExpiresAt: client.linkExpiresAt,
-                  ...(client.peerLink ? {} : { hostedAppUrl }),
+                  ...(client.peerLink || hostedAppUrl === undefined ? {} : { hostedAppUrl }),
                 },
                 capabilities: new Set<McpInvocationContext.McpCapability>([
                   "orchestration",

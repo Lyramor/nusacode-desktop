@@ -1,6 +1,6 @@
 {
   "527b76c736c9b789": "Не удалось запустить NusaCode",
-  "eb7a98801da6a8d7": "Этот домашний каталог T3 недоступен",
+  "b90e97d3bb8572ac": "Этот домашний каталог NusaCode недоступен",
   "a296e790f9a214aa": ["Переключиться на ", ["requestedApp"], "?"],
   "0ce4afa127b42905": [
     "При переключении ",
@@ -45,47 +45,43 @@
   "e343f96fe4a4f86a": "NusaCode использует бэкенд Windows при этом запуске и повторит попытку с WSL при следующем запуске приложения.",
   "1d2cdba7f33a334f": "Не удалось запустить бэкенд WSL",
   "8c25821abbf6e36f": "Переключение на бэкенд Windows, чтобы NusaCode мог открыться. Снова включите бэкенд WSL в Настройки > Общий доступ, когда дистрибутив WSL будет исправлен.",
-  "f2fcf18e12c0e62e": "Этот каталог данных использует другой сервер T3 Code, например фоновая служба, или для него настроена старая фоновая служба. Остановите этот сервер или попробуйте `t3 update`. Если старый лаунчер не может обновиться, выполните `t3 service uninstall` и при необходимости переустановите командой `t3 service install` из актуального CLI. Используйте `npx t3@latest`, если `t3` отсутствует или устарел, и передавайте в каждую команду `--base-dir` с домашним каталогом T3 этой службы. Затем снова откройте T3 Code. Также можно задать отдельный T3CODE_HOME и выполнить сопряжение с запущенным сервером.",
-  "f0c0472d40ded9c8": [
-    "Этот каталог данных использует другой сервер T3 Code, например фоновая служба, или для него настроена старая фоновая служба. Остановите этот сервер или попробуйте `t3 update`. Если старый лаунчер не может обновиться, выполните `t3 service uninstall` и при необходимости переустановите командой `t3 service install` из актуального CLI. Используйте `npx t3@latest`, если `t3` отсутствует или устарел, и передавайте в каждую команду `",
-    ["flag"],
-    "`. Затем снова откройте T3 Code. Также можно задать отдельный T3CODE_HOME и выполнить сопряжение с запущенным сервером."
+  "4298df09ab5153d4": "Another NusaCode server is using this data folder. Quit any other NusaCode app or server that uses it, then reopen NusaCode. You can also give this app its own folder with T3CODE_HOME.",
+  "f515f52249f609e1": [
+    "Another NusaCode server is using the data folder ",
+    ["folder"],
+    ". Quit any other NusaCode app or server that uses it, then reopen NusaCode. You can also give this app its own folder with T3CODE_HOME."
   ],
-  "da633553704329ef": [
-    "Этот домашний каталог T3 использует фоновая служба T3 Code (PID ",
+  "51828d770cb76098": [
+    "A NusaCode background service is using this data folder (PID ",
     ["pid"],
-    ", порт ",
+    ", port ",
     ["port"],
-    ", версия ",
+    ", version ",
     ["version"],
-    "). Остановите её командой `",
-    ["command"],
-    "` и снова откройте T3 Code. Также можно задать отдельный T3CODE_HOME и выполнить сопряжение с запущенным сервером."
+    "). Stop that service, then reopen NusaCode. You can also give this app its own folder with T3CODE_HOME."
   ],
-  "8d2a42527fff502b": [
-    "Этот домашний каталог T3 использует фоновая служба T3 Code (PID ",
+  "727066536876fc83": [
+    "A NusaCode background service is using this data folder (PID ",
     ["pid"],
-    ", порт ",
+    ", port ",
     ["port"],
-    "). Остановите её командой `",
-    ["command"],
-    "` и снова откройте T3 Code. Также можно задать отдельный T3CODE_HOME и выполнить сопряжение с запущенным сервером."
+    "). Stop that service, then reopen NusaCode. You can also give this app its own folder with T3CODE_HOME."
   ],
-  "57a607f86f2e172e": [
-    "Этот домашний каталог T3 использует другой сервер T3 Code (например, `t3 serve` или запущенный через SSH) (PID ",
+  "2c7d0f62db4e9a9c": [
+    "Another NusaCode server is using this data folder (PID ",
     ["pid"],
-    ", порт ",
+    ", port ",
     ["port"],
-    ", версия ",
+    ", version ",
     ["version"],
-    "). Если его запустило через SSH приложение T3 Code на другом компьютере, это приложение перезапустит его: удалите или отключите там это SSH-окружение либо закройте то приложение. Затем остановите сервер и снова откройте T3 Code. Также можно задать отдельный T3CODE_HOME и выполнить сопряжение с запущенным сервером."
+    "). If a NusaCode app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen NusaCode. You can also give this app its own folder with T3CODE_HOME."
   ],
-  "ced465c680b76749": [
-    "Этот домашний каталог T3 использует другой сервер T3 Code (например, `t3 serve` или запущенный через SSH) (PID ",
+  "db520fdc15b86110": [
+    "Another NusaCode server is using this data folder (PID ",
     ["pid"],
-    ", порт ",
+    ", port ",
     ["port"],
-    "). Если его запустило через SSH приложение T3 Code на другом компьютере, это приложение перезапустит его: удалите или отключите там это SSH-окружение либо закройте то приложение. Затем остановите сервер и снова откройте T3 Code. Также можно задать отдельный T3CODE_HOME и выполнить сопряжение с запущенным сервером."
+    "). If a NusaCode app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen NusaCode. You can also give this app its own folder with T3CODE_HOME."
   ],
   "8d0e24a49eef1cd1": "Проверьте сервер разработки и повторите попытку.",
   "84da4a267b180590": "Соберите веб-приложение в эту папку. Окно перезагрузится, когда появится index.html.",
@@ -218,8 +214,8 @@
   "d0e24bc088b596e9": "Обзор…",
   "823f1de841139edb": "Используйте только проверенный код.",
   "bcc8af7701664bbc": "Этот интерфейс и его будущие версии могут обращаться к подключённым окружениям и выполнять команды с вашими правами.",
-  "913be9aaf7c9ef7c": "Вы действуете на свой риск. Ответственность T3 Tools ограничена.",
-  "5b9857a9cd0e7a6f": "Условия использования",
+  "9b663e1ac0ed3a28": "Use at your own risk. This app comes with no warranty.",
+  "df881fa7016bc429": "License",
   "da5fddb339325f89": "Руководство по своим интерфейсам",
   "cb27bf7770f47446": "Доверять и использовать",
   "0b5b18ce5695dd0c": "Ключ сервера интерфейса изменился",

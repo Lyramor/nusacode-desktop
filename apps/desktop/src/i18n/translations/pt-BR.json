@@ -1,6 +1,6 @@
 {
   "527b76c736c9b789": "O NusaCode não conseguiu iniciar",
-  "eb7a98801da6a8d7": "Este T3 home não está disponível",
+  "b90e97d3bb8572ac": "Este NusaCode home não está disponível",
   "a296e790f9a214aa": ["Mudar para ", ["requestedApp"], "?"],
   "0ce4afa127b42905": [
     "Ao mudar, ",
@@ -45,47 +45,43 @@
   "e343f96fe4a4f86a": "O NusaCode vai usar o backend do Windows nesta execução e tentar o WSL de novo na próxima vez que o app iniciar.",
   "1d2cdba7f33a334f": "O backend do WSL não pôde iniciar",
   "8c25821abbf6e36f": "Usando o backend do Windows para que o NusaCode possa abrir. Reative o backend do WSL em Configurações > Compartilhamento e acesso quando a distro do WSL for corrigida.",
-  "f2fcf18e12c0e62e": "Outro servidor do T3 Code, como o serviço em segundo plano, está usando este diretório de dados, ou um serviço em segundo plano mais antigo está configurado para ele. Pare esse servidor ou tente `t3 update`. Se o inicializador mais antigo não conseguir atualizar, execute `t3 service uninstall` e, se quiser, reinstale com `t3 service install` a partir de uma CLI atual. Use `npx t3@latest` se o `t3` estiver ausente ou desatualizado e passe `--base-dir` com o T3 home do serviço em cada comando. Depois, reabra o T3 Code. Você também pode definir um T3CODE_HOME separado e parear com o servidor em execução.",
-  "f0c0472d40ded9c8": [
-    "Outro servidor do T3 Code, como o serviço em segundo plano, está usando este diretório de dados, ou um serviço em segundo plano mais antigo está configurado para ele. Pare esse servidor ou tente `t3 update`. Se o inicializador mais antigo não conseguir atualizar, execute `t3 service uninstall` e, se quiser, reinstale com `t3 service install` a partir de uma CLI atual. Use `npx t3@latest` se o `t3` estiver ausente ou desatualizado e passe `",
-    ["flag"],
-    "` em cada comando. Depois, reabra o T3 Code. Você também pode definir um T3CODE_HOME separado e parear com o servidor em execução."
+  "4298df09ab5153d4": "Another NusaCode server is using this data folder. Quit any other NusaCode app or server that uses it, then reopen NusaCode. You can also give this app its own folder with T3CODE_HOME.",
+  "f515f52249f609e1": [
+    "Another NusaCode server is using the data folder ",
+    ["folder"],
+    ". Quit any other NusaCode app or server that uses it, then reopen NusaCode. You can also give this app its own folder with T3CODE_HOME."
   ],
-  "da633553704329ef": [
-    "O serviço em segundo plano do T3 Code está usando este T3 home (PID ",
+  "51828d770cb76098": [
+    "A NusaCode background service is using this data folder (PID ",
     ["pid"],
-    ", porta ",
+    ", port ",
     ["port"],
-    ", versão ",
+    ", version ",
     ["version"],
-    "). Pare-o com `",
-    ["command"],
-    "` e reabra o T3 Code. Você também pode definir um T3CODE_HOME separado e parear com o servidor em execução."
+    "). Stop that service, then reopen NusaCode. You can also give this app its own folder with T3CODE_HOME."
   ],
-  "8d2a42527fff502b": [
-    "O serviço em segundo plano do T3 Code está usando este T3 home (PID ",
+  "727066536876fc83": [
+    "A NusaCode background service is using this data folder (PID ",
     ["pid"],
-    ", porta ",
+    ", port ",
     ["port"],
-    "). Pare-o com `",
-    ["command"],
-    "` e reabra o T3 Code. Você também pode definir um T3CODE_HOME separado e parear com o servidor em execução."
+    "). Stop that service, then reopen NusaCode. You can also give this app its own folder with T3CODE_HOME."
   ],
-  "57a607f86f2e172e": [
-    "Outro servidor do T3 Code (por exemplo, `t3 serve` ou um iniciado por SSH) está usando este T3 home (PID ",
+  "2c7d0f62db4e9a9c": [
+    "Another NusaCode server is using this data folder (PID ",
     ["pid"],
-    ", porta ",
+    ", port ",
     ["port"],
-    ", versão ",
+    ", version ",
     ["version"],
-    "). Se um app do T3 Code em outra máquina o iniciou por SSH, esse app o reinicia: remova ou desconecte esse ambiente SSH lá ou feche esse app. Depois, pare o servidor e reabra o T3 Code. Você também pode definir um T3CODE_HOME separado e parear com o servidor em execução."
+    "). If a NusaCode app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen NusaCode. You can also give this app its own folder with T3CODE_HOME."
   ],
-  "ced465c680b76749": [
-    "Outro servidor do T3 Code (por exemplo, `t3 serve` ou um iniciado por SSH) está usando este T3 home (PID ",
+  "db520fdc15b86110": [
+    "Another NusaCode server is using this data folder (PID ",
     ["pid"],
-    ", porta ",
+    ", port ",
     ["port"],
-    "). Se um app do T3 Code em outra máquina o iniciou por SSH, esse app o reinicia: remova ou desconecte esse ambiente SSH lá ou feche esse app. Depois, pare o servidor e reabra o T3 Code. Você também pode definir um T3CODE_HOME separado e parear com o servidor em execução."
+    "). If a NusaCode app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen NusaCode. You can also give this app its own folder with T3CODE_HOME."
   ],
   "8d0e24a49eef1cd1": "Verifique o servidor de desenvolvimento e tente novamente.",
   "84da4a267b180590": "Compile o app web nesta pasta. A janela recarrega quando o index.html aparecer.",
@@ -218,8 +214,8 @@
   "d0e24bc088b596e9": "Procurar…",
   "823f1de841139edb": "Use apenas código em que você confia.",
   "bcc8af7701664bbc": "Esta interface e futuras alterações podem acessar seus ambientes conectados e executar comandos com suas permissões.",
-  "913be9aaf7c9ef7c": "Use por sua conta e risco. A responsabilidade da T3 Tools é limitada.",
-  "5b9857a9cd0e7a6f": "Termos de Serviço",
+  "9b663e1ac0ed3a28": "Use at your own risk. This app comes with no warranty.",
+  "df881fa7016bc429": "License",
   "da5fddb339325f89": "Guia de interfaces personalizadas",
   "cb27bf7770f47446": "Confiar e usar",
   "0b5b18ce5695dd0c": "A identidade do servidor da interface mudou",

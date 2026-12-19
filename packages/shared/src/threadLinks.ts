@@ -192,8 +192,15 @@ const hostedSegment = (id: string) =>
     (character) => `%${character.charCodeAt(0).toString(16).toUpperCase()}`,
   );
 
-/** Opens the thread from anywhere: the hosted app offers the desktop app, the mobile app, or itself. */
-export function hostedThreadLink(ref: ScopedThreadRef, origin = DEFAULT_HOSTED_APP_URL): string {
+/**
+ * Opens the thread from anywhere: the hosted app offers the desktop app, the mobile app, or itself.
+ * A null origin is a build without a hosted app, which gets the app's own thread link instead.
+ */
+export function hostedThreadLink(
+  ref: ScopedThreadRef,
+  origin: string | null = DEFAULT_HOSTED_APP_URL,
+): string {
+  if (origin === null) return threadLinkHref(ref);
   const path = `/threads/${hostedSegment(ref.environmentId)}/${hostedSegment(ref.threadId)}`;
   return new URL(path, origin).toString();
 }
@@ -372,7 +379,7 @@ export function formatThreadLink(ref: ThreadLink, label?: string): string {
 export function formatHostedThreadLink(
   ref: ScopedThreadRef,
   label: string,
-  origin?: string,
+  origin?: string | null,
 ): string {
   const href = hostedThreadLink(ref, origin);
   const cleaned = linkLabel(label);

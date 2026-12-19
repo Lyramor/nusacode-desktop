@@ -1,6 +1,6 @@
 {
   "527b76c736c9b789": "NusaCode gagal dimulai",
-  "eb7a98801da6a8d7": "T3 home ini tidak tersedia",
+  "b90e97d3bb8572ac": "Folder data NusaCode ini tidak tersedia",
   "a296e790f9a214aa": ["Beralih ke ", ["requestedApp"], "?"],
   "0ce4afa127b42905": [
     "Beralih akan menutup ",
@@ -44,47 +44,43 @@
   "e343f96fe4a4f86a": "NusaCode akan memakai backend Windows untuk peluncuran ini dan mencoba WSL lagi saat aplikasi dimulai berikutnya.",
   "1d2cdba7f33a334f": "Backend WSL gagal dimulai",
   "8c25821abbf6e36f": "Beralih ke backend Windows supaya NusaCode bisa terbuka. Aktifkan lagi backend WSL dari Pengaturan > Berbagi & akses setelah distro WSL-nya diperbaiki.",
-  "f2fcf18e12c0e62e": "Server T3 Code lain, misalnya background service, sedang memakai direktori data ini, atau ada background service lama yang disiapkan untuknya. Hentikan server itu atau coba `t3 update`. Kalau launcher lama tidak bisa diperbarui, jalankan `t3 service uninstall` lalu, kalau mau, instal ulang dengan `t3 service install` dari CLI terbaru. Pakai `npx t3@latest` kalau `t3` tidak ada atau sudah usang, dan tambahkan `--base-dir` dengan T3 home milik service itu ke setiap perintah. Lalu buka lagi T3 Code. Kamu juga bisa mengatur T3CODE_HOME terpisah dan melakukan pairing dengan server yang sedang berjalan.",
-  "f0c0472d40ded9c8": [
-    "Server T3 Code lain, misalnya background service, sedang memakai direktori data ini, atau ada background service lama yang disiapkan untuknya. Hentikan server itu atau coba `t3 update`. Kalau launcher lama tidak bisa diperbarui, jalankan `t3 service uninstall` lalu, kalau mau, instal ulang dengan `t3 service install` dari CLI terbaru. Pakai `npx t3@latest` kalau `t3` tidak ada atau sudah usang, dan tambahkan `",
-    ["flag"],
-    "` ke setiap perintah. Lalu buka lagi T3 Code. Kamu juga bisa mengatur T3CODE_HOME terpisah dan melakukan pairing dengan server yang sedang berjalan."
+  "4298df09ab5153d4": "Server NusaCode lain sedang memakai folder data ini. Tutup aplikasi atau server NusaCode lain yang memakainya, lalu buka lagi NusaCode. Kamu juga bisa memberi aplikasi ini folder sendiri lewat T3CODE_HOME.",
+  "f515f52249f609e1": [
+    "Server NusaCode lain sedang memakai folder data ",
+    ["folder"],
+    ". Tutup aplikasi atau server NusaCode lain yang memakainya, lalu buka lagi NusaCode. Kamu juga bisa memberi aplikasi ini folder sendiri lewat T3CODE_HOME."
   ],
-  "da633553704329ef": [
-    "Background service T3 Code sedang memakai T3 home ini (PID ",
+  "51828d770cb76098": [
+    "Layanan latar NusaCode sedang memakai folder data ini (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", versi ",
     ["version"],
-    "). Hentikan dengan `",
-    ["command"],
-    "` lalu buka lagi T3 Code. Kamu juga bisa mengatur T3CODE_HOME terpisah dan melakukan pairing dengan server yang sedang berjalan."
+    "). Hentikan layanan itu, lalu buka lagi NusaCode. Kamu juga bisa memberi aplikasi ini folder sendiri lewat T3CODE_HOME."
   ],
-  "8d2a42527fff502b": [
-    "Background service T3 Code sedang memakai T3 home ini (PID ",
+  "727066536876fc83": [
+    "Layanan latar NusaCode sedang memakai folder data ini (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Hentikan dengan `",
-    ["command"],
-    "` lalu buka lagi T3 Code. Kamu juga bisa mengatur T3CODE_HOME terpisah dan melakukan pairing dengan server yang sedang berjalan."
+    "). Hentikan layanan itu, lalu buka lagi NusaCode. Kamu juga bisa memberi aplikasi ini folder sendiri lewat T3CODE_HOME."
   ],
-  "57a607f86f2e172e": [
-    "Server T3 Code lain (misalnya `t3 serve`, atau yang dijalankan lewat SSH) sedang memakai T3 home ini (PID ",
+  "2c7d0f62db4e9a9c": [
+    "Server NusaCode lain sedang memakai folder data ini (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", versi ",
     ["version"],
-    "). Kalau aplikasi T3 Code di mesin lain menjalankannya lewat SSH, aplikasi itu akan menjalankannya ulang: hapus atau putuskan environment SSH itu di sana, atau tutup aplikasinya. Lalu hentikan server-nya dan buka lagi T3 Code. Kamu juga bisa mengatur T3CODE_HOME terpisah dan melakukan pairing dengan server yang sedang berjalan."
+    "). Kalau aplikasi NusaCode di mesin lain menjalankannya lewat SSH, aplikasi itu akan menjalankannya lagi: hapus atau putuskan environment SSH itu di sana, atau tutup aplikasinya. Lalu hentikan server itu, dan buka lagi NusaCode. Kamu juga bisa memberi aplikasi ini folder sendiri lewat T3CODE_HOME."
   ],
-  "ced465c680b76749": [
-    "Server T3 Code lain (misalnya `t3 serve`, atau yang dijalankan lewat SSH) sedang memakai T3 home ini (PID ",
+  "db520fdc15b86110": [
+    "Server NusaCode lain sedang memakai folder data ini (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Kalau aplikasi T3 Code di mesin lain menjalankannya lewat SSH, aplikasi itu akan menjalankannya ulang: hapus atau putuskan environment SSH itu di sana, atau tutup aplikasinya. Lalu hentikan server-nya dan buka lagi T3 Code. Kamu juga bisa mengatur T3CODE_HOME terpisah dan melakukan pairing dengan server yang sedang berjalan."
+    "). Kalau aplikasi NusaCode di mesin lain menjalankannya lewat SSH, aplikasi itu akan menjalankannya lagi: hapus atau putuskan environment SSH itu di sana, atau tutup aplikasinya. Lalu hentikan server itu, dan buka lagi NusaCode. Kamu juga bisa memberi aplikasi ini folder sendiri lewat T3CODE_HOME."
   ],
   "8d0e24a49eef1cd1": "Cek server development-nya, lalu coba lagi.",
   "84da4a267b180590": "Build aplikasi web ke folder ini. Jendela akan dimuat ulang saat index.html muncul.",
@@ -214,8 +210,8 @@
   "d0e24bc088b596e9": "Telusuri…",
   "823f1de841139edb": "Pakai hanya kode yang kamu percayai.",
   "bcc8af7701664bbc": "Frontend ini dan perubahan berikutnya bisa mengakses environment yang terhubung dan menjalankan perintah dengan izinmu.",
-  "913be9aaf7c9ef7c": "Gunakan dengan risiko sendiri. Tanggung jawab T3 Tools terbatas.",
-  "5b9857a9cd0e7a6f": "Ketentuan Layanan",
+  "9b663e1ac0ed3a28": "Pakai dengan risiko sendiri. Aplikasi ini tidak disertai garansi apa pun.",
+  "df881fa7016bc429": "Lisensi",
   "da5fddb339325f89": "Panduan frontend kustom",
   "cb27bf7770f47446": "Percayai dan Pakai",
   "0b5b18ce5695dd0c": "Identitas server frontend sudah berubah",
