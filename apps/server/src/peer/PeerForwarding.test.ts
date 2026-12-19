@@ -5,6 +5,7 @@ import * as NodeServices from "@effect/platform-node/NodeServices";
 import {
   type AuthMcpClientAccess,
   EnvironmentId,
+  DEFAULT_RUNTIME_MODE,
   EventId,
   managedPolicyDeniedMessage,
   MessageId,
@@ -835,9 +836,13 @@ it.effect("launches in a linked environment with the caller's modes, retry-safe"
       });
       const retried = yield* launch("thread:laptop-plan");
       const [launched, relaunched] = (yield* Ref.get(seen)).launches;
-      // The thread there runs with the caller's own modes here, below the
-      // link's full access, and a retry asks for the same thread.
-      expect(launched).toMatchObject({ runtimeMode: "full-access", interactionMode: "plan" });
+      // The thread there takes the caller's interaction mode and the build's
+      // default runtime mode (Supervised in NusaCode), below the link's full
+      // access, and a retry asks for the same thread.
+      expect(launched).toMatchObject({
+        runtimeMode: DEFAULT_RUNTIME_MODE,
+        interactionMode: "plan",
+      });
       expect(relaunched?.threadId).toBe(launched?.threadId);
       expect(retried.structuredContent).toEqual(first.structuredContent);
 
