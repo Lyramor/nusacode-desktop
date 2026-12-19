@@ -6286,7 +6286,7 @@
   "6d29eb163aa86dc7": ["Expire dans ", ["duration"]],
   "33097b99f6ffff3b": "Le fichier n’est pas disponible sur cet ordinateur.",
   "5e082ee6394012c0": "Impossible de faire glisser le fichier",
-  "e053282fe38fdc95": "Versions incompatibles. Essayez d’aligner le client et le serveur sur la même version de T3 Code.",
+  "c402c9b89f8b3399": "Versions incompatibles. Essayez d’aligner le client et le serveur sur la même version de NusaCode.",
   "5a9071da109c45cb": "Ce fichier de thème n’est pas un JSON valide.",
   "891e0ec4c7b45484": "Thème VS Code",
   "a7bcc4ed3e4e3383": "Ce thème VS Code n’a pas de couleur « editor.background » ; impossible d’en dériver une palette.",
@@ -7417,13 +7417,13 @@
   "0bafdf01b3799538": "Commiter",
   "2d786f6466f42ba1": "Abandonner",
   "809d74fd98dd8b0f": "Basculer sur une branche de fonctionnalité et continuer",
-  "cfb1a85746fe42a4": "Ajout de l’étoile…",
-  "567b7f461cf778d0": "Merci pour l’étoile !",
-  "db949852ac5b4c41": "Ça aide vraiment T3 Code à grandir.",
-  "3c5be802ccc64b05": "Ouvrir GitHub",
-  "dd3a8796f47ecdb8": "Vous aimez T3 Code ?",
-  "99020a2649fd8ba8": "Donnez-nous une étoile sur GitHub pour nous le faire savoir !",
-  "0bd1b8f50cb4b363": "Mettre une étoile sur GitHub",
+  "cfb1a85746fe42a4": "Starring…",
+  "567b7f461cf778d0": "Thanks for the star!",
+  "db949852ac5b4c41": "It really helps T3 Code grow.",
+  "3c5be802ccc64b05": "Open GitHub",
+  "dd3a8796f47ecdb8": "Enjoying T3 Code?",
+  "99020a2649fd8ba8": "Give us a star on GitHub to let us know!",
+  "0bd1b8f50cb4b363": "Star on GitHub",
   "a9c009ddc444e832": "Ignorer",
   "6df5a5badc04a75a": "Cet ordinateur est éteint",
   "ae659281075cedc6": "Aucun ordinateur connecté",
@@ -8451,7 +8451,11 @@
           [
             "term",
             "select",
-            { "cr": "demande de modification", "mr": "merge request", "other": "pull request" }
+            {
+              "cr": "demande de modification",
+              "mr": "merge request",
+              "other": "pull request"
+            }
           ]
         ],
         "other": [
@@ -8460,7 +8464,11 @@
           [
             "term",
             "select",
-            { "cr": "demandes de modification", "mr": "merge requests", "other": "pull requests" }
+            {
+              "cr": "demandes de modification",
+              "mr": "merge requests",
+              "other": "pull requests"
+            }
           ]
         ]
       }
@@ -8598,9 +8606,9 @@
   "d8b012879dd4aea8": ["Image jointe, ", ["name"], ", ", ["size"]],
   "c8cd74c7315ff2e9": ["Contexte indisponible, ", ["label"]],
   "37f1cbba3275d771": "Cette installation utilise la bonne architecture.",
-  "0a9ab095e055f9f1": "Ce Mac est équipé d’Apple Silicon, mais T3 Code exécute encore la version Intel sous Rosetta. Téléchargez la mise à jour disponible pour passer à la version native Apple Silicon.",
-  "f7fa423b8e364a86": "Ce Mac est équipé d’Apple Silicon, mais T3 Code exécute encore la version Intel sous Rosetta. Redémarrez pour installer la version Apple Silicon téléchargée.",
-  "8f474b265b1c1c18": "Ce Mac est équipé d’Apple Silicon, mais T3 Code exécute encore la version Intel sous Rosetta. La prochaine mise à jour de l’app la remplacera par la version native Apple Silicon.",
+  "6f82e43c836bfd70": "Ce Mac est équipé d’Apple Silicon, mais NusaCode exécute encore la version Intel sous Rosetta. Téléchargez la mise à jour disponible pour passer à la version native Apple Silicon.",
+  "894b9fadcec0ac5a": "Ce Mac est équipé d’Apple Silicon, mais NusaCode exécute encore la version Intel sous Rosetta. Redémarrez pour installer la version Apple Silicon téléchargée.",
+  "a19479550dcacd22": "Ce Mac est équipé d’Apple Silicon, mais NusaCode exécute encore la version Intel sous Rosetta. La prochaine mise à jour de l’app la remplacera par la version native Apple Silicon.",
   "58403ab5a809153d": [
     "La mise à jour ",
     ["version"],
@@ -8629,12 +8637,12 @@
   "da7dbb06eb0521bc": "À jour",
   "1d45e88138b4a837": "Mise à jour prête à être téléchargée",
   "f44a122983fb1952": "Mise à jour prête à être installée",
-  "3ac5c5f3a546423a": [
+  "65b93ea8734a13ff": [
     "Installer la mise à jour ",
     ["version"],
-    " et redémarrer T3 Code ?\n\nToutes les tâches en cours seront interrompues. Assurez-vous d’être prêt avant de continuer."
+    " et redémarrer NusaCode ?\n\nToutes les tâches en cours seront interrompues. Assurez-vous d’être prêt avant de continuer."
   ],
-  "3675d866837f3ca0": "Installer la mise à jour et redémarrer T3 Code ?\n\nToutes les tâches en cours seront interrompues. Assurez-vous d’être prêt avant de continuer.",
+  "21e26a2b6f2daf8b": "Installer la mise à jour et redémarrer NusaCode ?\n\nToutes les tâches en cours seront interrompues. Assurez-vous d’être prêt avant de continuer.",
   "592fa6b64e637926": "Les mises à jour automatiques ne sont pas disponibles dans cette version.",
   "21f3082feec7a4a3": "Mises à jour indisponibles",
   "785d723afe13e35d": "Rechercher des mises à jour",
@@ -11042,6 +11050,7 @@
       "v": "v"
     }
   ],
+  "108c93fdb960a8a7": "Envoyé par NusaCode",
   "31c5a7eb89641aba": "Modifier à partir d’ici",
   "918cd5477d0c0e9b": "Afficher le message complet",
   "b11d48e47593e6a3": ["Entrée de l’outil\n", ["input"]],
@@ -13383,8 +13392,8 @@
   "41c978af6006ea19": "Plus d’agents dans l’ACP Registry",
   "2e2db5059c528f47": "Parcourir",
   "53d6f3510e1d2505": "Importez vos projets",
-  "01c6bbc1f4d6794d": [
-    "T3 Code peut lire votre historique de sessions ",
+  "bee01b4770de12cd": [
+    "NusaCode peut lire votre historique de sessions ",
     {
       "i": 1,
       "v": "v"
@@ -13690,7 +13699,17 @@
   "ec4bf0bce12d6b9c": "Association...",
   "3e42814d5a07cf27": "Associer",
   "2fa87a620c5db1e0": "Associer une pull request",
-  "d623762e04508b76": [{ "i": 1, "v": "v" }, " veut fusionner dans ", { "i": 2, "v": "v" }],
+  "d623762e04508b76": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " veut fusionner dans ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
   "0c29d9cc83d6b7a4": "Impossible d’enregistrer l’accès des mainteneurs",
   "0132728080519974": [
     "Impossible de copier le lien de la ",
@@ -15349,7 +15368,14 @@
   "90084d8fffa782d8": "Associée par vous",
   "d7ed527e069220cf": "Créée depuis ce fil",
   "8f6d43742110dd63": "Associée par l’agent",
-  "a3d03da7c8b9912e": ["associée", " ", { "i": 1, "v": "v" }],
+  "a3d03da7c8b9912e": [
+    "associée",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "3b86a20ad2f01d95": "Trouvée dans la pile",
   "edd5611a96a67013": "Écartée",
   "3d6039f3e56f6448": "En attente de l’état de l’hôte",
@@ -15382,10 +15408,24 @@
   "5f029a6440de2840": "Éléments associés indisponibles",
   "f4c3f09d10b451b3": "L’environnement du fil n’est pas disponible.",
   "d2645d42c8609ac7": [
-    ["count", "plural", { "one": [["count"], " associée"], "other": [["count"], " associées"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " associée"],
+        "other": [["count"], " associées"]
+      }
+    ]
   ],
   "5b244ccb8a5d771e": [
-    ["count", "plural", { "one": [["count"], " ouverte"], "other": [["count"], " ouvertes"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " ouverte"],
+        "other": [["count"], " ouvertes"]
+      }
+    ]
   ],
   "106c1bf3308a8c33": "Surveillance : l’agent se réveille quand les checks se terminent, que quelqu’un commente ou que la branche entre en conflit",
   "15a560968264b0ed": "Ouvrir",
@@ -16081,7 +16121,16 @@
   "e05df18a60c4310e": "Politique partagée",
   "1a242d5421628927": "Détermine si le travail en arrière-plan peut s’exécuter après le déclenchement d’un intervalle abonné.",
   "77fdf9a4e5c0285d": "Actualiser l’état des branches distantes en arrière-plan.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "seconde", "other": "secondes" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "seconde",
+        "other": "secondes"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Intervalle de santé des fournisseurs",
   "bae66b38e31db722": "Actualise la disponibilité, les versions et l’état d’authentification des fournisseurs. Les mises à jour du catalogue de modèles suivent les vérifications de mise à jour des fournisseurs.",
   "4105164e21ea3baf": "Moniteur d’alimentation de l’hôte",
@@ -19399,7 +19448,9 @@
   "4caaafb5bd6e5556": "Mentions légales",
   "3f03f3e80b3c8c28": "Comment nous traitons vos données, y compris les données d’utilisation du produit pseudonymisées collectées par T3 Code.",
   "839480a750be0623": ["Comment nous traitons vos données. ", ["telemetryOff"]],
-  "54519fa37a8ba2b2": "Mentions relatives aux dépendances, ressources et outils facultatifs utilisés par T3 Code.",
+  "3f93163901c54d8f": "Mentions relatives aux dépendances, ressources et outils facultatifs utilisés par NusaCode.",
+  "cb0d652b9dbe7e33": "Unofficial fork",
+  "ef087fad94ffd8db": "NusaCode Desktop is an unofficial fork of T3 Code. It is not affiliated with or endorsed by T3 Tools, Inc.",
   "e39a57514be028e9": "Consulter",
   "7c0512387c3a42ea": "Stable",
   "3476687eaa175b32": "Nightly",
@@ -19428,6 +19479,7 @@
   "99ceba64591c9257": "Voir les diagnostics",
   "66647e8c8123a51f": "Voir la politique",
   "6d59e1e516e53d17": "Voir les licences",
+  "e398e4f5da6b8d8c": "View source",
   "717fd012104018c8": "Archivé",
   "d797fbfe831c7e34": "Ouvrir tous les environnements",
   "f8b3f2e302dc515d": "Portée des environnements",
@@ -21579,7 +21631,7 @@
   "5d79960ab601b701": "Choisir un raccourci",
   "2fbd421139ce3c29": "Revenir en arrière",
   "c4828c33d09ed09c": "Avancer",
-  "18600b36873c0a35": "Accueil T3 Code",
+  "1d012989125add7e": "Accueil NusaCode",
   "aba2fe3ecdb4e1ed": [
     [
       "count",
@@ -23821,8 +23873,21 @@
   "a0a40e4f3b7652dd": ["Entrées du ", ["label"]],
   "6bfbb7478e35f0f6": "dictionnaire",
   "08af79b31299d04c": [
-    { "i": 1, "v": "v" },
-    { "t": "span", "i": 2, "c": [" via ", { "i": 3, "v": "v" }] }
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        " via ",
+        {
+          "i": 3,
+          "v": "v"
+        }
+      ]
+    }
   ],
   "1d39176684bf17b3": "Impossible d'insérer les instructions de la compétence. Choisissez un fichier de compétence local complet et lisible.",
   "c626556267b04869": "La dictée n’a pas été envoyée. Sécurisez ou retirez les clés du brouillon d’origine, puis renvoyez-le.",
@@ -23846,11 +23911,21 @@
     " dans les réglages de Gestion de versions."
   ],
   "a21254b9f28477f8": ["Compte ", ["label"], " pour ", ["repository"]],
-  "ee6b90e6f14ca6b5": ["Par défaut (", { "t": "RedactedLogin", "i": 1 }, ")"],
+  "ee6b90e6f14ca6b5": [
+    "Par défaut (",
+    {
+      "t": "RedactedLogin",
+      "i": 1
+    },
+    ")"
+  ],
   "affaa9baf4210546": "Par défaut",
   "9074ac3bf0bf490a": [
     "Cet identifiant n’est plus connecté, ",
-    { "i": 1, "v": "v" },
+    {
+      "i": 1,
+      "v": "v"
+    },
     " utilise donc le compte par défaut."
   ],
   "4e1b110c75783939": "Supprimer le remplacement",

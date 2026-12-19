@@ -355,7 +355,9 @@ export function WelcomePage({
                 )}
               </div>
             ) : null}
-            {projectsOpen && showPhone ? <PhoneSection environmentId={environmentId} /> : null}
+            {projectsOpen && showPhone && MOBILE_APP_URL !== null ? (
+              <PhoneSection environmentId={environmentId} />
+            ) : null}
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
               {projectsOpen ? (
                 <span />
@@ -1016,7 +1018,7 @@ function FindProjectsSection({
           </span>
           <span className="block text-xs text-muted-foreground">
             <T>
-              T3 Code can read your <Var>{importSourcesLabel}</Var> session history to find the
+              NusaCode can read your <Var>{importSourcesLabel}</Var> session history to find the
               folders you worked in, and their git remotes.
             </T>
           </span>
@@ -1271,7 +1273,7 @@ function PhoneSection({ environmentId }: { readonly environmentId: EnvironmentId
             {/* One code for both stores: the link opens the store that matches the phone. */}
             <div className="shrink-0 rounded-lg bg-white p-1.5">
               <QRCodeSvg
-                value={MOBILE_APP_URL}
+                value={MOBILE_APP_URL ?? ""}
                 size={124}
                 level="M"
                 marginSize={2}

@@ -6178,7 +6178,7 @@
   "6d29eb163aa86dc7": ["Kedaluwarsa dalam ", ["duration"]],
   "33097b99f6ffff3b": "The file is unavailable on this computer.",
   "5e082ee6394012c0": "Unable to drag file",
-  "e053282fe38fdc95": "Version mismatch. Try syncing the client and server to the same T3 Code version.",
+  "c402c9b89f8b3399": "Versi tidak cocok. Coba samakan klien dan server ke versi NusaCode yang sama.",
   "5a9071da109c45cb": "File tema itu bukan JSON yang valid.",
   "891e0ec4c7b45484": "Tema VS Code",
   "a7bcc4ed3e4e3383": "Tema VS Code itu tidak punya warna \"editor.background\", jadi tidak ada dasar untuk membuat palet.",
@@ -8481,9 +8481,9 @@
   "d8b012879dd4aea8": ["Lampiran gambar, ", ["name"], ", ", ["size"]],
   "c8cd74c7315ff2e9": ["Konteks tidak tersedia, ", ["label"]],
   "37f1cbba3275d771": "Instalasi ini sudah memakai arsitektur yang benar.",
-  "0a9ab095e055f9f1": "Mac ini memakai Apple Silicon, tapi T3 Code masih menjalankan build Intel lewat Rosetta. Unduh pembaruan yang tersedia untuk beralih ke build Apple Silicon native.",
-  "f7fa423b8e364a86": "Mac ini memakai Apple Silicon, tapi T3 Code masih menjalankan build Intel lewat Rosetta. Mulai ulang untuk menginstal build Apple Silicon yang sudah diunduh.",
-  "8f474b265b1c1c18": "Mac ini memakai Apple Silicon, tapi T3 Code masih menjalankan build Intel lewat Rosetta. Pembaruan aplikasi berikutnya akan menggantinya dengan build Apple Silicon native.",
+  "6f82e43c836bfd70": "Mac ini memakai Apple Silicon, tapi NusaCode masih menjalankan build Intel lewat Rosetta. Unduh pembaruan yang tersedia untuk beralih ke build Apple Silicon native.",
+  "894b9fadcec0ac5a": "Mac ini memakai Apple Silicon, tapi NusaCode masih menjalankan build Intel lewat Rosetta. Mulai ulang untuk menginstal build Apple Silicon yang sudah diunduh.",
+  "a19479550dcacd22": "Mac ini memakai Apple Silicon, tapi NusaCode masih menjalankan build Intel lewat Rosetta. Pembaruan aplikasi berikutnya akan menggantinya dengan build Apple Silicon native.",
   "58403ab5a809153d": ["Pembaruan ", ["version"], " tidak terpasang. Klik untuk coba lagi."],
   "5bfbd8914c1139f8": ["Gagal mengunduh ", ["version"], ". Klik untuk coba lagi."],
   "2e6c772c4d4be938": "Pembaruan tersedia, siap diunduh",
@@ -8508,12 +8508,12 @@
   "da7dbb06eb0521bc": "Sudah terbaru",
   "1d45e88138b4a837": "Pembaruan siap diunduh",
   "f44a122983fb1952": "Pembaruan siap diinstal",
-  "3ac5c5f3a546423a": [
+  "65b93ea8734a13ff": [
     "Instal pembaruan ",
     ["version"],
-    " dan mulai ulang T3 Code?\n\nSemua tugas yang sedang berjalan akan terinterupsi. Pastikan kamu sudah siap sebelum lanjut."
+    " dan mulai ulang NusaCode?\n\nSemua tugas yang sedang berjalan akan terinterupsi. Pastikan kamu sudah siap sebelum lanjut."
   ],
-  "3675d866837f3ca0": "Instal pembaruan dan mulai ulang T3 Code?\n\nSemua tugas yang sedang berjalan akan terinterupsi. Pastikan kamu sudah siap sebelum lanjut.",
+  "21e26a2b6f2daf8b": "Instal pembaruan dan mulai ulang NusaCode?\n\nSemua tugas yang sedang berjalan akan terinterupsi. Pastikan kamu sudah siap sebelum lanjut.",
   "592fa6b64e637926": "Pembaruan otomatis tidak tersedia di build ini.",
   "21f3082feec7a4a3": "Pembaruan tidak tersedia",
   "785d723afe13e35d": "Periksa pembaruan",
@@ -10902,6 +10902,7 @@
       "v": "v"
     }
   ],
+  "108c93fdb960a8a7": "Dikirim oleh NusaCode",
   "31c5a7eb89641aba": "Edit dari sini",
   "918cd5477d0c0e9b": "Tampilkan pesan lengkap",
   "b11d48e47593e6a3": ["Input tool\n", ["input"]],
@@ -13226,8 +13227,8 @@
   "41c978af6006ea19": "Agent lain di ACP Registry",
   "2e2db5059c528f47": "Jelajahi",
   "53d6f3510e1d2505": "Bawa proyek kamu",
-  "01c6bbc1f4d6794d": [
-    "T3 Code bisa membaca riwayat sesi ",
+  "bee01b4770de12cd": [
+    "NusaCode bisa membaca riwayat sesi ",
     {
       "i": 1,
       "v": "v"
@@ -19227,7 +19228,9 @@
   "4caaafb5bd6e5556": "Legal",
   "3f03f3e80b3c8c28": "Cara kami menangani data kamu, termasuk data penggunaan produk pseudonim yang dikumpulkan T3 Code.",
   "839480a750be0623": ["Cara kami menangani data kamu. ", ["telemetryOff"]],
-  "54519fa37a8ba2b2": "Pemberitahuan untuk dependensi, aset, dan tool opsional yang dipakai T3 Code.",
+  "3f93163901c54d8f": "Pemberitahuan untuk dependensi, aset, dan tool opsional yang dipakai NusaCode.",
+  "cb0d652b9dbe7e33": "Unofficial fork",
+  "ef087fad94ffd8db": "NusaCode Desktop adalah fork tidak resmi dari T3 Code. Tidak berafiliasi dengan atau didukung oleh T3 Tools, Inc.",
   "e39a57514be028e9": "Review",
   "7c0512387c3a42ea": "Stabil",
   "3476687eaa175b32": "Nightly",
@@ -19256,6 +19259,7 @@
   "99ceba64591c9257": "Lihat diagnostik",
   "66647e8c8123a51f": "Lihat kebijakan",
   "6d59e1e516e53d17": "Lihat lisensi",
+  "e398e4f5da6b8d8c": "View source",
   "717fd012104018c8": "Archived",
   "d797fbfe831c7e34": "Open all environments",
   "f8b3f2e302dc515d": "Environment scope",
@@ -21353,7 +21357,7 @@
   "5d79960ab601b701": "Choose shortcut",
   "2fbd421139ce3c29": "Kembali",
   "c4828c33d09ed09c": "Maju",
-  "18600b36873c0a35": "Beranda T3 Code",
+  "1d012989125add7e": "Beranda NusaCode",
   "aba2fe3ecdb4e1ed": [
     [
       "count",

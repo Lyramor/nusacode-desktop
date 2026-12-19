@@ -230,7 +230,8 @@ export function buildNewThreadLink(input: {
   return url.toString();
 }
 
-const APP_SCHEME = /^t3code(?:-[a-z]+)?:$/;
+// NusaCode Desktop registers nusacode:// beside upstream's scheme.
+const APP_SCHEME = /^(?:t3code|nusacode)(?:-[a-z]+)?:$/;
 const THREAD_PATH = /^\/([^/]+)\/([^/]+)\/?$/;
 
 export function promptLinkAppPath(
