@@ -1,12 +1,20 @@
 # Brand icons
 
-The three Icon Composer projects are the source of truth for full application icons:
+NusaCode Desktop uses NusaGate's mark: an N with a tilted halo ring. `prod/logo.svg` is the
+vector source. The PNG and ICO files in `prod/`, `dev/` and `nightly/` were rendered from that
+same drawing (prod on near black, dev on deep green, nightly on dark navy) and the dev web set is
+copied to `apps/web/public`. The file names still carry upstream's `t3-black` and `blueprint`
+prefixes so the build scripts and `scripts/lib/brand-assets.ts` keep working unchanged.
+
+The Icon Composer projects below now hold the same mark in `text.svg`, but nothing on this fork
+has re-exported them, so `vp run icons:check` will report the rendered PNGs as out of date.
+Treat the PNGs as the shipped artwork until someone exports through Icon Composer again.
+
+The upstream notes for the Icon Composer pipeline follow.
 
 - `dev/app-icon.icon`
 - `nightly/app-icon.icon`
 - `prod/app-icon.icon`
-
-Each project uses `text.svg` for the T3 mark and `background.svg` when the background is a vector layer. Additional layers use semantic names that describe their role and placement.
 
 Run `vp run icons:export` from the repository root to regenerate the tracked iOS, Linux, Windows, and web assets. The development web exports are also copied to `apps/web/public` for the browser favicon, web app manifest icons, and splash screen. Run `vp run icons:check` to verify that the generated assets and public copies match their sources without changing files.
 
