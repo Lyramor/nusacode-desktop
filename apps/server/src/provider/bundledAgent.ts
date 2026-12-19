@@ -4,6 +4,7 @@ import {
   ProviderDriverKind,
   type ProviderInstanceConfig,
 } from "@t3tools/contracts";
+import { ensureEngineExtracted } from "@t3tools/shared/engineArchive";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -14,7 +15,7 @@ import * as Settings from "../serverSettings.ts";
 
 /** A NusaCode checkout or its `bin/nusacode.js`, for running a local engine. */
 const ENGINE_OVERRIDE_ENV = "NUSACODE_DESKTOP_ENGINE";
-/** Set by the packaged desktop app to the engine it ships under its resources. */
+/** Set by the packaged desktop app to the engine archive's folder under its resources. */
 const BUNDLED_ENGINE_ENV = "NUSACODE_DESKTOP_BUNDLED_ENGINE";
 // Only used when running from source, so a dev checkout works without any setup.
 const DEV_ENGINE_PATH =
@@ -49,13 +50,31 @@ export const seedBundledAgentInstance = Effect.fn("BundledAgent.seedInstance")(f
   if (config.mode !== "desktop" && config.devUrl === undefined) return;
   const path = yield* Path.Path;
   const fileSystem = yield* FileSystem.FileSystem;
-  const { enginePath, source } = resolveEnginePath(yield* HostProcess.Environment, path);
+  const resolved = resolveEnginePath(yield* HostProcess.Environment, path);
+  const { source } = resolved;
+  let { enginePath } = resolved;
+  let unpackFailure: string | undefined;
+  if (source === "bundled") {
+    // The app ships the engine as one archive and unpacks it into its data dir: on the first run
+    // and after an update, otherwise this is one existence check.
+    const bundleDir = enginePath;
+    enginePath = yield* Effect.tryPromise({
+      try: () =>
+        ensureEngineExtracted({ bundleDir, engineRoot: path.join(config.baseDir, "engine") }),
+      catch: (cause) => (cause instanceof Error ? cause.message : String(cause)),
+    }).pipe(
+      Effect.catch((failure) => {
+        unpackFailure = failure;
+        return Effect.succeed(bundleDir);
+      }),
+    );
+  }
   const commandPath = yield* HostProcess.ExecutablePath;
   let commandArgs = [enginePath, "acp"];
-  if (!(yield* fileSystem.exists(enginePath))) {
+  if (unpackFailure !== undefined || !(yield* fileSystem.exists(enginePath))) {
     const message =
-      source === "bundled"
-        ? `The NusaCode engine is missing from this app (${enginePath}). Reinstall NusaCode, or set ${ENGINE_OVERRIDE_ENV} to a NusaCode checkout.`
+      unpackFailure !== undefined
+        ? `The NusaCode engine in this app could not be unpacked (${unpackFailure}). Reinstall NusaCode, or set ${ENGINE_OVERRIDE_ENV} to a NusaCode checkout.`
         : `NusaCode engine not found at ${enginePath}. Set ${ENGINE_OVERRIDE_ENV} to a NusaCode checkout or its bin/nusacode.js.`;
     yield* Effect.logError(message);
     // NusaCode still shows up, and its status reads this line instead of Node's module stack.

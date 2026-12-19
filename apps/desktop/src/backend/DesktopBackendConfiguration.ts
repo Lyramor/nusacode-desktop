@@ -574,7 +574,7 @@ const resolvePrimaryStartConfig = Effect.fn("desktop.backendConfiguration.resolv
         [DESKTOP_HOST_SCOPE_ENV]: input.hostScope,
         // The server runs this with our own Node; NUSACODE_DESKTOP_ENGINE still overrides it.
         NUSACODE_DESKTOP_BUNDLED_ENGINE: environment.isPackaged
-          ? environment.path.join(environment.resourcesPath, "nusacode", "bin", "nusacode.js")
+          ? environment.path.join(environment.resourcesPath, "nusacode")
           : undefined,
       },
       extendEnv: true,

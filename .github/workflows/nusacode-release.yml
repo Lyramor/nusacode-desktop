@@ -83,9 +83,10 @@ jobs:
           } >> "$GITHUB_OUTPUT"
           echo "Building $version (prerelease=$prerelease, publish=$publish)" >> "$GITHUB_STEP_SUMMARY"
 
-  # The platform-independent JS (server bundle, web client, Electron main),
-  # built once and handed to every packaging job as `js-bundle`, the artifact
-  # release-desktop.yml expects. No Clerk or relay values: T3 Connect stays off.
+  # The platform-independent JS (server bundle, web client, Electron main) and
+  # the NusaCode engine archive, built once and handed to every packaging job as
+  # `js-bundle`, the artifact release-desktop.yml expects. No Clerk or relay
+  # values: T3 Connect stays off.
   build_bundle:
     name: Build JS bundle
     needs: [preflight]
@@ -113,6 +114,13 @@ jobs:
           T3CODE_TELEMETRY_CHANNEL: dev
         run: vp run build:desktop:bundle
 
+      # The agent itself, from github.com/Lyramor/nusacode at feat/acp (see
+      # scripts/build-nusacode-engine.ts). Built here once so every platform
+      # ships the same commit; build-desktop-artifact.ts picks it up from
+      # apps/desktop/dist-engine.
+      - name: Build NusaCode engine
+        run: node scripts/build-nusacode-engine.ts --output-dir apps/desktop/dist-engine
+
       # Upload only the expected hidden file, without opting all build outputs into hidden uploads.
       - name: Stage web asset manifest
         shell: bash
@@ -129,6 +137,7 @@ jobs:
           path: |
             apps/server/dist
             apps/desktop/dist-electron
+            apps/desktop/dist-engine
           if-no-files-found: error
           retention-days: 1
 
