@@ -30,6 +30,9 @@ export function loadRepoEnv({
 } = {}): Record<string, string | undefined> {
   const rootEnv = readEnvFile(NodePath.join(repoRoot, ".env"));
   const localEnv = readEnvFile(NodePath.join(repoRoot, ".env.local"));
+  if (!isT3CloudEnabled(baseEnv, localEnv, rootEnv)) {
+    return withoutCloudConfig({ ...rootEnv, ...localEnv, ...baseEnv });
+  }
   const config = resolvePublicConfig(baseEnv, localEnv, rootEnv);
 
   return {
@@ -99,6 +102,36 @@ export function loadRepoEnv({
         }
       : {}),
   };
+}
+
+/**
+ * NusaCode builds leave T3's cloud (Clerk sign-in, T3 Connect relay, relay and mobile tracing)
+ * out unless `T3CODE_ENABLE_T3_CLOUD=1`, so a copied `.env.example` or a CI secret cannot turn
+ * it back on. With these values empty, server, web and desktop all report no cloud config.
+ */
+const T3_CLOUD_OPT_IN = "T3CODE_ENABLE_T3_CLOUD";
+const CLOUD_CONFIG_PREFIXES = [
+  "T3CODE_CLERK_",
+  "VITE_CLERK_",
+  "EXPO_PUBLIC_CLERK_",
+  "T3CODE_RELAY_",
+  "VITE_T3CODE_RELAY_",
+  "VITE_RELAY_OTLP_",
+  "T3CODE_MOBILE_OTLP_",
+  "EXPO_PUBLIC_OTLP_",
+] as const;
+
+function isT3CloudEnabled(...sources: readonly Environment[]): boolean {
+  const value = firstNonEmpty(sources, T3_CLOUD_OPT_IN)?.toLowerCase();
+  return value === "1" || value === "true";
+}
+
+function withoutCloudConfig(env: Environment): Record<string, string | undefined> {
+  return Object.fromEntries(
+    Object.entries(env).filter(
+      ([name]) => !CLOUD_CONFIG_PREFIXES.some((prefix) => name.startsWith(prefix)),
+    ),
+  );
 }
 
 function resolvePublicConfig(...sources: readonly Environment[]): T3CodePublicConfig {
