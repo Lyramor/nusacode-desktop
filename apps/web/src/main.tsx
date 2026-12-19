@@ -1,6 +1,7 @@
 import "./i18n/initializeI18n";
 import React from "react";
 import ReactDOM from "react-dom/client";
+import { getMessages, msg } from "gt-react";
 
 import "@fontsource-variable/inter";
 import "./index.css";
@@ -40,10 +41,17 @@ if (isElectron) {
   }
 }
 
+// Chained so settings have usually hydrated; English resolves without a chunk load.
+const localeReady = initialRouteLoad.then(whenLocaleReady);
+
+export const resolveLaunchSplashTagline = () =>
+  localeReady.then(async () =>
+    (await getMessages())(msg("A coding agent that shows what every prompt costs")),
+  );
+
 export const startup = Promise.all([
   managedAuthShellModule?.then((module) => module.default) ?? null,
-  // Chained so settings have usually hydrated; English resolves without a chunk load.
-  initialRouteLoad.then(whenLocaleReady),
+  localeReady,
 ])
   .then(([ManagedAuthShell]) => {
     // Route chunk failures resolve router.load() and surface later through the error boundary.
