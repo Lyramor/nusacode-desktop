@@ -1,4 +1,4 @@
-import { HOSTED_APP_CHANNEL } from "~/branding";
+import { HOSTED_APP_CHANNEL, MOBILE_APP_URL } from "~/branding";
 import { isElectron } from "~/env";
 import { isMacPlatform, isWindowsPlatform, normalizeSearchText } from "~/lib/utils";
 import { STATIC_KEYBINDING_COMMANDS, type KeybindingCommand } from "@t3tools/contracts";
@@ -1419,7 +1419,7 @@ const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "pull-request-links-open-in-app",
-    title: msg("Open pull requests in T3 Code"),
+    title: msg("Open pull requests in NusaCode"),
     to: "/settings/diffs",
     searchTerms: [
       `pr commit links ${SOURCE_CONTROL_HOST_LABELS} browser external click default pull request view panel`,
@@ -1911,6 +1911,13 @@ export function filterAvailableSettingsSearchItems(
   );
 }
 
+// NusaCode Desktop never installs the `t3` command and has no phone app, so their About rows
+// render nothing and search must not lead there either.
+const HIDDEN_IN_THIS_BUILD: ReadonlySet<string> = new Set([
+  "cli-command",
+  ...(MOBILE_APP_URL === null ? ["mobile-app"] : []),
+]);
+
 /** The settings that exist on this platform and app channel. */
 export function settingsForThisPlatform(
   items: ReadonlyArray<SettingsSearchItem>,
@@ -1921,7 +1928,8 @@ export function settingsForThisPlatform(
       (isElectron || item.desktopOnly !== true) &&
       (!item.releaseChannelOnly || isElectron || HOSTED_APP_CHANNEL !== null) &&
       (!item.macOnly || isMacPlatform(platform)) &&
-      (!item.windowsOnly || isWindowsPlatform(platform)),
+      (!item.windowsOnly || isWindowsPlatform(platform)) &&
+      !HIDDEN_IN_THIS_BUILD.has(item.id),
   );
 }
 

@@ -641,12 +641,18 @@
   "20de429f218cecde": [["name"], " är överbelastad"],
   "cc68f10e6c5a1150": "Agenterna väntar hela tiden medan systemet frigör minne och kan sluta svara. Att stoppa den största agenten hjälper resten.",
   "86bfd4007360f1b2": "Agenterna misslyckas när disken är full. Ta bort worktrees du inte längre behöver.",
-  "54088d2b7b56b87b": [
+  "fc79beb5986b6228": [
     ["free"],
-    " kvar där T3 Code sparar sina data och worktrees. Agenterna misslyckas när det är fullt. Ta bort worktrees du inte längre behöver."
+    " kvar där NusaCode sparar sina data och worktrees. Agenterna misslyckas när det är fullt. Ta bort worktrees du inte längre behöver."
   ],
   "a2ef71d438eccb33": "Vissa uppgifter väntar på en ledig processor.",
   "17fa2f20e4ca5c3f": "Vissa uppgifter väntar på att läsning eller skrivning till disken ska bli klar.",
+  "1aca66fcd0275390": "macOS kan räkna in lokala agenter och deras verktyg i minnesanvändningen för NusaCode.",
+  "d9e47570f0c80b03": [
+    "Lokala agenter och deras verktyg använder cirka ",
+    ["usage"],
+    ". macOS kan räkna in detta i minnesanvändningen för NusaCode."
+  ],
   "8331636ba4228be0": [["agent"], " (delad)"],
   "c1063e828b48acfd": "Kunde inte tvångsstoppa agenten",
   "64fc680292b5ee66": "Tvångsstoppa agenten?",
@@ -4487,10 +4493,10 @@
   "ece7c59acc26a52f": "Löser deltan",
   "72ff7998c0bc5796": "Checkar ut filer",
   "f999afca00c8768e": "Har stannat",
-  "1c0b60942485e277": [["organization"], " hanterar uppdateringar av T3 Code."],
-  "3790963245580be2": [
+  "491d6faa01ea2fe0": [["organization"], " hanterar uppdateringar av NusaCode."],
+  "37ee908ee79f5ba4": [
     ["organization"],
-    " hanterar uppdateringar av T3 Code. Bara stabila versioner kan installeras."
+    " hanterar uppdateringar av NusaCode. Bara stabila versioner kan installeras."
   ],
   "78f24f0bffc911e5": [["organization"], " begränsar trådar till Övervakat."],
   "3d01047596ba4f86": [["organization"], " begränsar trådar till Godkänn ändringar automatiskt."],
@@ -4521,12 +4527,12 @@
     ["organization"],
     " tillåter inte projekts layoutkommandon för worktrees."
   ],
-  "b13dfb8a465528df": [
+  "95362243eb3667fa": [
     "Förbered kontexten medan agenten arbetar med ",
     ["providers"],
     ". För ",
     ["openCode"],
-    " börjar ändringarna gälla nästa gång T3 Code startar servern. I Codex-tester minskade pauserna från 7–8 sekunder till cirka 20 ms. Codex kräver fjärrkomprimering v2 och tillämpar ändringar nästa tur."
+    " börjar ändringarna gälla nästa gång NusaCode startar servern. I Codex-tester minskade pauserna från 7–8 sekunder till cirka 20 ms. Codex kräver fjärrkomprimering v2 och tillämpar ändringar nästa tur."
   ],
   "5d32a2f2dc3fa825": "Använd standard",
   "9166fb07e13f1ba7": "När du kommer tillbaka",
@@ -4535,7 +4541,7 @@
   "173fdc5b4643db9d": "Inte installerad på den här datorn.",
   "844111bf06abda7b": "Behöver åtkomst till nyckelringen för att läsa sina cookies.",
   "5200d1e06ba2b6af": "Ingen krypteringsnyckel i nyckelringen. Logga in i webbläsaren en gång och försök sedan igen.",
-  "5ca851d41763ed6e": "Ge T3 Code Full skivåtkomst i Systeminställningar → Integritet och säkerhet och försök sedan igen.",
+  "36a5d59954143722": "Ge NusaCode Full skivåtkomst i Systeminställningar → Integritet och säkerhet och försök sedan igen.",
   "0014fd338f658c7e": "Avsluta webbläsaren först så att dess cookie-databas kan läsas.",
   "a9c9b92f663fa340": "Import från den här webbläsaren går inte på den här plattformen.",
   "d8429a8868b599d8": "Systemets nyckelring kunde inte nås. Kontrollera att skrivbordets nyckelring körs och är upplåst och försök sedan igen.",
@@ -4687,12 +4693,6 @@
   "883d489d2c10e9c0": ["Godkänd för ", ["machine"]],
   "9438f05ee269d191": "Avböjd",
   "d507ee6caf81d7fd": "Stängd",
-  "127f416f5b8ac336": "macOS kan räkna in lokala agenter och deras verktyg i minnesanvändningen för T3 Code.",
-  "0720c6a62e83b5b4": [
-    "Lokala agenter och deras verktyg använder cirka ",
-    ["usage"],
-    ". macOS kan räkna in detta i minnesanvändningen för T3 Code."
-  ],
   "cd1f04ec5213bc69": ["stängde det här som ", ["reason"]],
   "37e7b53aa3d58048": "stängde det här",
   "1dde5015333c008e": "öppnade det här igen",
@@ -7203,23 +7203,23 @@
     ["host"],
     "."
   ],
-  "c74f5d4944999841": [
-    "Den här klienten kräver en nyare server. Uppdatera T3 Code på ",
+  "aa588a029819c512": [
+    "Den här klienten kräver en nyare server. Uppdatera NusaCode på ",
     ["host"],
     " för att ansluta."
   ],
   "061db4286660c980": "Den här enheten är offline",
   "7ada273df5553bca": "Den här enheten läser fortfarande in sin T3 Connect-inloggning",
   "bc1e9f13486ec3a5": [["host"], " väntar på att någon ska godkänna den här enheten"],
-  "48914c27b7c236c1": [["host"], " kör en äldre T3 Code"],
+  "ed0d0953c1a60a6f": [["host"], " kör en äldre NusaCode"],
   "1264a8595d7f54c0": "Den här enhetens klocka går fel",
   "7f1fbbeca06af652": [["host"], " är inte länkad till ditt T3 Connect-konto"],
   "a74cb03733de05dd": "T3 Connect returnerade ett fel",
   "9cb566bb725d2984": ["Tunneln för ", ["host"], " håller fortfarande på att konfigureras"],
   "57dea97fc7fb406f": ["T3 Connect är inte aktiverat för ", ["host"]],
   "ec84381209552a7a": ["Tunneln för ", ["host"], " är offline"],
-  "ff7dd3aab2eb7853": ["Tunneln fungerar, men T3 Code på ", ["host"], " svarade inte"],
-  "d5e292bd317ce0f5": ["T3 Code på ", ["host"], " skickade ett oväntat svar"],
+  "2673288c486b262f": ["Tunneln fungerar, men NusaCode på ", ["host"], " svarade inte"],
+  "829730a950c6f14f": ["NusaCode på ", ["host"], " skickade ett oväntat svar"],
   "1eaee247ae41504e": ["Tunneladressen för ", ["host"], " kunde inte slås upp"],
   "e10f24b8aaffb6cc": ["Den säkra anslutningen till tunneln för ", ["host"], " misslyckades"],
   "89afd6fd3f7e1da0": ["Tunneln för ", ["host"], " nekade anslutningen"],
@@ -7229,16 +7229,14 @@
   "c987a6d0235cc6c4": "Den här enheten når inte T3 Connect",
   "8f820ec6dbabefd2": ["Den här enheten når inte tunneln för ", ["host"]],
   "5ec39810fe974f5c": ["T3 Connect kunde inte nå tunneln för ", ["host"]],
-  "51ae508ed80acee6": ["T3 Code på ", ["host"], " godtog inte den här enheten"],
-  "0bdc021cb93821d7": ["T3 Code på ", ["host"], " svarade inte"],
   "bb54c41bcdcd711b": [
     "Öppna Inställningar > Delning och åtkomst på ",
     ["host"],
     " eller kör `t3 connect status`."
   ],
-  "b3fb340aca1c3cf1": "Anslut den här enheten till internet. T3 Code återansluter av sig själv.",
-  "6c121f1343c70355": "Vänta en stund. T3 Code försöker igen av sig själv.",
-  "50aa3d832d08ed63": "Om den fortsätter att vänta, läs in igen eller starta om T3 Code på den här enheten.",
+  "1015a29294dc8d2b": "Anslut den här enheten till internet. NusaCode återansluter av sig själv.",
+  "a1387c859a54bf25": "Vänta en stund. NusaCode försöker igen av sig själv.",
+  "c5e0821065848f9d": "Om den fortsätter att vänta, läs in igen eller starta om NusaCode på den här enheten.",
   "d8acbd125d2486c5": [
     "Öppna Inställningar > Delning och åtkomst på en enhet som redan är ansluten till ",
     ["host"],
@@ -7258,7 +7256,7 @@
     ["host"],
     "."
   ],
-  "2cdb53a074eaf3e2": ["Uppdatera T3 Code på ", ["host"], "."],
+  "39a80374aa5c0753": ["Uppdatera NusaCode på ", ["host"], "."],
   "1bac9f2b328d0f1a": [
     "Aktivera automatiskt datum och tid på den här enheten och på ",
     ["host"],
@@ -7270,18 +7268,18 @@
     ["host"],
     " och aktivera T3 Connect."
   ],
-  "5aa542d96a0586e4": "Vänta en minut. T3 Code försöker igen av sig själv.",
-  "da20a85d67fc4a71": "Vänta några minuter. T3 Code försöker igen av sig själv.",
+  "a24cbdde5c4fff7f": "Vänta en minut. NusaCode försöker igen av sig själv.",
+  "f73f31d95c379593": "Vänta några minuter. NusaCode försöker igen av sig själv.",
   "e3f82d69d5f4af68": "Om det fortsätter att misslyckas, kopiera diagnostiken och rapportera det.",
-  "22c061bbf746d551": ["Se till att ", ["host"], " är vaken och att T3 Code körs på den."],
+  "98445f061ff0b6b0": ["Se till att ", ["host"], " är vaken och att NusaCode körs på den."],
   "39eb7a38b5f05efa": [
     "Ett VPN eller en Tailscale-exitnod på ",
     ["host"],
     " kan blockera tunneln (port 7844). Stäng av det eller tillåt tunneln."
   ],
-  "3819e28f9f4791d8": ["Öppna eller starta om T3 Code på ", ["host"], "."],
+  "e55cfd37f25812e5": ["Öppna eller starta om NusaCode på ", ["host"], "."],
   "9bf7e48e6694d2cf": ["Se till att ", ["host"], " är vaken och online."],
-  "66be29976146fa46": "Starta om T3 Code på den här enheten.",
+  "d58abd1accc1c17a": "Starta om NusaCode på den här enheten.",
   "a06bdd94d9a766d7": [
     "Om det fortsätter att misslyckas, ta bort ",
     ["host"],
@@ -7299,10 +7297,10 @@
     ["host"],
     "."
   ],
-  "af6e26f55b8534f4": ["Se till att T3 Code körs på ", ["host"], "."],
+  "468a683d074aa564": ["Se till att NusaCode körs på ", ["host"], "."],
   "908211dc25baaa25": "Försök igen. Om det fortsätter att misslyckas, kopiera diagnostiken.",
   "febd60fc49e52e52": ["Tunnel för ", ["host"]],
-  "77cf0dd437e97fc8": ["T3 Code på ", ["host"]],
+  "bcfee00532b8d7cd": ["NusaCode på ", ["host"]],
   "19525502f7f9d83d": "Orsak",
   "142615b813f083e3": "HTTP-status",
   "5097e97ca9105f0b": "Försök",
@@ -7320,8 +7318,8 @@
     ["connectionId"],
     " är inte tillgänglig."
   ],
-  "14c3786a3f156c23": [
-    "Den här adressen kör nu en annan T3 Code-installation (",
+  "aea7faf11cf8e8d8": [
+    "Den här adressen kör nu en annan NusaCode-installation (",
     ["actual"],
     ", inte ",
     ["expected"],
@@ -7348,7 +7346,7 @@
     ],
     ")."
   ],
-  "c8b5aa11f271a13f": ["T3 Code på ", ["host"], " var för upptagen för att svara."],
+  "037a180789514d4d": ["NusaCode på ", ["host"], " var för upptagen för att svara."],
   "8abbb805af80b2a5": "Uppgifterna för parkopplingen är ogiltiga.",
   "f0d1a3ad1f6a872f": [
     "Den adressen leder till ",
@@ -7358,12 +7356,12 @@
   "9e0bfb0117e752dd": "Miljöns URL är ogiltig.",
   "78b74c9039fcde9a": "Bara sparade bearer-miljöer kan redigeras.",
   "3aebd53b885b54da": "Den sparade bearer-uppgiften är inte tillgänglig.",
-  "b621c5f18bf15dbe": [
-    "Uppdatera T3 Code på ",
+  "54896357e409c742": [
+    "Uppdatera NusaCode på ",
     ["host"],
     " manuellt; det kan inte uppdatera sig självt."
   ],
-  "eb5348123c451d7e": [["host"], " kom inte tillbaka med en kompatibel version av T3 Code."],
+  "4217eb8d3a758a80": [["host"], " kom inte tillbaka med en kompatibel version av NusaCode."],
   "967e098b5f1cd486": "Tillgänglig",
   "e5178e2feb17b236": "Ansluter...",
   "fc6c336587b4276a": "Väntar på godkännande på värden",
@@ -7493,7 +7491,7 @@
   "95690dfe04bff138": ["Reläet råkade ut för ett internt fel (", ["reason"], ")."],
   "451052f59781a678": "Reläet fick timeout innan begäran var klar (HTTP 504). Försök igen om några minuter. Om det fortsätter att misslyckas, kopiera spårnings-ID:t när du rapporterar det.",
   "cd1b7f7fe4209f60": ["Reläet returnerade en oväntad HTTP ", ["status"], "."],
-  "9aaa21da01497d8d": "Har varit offline ett tag, så dess T3 Connect-tunnel togs bort. Starta T3 Code på den datorn och uppdatera till den senaste versionen för att återansluta.",
+  "6e1cfa812e3b21f6": "Har varit offline ett tag, så dess T3 Connect-tunnel togs bort. Starta NusaCode på den datorn och uppdatera till den senaste versionen för att återansluta.",
   "2047a3b7ca77f365": "Kunde inte läsa in reläets DPoP-bevisnyckel.",
   "9516251633488486": "Tidsgränsen nåddes vid utbyte av reläets DPoP-åtkomsttoken.",
   "1860144bdea16f13": "Tidsgränsen nåddes vid listning av reläets miljöer.",
@@ -7616,7 +7614,7 @@
   "805d4132c9755233": "Versionerna har inte kontrollerats. Återanslut värden och kontrollera versionerna.",
   "ee8f10f9673d9aa2": "Uppdatering väntar. Nödvändiga verktyg installeras automatiskt nästa gång de används. Värden behöver nätverksåtkomst; en äldre installation används inte som reserv.",
   "97ecf466ac79272d": "Nödvändiga verktyg installeras automatiskt när de behövs. Att kontrollera versioner installerar eller startar ingenting.",
-  "6f99299bcc321604": "Den här miljöns T3-server väljer versioner av enhetsverktygen för sig själv och sina SSH-värdar. Uppdatera den servern för att få nyare verktygsversioner; att bara uppdatera webbläsaren eller mobilappen uppdaterar inte en fjärrserver.",
+  "a590eb6b39e66f13": "Den här miljöns NusaCode-server väljer versioner av enhetsverktygen för sig själv och sina SSH-värdar. Uppdatera den servern för att få nyare verktygsversioner; att bara uppdatera webbläsaren eller mobilappen uppdaterar inte en fjärrserver.",
   "eb6ece736b73c30b": "Ingen DPoP-signerare finns för att auktorisera miljöbegäran.",
   "1cc3606699b32265": "Kunde inte skapa auktoriseringsbeviset för miljöbegäran.",
   "b99d23b1147d1483": "Ingen auktoriseringstjänst för reläet finns för miljöbegäran.",
@@ -7862,12 +7860,11 @@
   "94e485621988ab44": ["Sökväg: ", ["path"]],
   "ff56417bdb195448": ["Miljö: ", ["environment"]],
   "d4c2ae84e841347e": ["Det här tar bort ", ["count"], " grupperade projektposter."],
-  "883dcb0264d65bf1": "De trådarna och eventuella arkiverade trådar tas bort från T3 Code. Leverantörssessioner behålls.",
-  "f8991a490732b907": "Eventuella arkiverade trådar tas bort från T3 Code. Leverantörssessioner behålls.",
+  "10987ba9ee23fc16": "De trådarna och eventuella arkiverade trådar tas bort från NusaCode. Leverantörssessioner behålls.",
+  "061a74f359942578": "Eventuella arkiverade trådar tas bort från NusaCode. Leverantörssessioner behålls.",
   "bebcd316dae945d9": "Det här tar bara bort projektposterna, inte filerna på disken.",
   "35dbd4fa0d95b57e": "Andra poster i det här grupperade projektet påverkas inte.",
   "0e54bead1984a4c7": "Den här åtgärden kan inte ångras.",
-  "fc2ffe5f298d89fa": "Den här miljösessionen är inte längre giltig (invalid_credential). Uppdatera sidan eller avsluta och öppna T3 Code igen.",
   "f35ed412353e4761": "Miljön svarade inte på PR-begäran.",
   "fbd8f6c6e68baa18": "Miljön togs bort.",
   "d08ccb18ce9f350f": "Miljöns HTTP-anslutning är inte klar.",
@@ -7929,7 +7926,7 @@
     " igen."
   ],
   "bea831d808c58a30": "Serveruppdateringen misslyckades:",
-  "806f44c2bf6a1aa6": "T3 Code-verktyg",
+  "787cefc88e2f0563": "NusaCode-verktyg",
   "4794fd5ae2302a97": ["Alltid tillåtna: ", ["count"]],
   "7d58eea9b7b3617b": "Kunde inte synkronisera miljöns data.",
   "1f18ce565b54190e": [
@@ -8111,7 +8108,7 @@
   "86fd5e56fce46f08": "Konfigurerad hook",
   "983f531acc51c3c2": "Varför får jag den här frågan?",
   "2f74dfe54d8347e3": "Full åtkomst hoppar över godkännanden, men en fråga-regel i agentens egna inställningar matchar den här åtgärden, så den frågar ändå. Ta bort eller begränsa regeln för att slippa de här frågorna.",
-  "ec72bcb7a2beb08b": "Full åtkomst hoppar över godkännanden, men agenten stannar ändå för några egna säkerhetskontroller som ingen inställning kan hoppa över, till exempel en radering vars sökväg den inte kan verifiera. T3 Code kan inte stänga av dem, så kontrollera begäran och godkänn den om den är vad du väntar dig.",
+  "1f079f9ead7e3b3b": "Full åtkomst hoppar över godkännanden, men agenten stannar ändå för några egna säkerhetskontroller som ingen inställning kan hoppa över, till exempel en radering vars sökväg den inte kan verifiera. NusaCode kan inte stänga av dem, så kontrollera begäran och godkänn den om den är vad du väntar dig.",
   "1c7d050a23500052": [
     [
       "count",
@@ -8898,87 +8895,87 @@
       }
     ]
   ],
-  "f07ed192005ff2e7": [
+  "c46126444b0eedad": [
     [
       "status",
       "select",
       {
-        "completed": "Skapade T3-trådar",
-        "declined": "Avböjde att skapa T3-trådar",
-        "failed": "Kunde inte skapa T3-trådar",
-        "inProgress": "Skapar T3-trådar",
-        "other": "Skapar T3-trådar",
-        "stopped": "Slutade skapa T3-trådar"
+        "completed": "Skapade NusaCode-trådar",
+        "declined": "Avböjde att skapa NusaCode-trådar",
+        "failed": "Kunde inte skapa NusaCode-trådar",
+        "inProgress": "Skapar NusaCode-trådar",
+        "other": "Skapar NusaCode-trådar",
+        "stopped": "Slutade skapa NusaCode-trådar"
       }
     ]
   ],
-  "8cba2374c6af2325": [
+  "ba21a4898bea7496": [
     [
       "status",
       "select",
       {
-        "completed": "Startade en T3-tråd",
-        "declined": "Avböjde att starta en T3-tråd",
-        "failed": "Kunde inte starta en T3-tråd",
-        "inProgress": "Startar en T3-tråd",
-        "other": "Startar en T3-tråd",
-        "stopped": "Slutade starta en T3-tråd"
+        "completed": "Startade en NusaCode-tråd",
+        "declined": "Avböjde att starta en NusaCode-tråd",
+        "failed": "Kunde inte starta en NusaCode-tråd",
+        "inProgress": "Startar en NusaCode-tråd",
+        "other": "Startar en NusaCode-tråd",
+        "stopped": "Slutade starta en NusaCode-tråd"
       }
     ]
   ],
-  "7143e444132a8d5a": [
+  "76d0171a86953fc5": [
     [
       "status",
       "select",
       {
-        "completed": "Listade T3-trådar",
-        "declined": "Avböjde att lista T3-trådar",
-        "failed": "Kunde inte lista T3-trådar",
-        "inProgress": "Listar T3-trådar",
-        "other": "Listar T3-trådar",
-        "stopped": "Slutade lista T3-trådar"
+        "completed": "Listade NusaCode-trådar",
+        "declined": "Avböjde att lista NusaCode-trådar",
+        "failed": "Kunde inte lista NusaCode-trådar",
+        "inProgress": "Listar NusaCode-trådar",
+        "other": "Listar NusaCode-trådar",
+        "stopped": "Slutade lista NusaCode-trådar"
       }
     ]
   ],
-  "9361a5a94ab1a281": [
+  "45ce6b6469d9fd76": [
     [
       "status",
       "select",
       {
-        "completed": "Läste en T3-tråd",
-        "declined": "Avböjde att läsa en T3-tråd",
-        "failed": "Kunde inte läsa en T3-tråd",
-        "inProgress": "Läser en T3-tråd",
-        "other": "Läser en T3-tråd",
-        "stopped": "Slutade läsa en T3-tråd"
+        "completed": "Läste en NusaCode-tråd",
+        "declined": "Avböjde att läsa en NusaCode-tråd",
+        "failed": "Kunde inte läsa en NusaCode-tråd",
+        "inProgress": "Läser en NusaCode-tråd",
+        "other": "Läser en NusaCode-tråd",
+        "stopped": "Slutade läsa en NusaCode-tråd"
       }
     ]
   ],
-  "6a0a61799496d235": [
+  "b1f81d7fcf1f3ebb": [
     [
       "status",
       "select",
       {
-        "completed": "Skickade till en T3-tråd",
-        "declined": "Avböjde att skicka till en T3-tråd",
-        "failed": "Kunde inte skicka till en T3-tråd",
-        "inProgress": "Skickar till en T3-tråd",
-        "other": "Skickar till en T3-tråd",
-        "stopped": "Slutade skicka till en T3-tråd"
+        "completed": "Skickade till en NusaCode-tråd",
+        "declined": "Avböjde att skicka till en NusaCode-tråd",
+        "failed": "Kunde inte skicka till en NusaCode-tråd",
+        "inProgress": "Skickar till en NusaCode-tråd",
+        "other": "Skickar till en NusaCode-tråd",
+        "stopped": "Slutade skicka till en NusaCode-tråd"
       }
     ]
   ],
-  "3632732db1ce1416": [
+  "91bd7a9ae8671899": [
     [
       "status",
       "select",
       {
-        "completed": "Väntade på en T3-tråd",
-        "declined": "Avböjde att vänta på en T3-tråd",
-        "failed": "Kunde inte vänta på en T3-tråd",
-        "inProgress": "Väntar på en T3-tråd",
-        "other": "Väntar på en T3-tråd",
-        "stopped": "Slutade vänta på en T3-tråd"
+        "completed": "Väntade på en NusaCode-tråd",
+        "declined": "Avböjde att vänta på en NusaCode-tråd",
+        "failed": "Kunde inte vänta på en NusaCode-tråd",
+        "inProgress": "Väntar på en NusaCode-tråd",
+        "other": "Väntar på en NusaCode-tråd",
+        "stopped": "Slutade vänta på en NusaCode-tråd"
       }
     ]
   ],
@@ -9010,17 +9007,17 @@
       }
     ]
   ],
-  "0f51af35ebc9e0b0": [
+  "340e351cfedad1e4": [
     [
       "status",
       "select",
       {
-        "completed": "Begärde avbrott av en T3-tråd",
-        "declined": "Avböjde att avbryta en T3-tråd",
-        "failed": "Kunde inte avbryta en T3-tråd",
-        "inProgress": "Avbryter en T3-tråd",
-        "other": "Avbryter en T3-tråd",
-        "stopped": "Slutade försöka avbryta en T3-tråd"
+        "completed": "Begärde avbrott av en NusaCode-tråd",
+        "declined": "Avböjde att avbryta en NusaCode-tråd",
+        "failed": "Kunde inte avbryta en NusaCode-tråd",
+        "inProgress": "Avbryter en NusaCode-tråd",
+        "other": "Avbryter en NusaCode-tråd",
+        "stopped": "Slutade försöka avbryta en NusaCode-tråd"
       }
     ]
   ],
@@ -9668,17 +9665,17 @@
       }
     ]
   ],
-  "8b317df13b514c87": [
+  "ac34993e868b1bf2": [
     [
       "status",
       "select",
       {
-        "completed": "Uppdaterade T3-trådens metadata",
-        "declined": "Avböjde att uppdatera T3-trådens metadata",
-        "failed": "Kunde inte uppdatera T3-trådens metadata",
-        "inProgress": "Uppdaterar T3-trådens metadata",
-        "other": "Uppdaterar T3-trådens metadata",
-        "stopped": "Slutade uppdatera T3-trådens metadata"
+        "completed": "Uppdaterade NusaCode-trådens metadata",
+        "declined": "Avböjde att uppdatera NusaCode-trådens metadata",
+        "failed": "Kunde inte uppdatera NusaCode-trådens metadata",
+        "inProgress": "Uppdaterar NusaCode-trådens metadata",
+        "other": "Uppdaterar NusaCode-trådens metadata",
+        "stopped": "Slutade uppdatera NusaCode-trådens metadata"
       }
     ]
   ],
@@ -10194,19 +10191,19 @@
   "b6696b946a92478c": [["name"], " (installation, när klar)"],
   "28876a1af0f91aaf": [["name"], " (installation)"],
   "88cabe9d3d76aa3c": [["name"], " (när klar)"],
-  "1d532ae8b2574e59": [
+  "e19c5e4928bc7c2a": [
     "Den här prompten är längre än ",
     ["maxLength"],
-    " tecken, så T3 Code öppnade den inte."
+    " tecken, så NusaCode öppnade den inte."
   ],
-  "6c259b0d84925fb1": "Den här prompten innehöll bara dolda tecken, så den kan vara skadlig. T3 Code öppnade den inte.",
-  "5ce2e1997e265e92": "Den här länken pekar på en pull request som T3 Code inte kan läsa.",
+  "6d57d351f7c2316d": "Den här prompten innehöll bara dolda tecken, så den kan vara skadlig. NusaCode öppnade den inte.",
+  "b457b28992ff995e": "Den här länken pekar på en pull request som NusaCode inte kan läsa.",
   "7e2a2a42f64ae9aa": "Den här länken har ingen prompt.",
-  "a1c2c8fb58478ef7": "Den här länken pekar på ett repo som T3 Code inte kan läsa.",
-  "f6dd82054d2c8b75": [
+  "da79bf5ea90d503d": "Den här länken pekar på ett repo som NusaCode inte kan läsa.",
+  "67487ff551459fe1": [
     "När du stoppar skickar ",
     ["environment"],
-    " inspelningen till OpenRouter. OpenRouter väljer vem som kör din modell. T3 begär att ingen data sparas; ditt OpenRouter-konto kan tillåta lagring av säkerhetsskäl."
+    " inspelningen till OpenRouter. OpenRouter väljer vem som kör din modell. NusaCode begär att ingen data sparas; ditt OpenRouter-konto kan tillåta lagring av säkerhetsskäl."
   ],
   "3dddfb8a85fbfab9": [
     "När du stoppar skickar ",
@@ -10251,15 +10248,15 @@
   "40c8e225eed10ca7": "Uppdatera en schemalagd uppgift",
   "0e50139ae52e8574": "Ta bort en schemalagd uppgift",
   "426e688beafeafb5": "Be om en hemlighet",
-  "65c6ae1b8c479bd9": "Skapa T3-trådar",
-  "0bf893cf81f4d690": "Starta en T3-tråd",
-  "991645bf3b64de7e": "Lista T3-trådar",
-  "fd3ad10da61be23e": "Läs en T3-tråd",
-  "a4ec28193a956093": "Skicka till en T3-tråd",
-  "aff5dac41c1f2c66": "Vänta på en T3-tråd",
+  "f50ba508e612cae5": "Skapa NusaCode-trådar",
+  "94442a1fa9c5a22e": "Starta en NusaCode-tråd",
+  "caadffb3023bbfeb": "Lista NusaCode-trådar",
+  "0b9a7e47bf0a73d1": "Läs en NusaCode-tråd",
+  "fa4833aa9b408875": "Skicka till en NusaCode-tråd",
+  "2430a0c410d33161": "Vänta på en NusaCode-tråd",
   "6c0f36e93d8e8707": "Stoppa ett arbetsflöde",
   "ad9eee7524568002": "Uppdatera bakgrundsväntan",
-  "19b48fcc52328f1a": "Avbryt en T3-tråd",
+  "29e1b729f9403d39": "Avbryt en NusaCode-tråd",
   "c2df5bdda884d8bc": "Lämna över tråden till en git-worktree",
   "d27ed5407327d529": "Hämta trådens worktree-status",
   "fc504215ae399b8d": "Hämta förhandsvisningswebbläsarens status",
@@ -10306,7 +10303,7 @@
   "b8f026420851a65e": "Sök i trådinnehåll",
   "5f92fd5ae0997594": "Läs trådöverföringar",
   "51dba0dc3fafe4af": "Organisera en tråd",
-  "aabc7679b1936396": "Uppdatera T3-trådens metadata",
+  "47ff9d9a253164b6": "Uppdatera NusaCode-trådens metadata",
   "bfe15d7f26aa7012": "Lista arbetsytans grenar",
   "509b376752a0aaac": "Lista förhandsvisningsflikar",
   "289a225a6b746ff3": "Stäng en förhandsvisningsflik",
@@ -13666,10 +13663,12 @@
   "d026e4c5624bd14c": ["Fäst ", ["title"]],
   "4b3c32488aeb6888": ["Den här enhetens session på ", ["host"], " har gått ut"],
   "4f999b756625e3c9": ["Den här enhetens åtkomst till ", ["host"], " har återkallats"],
-  "2c0262f6931c8c4d": ["T3 Code på ", ["host"], " tog inte emot den här enhetens inloggning"],
+  "4f9fa97915fea64a": ["NusaCode på ", ["host"], " tog inte emot den här enhetens inloggning"],
   "96b19540d3b0d48b": "T3 Connect avvisade den här enhetens inloggningsbevis",
-  "133b5b6c6db541b9": ["T3 Code på ", ["host"], " avvisade den här enhetens inloggningsbevis"],
+  "ae491623b0eb320a": ["NusaCode på ", ["host"], " avvisade den här enhetens inloggningsbevis"],
   "99764ff16fb386f2": ["Den här enheten har inte behörighet att komma åt ", ["host"]],
+  "daeec3a33ec8aaf6": ["NusaCode på ", ["host"], " godtog inte den här enheten"],
+  "dfeaf2fba7b5130f": ["NusaCode på ", ["host"], " svarade inte"],
   "f121312ffb55e385": [
     "Den här enhetens session på ",
     ["host"],
@@ -13721,8 +13720,8 @@
     ["host"],
     " som ger de behörigheter som behövs."
   ],
-  "a424fe10a4cfed9d": [
-    "T3 Code på ",
+  "ee41c569d813056b": [
+    "NusaCode på ",
     ["host"],
     " godtog inte den här enhetens inloggning. Försök igen, eller logga ut från T3 Connect och logga in igen."
   ],
@@ -13731,6 +13730,7 @@
   "3db2fe8775c0c11c": "Miljösessionen har återkallats.",
   "dfed99393c514126": "Den här miljösessionen har gått ut. Uppdatera sidan eller parkoppla den här enheten igen.",
   "e86e515f1ecc08b7": "Den här miljösessionen har återkallats. Parkoppla den här enheten igen för att återställa åtkomsten.",
+  "4b89c6bcc6e0ec82": "Den här miljösessionen är inte längre giltig (invalid_credential). Uppdatera sidan eller avsluta och öppna NusaCode igen.",
   "efe351f7ec99eea8": "Det gick inte att läsa upp det här svaret.",
   "15dd6ee655517763": "Det gick inte att återuppta uppläsningen.",
   "a64fc1719e73c34e": "Läs upp härifrån",
@@ -14035,7 +14035,6 @@
   "8aa9ad39cfb09049": "Reläet begränsar uppdateringar av agentaktivitet från den här miljön.",
   "a00650204a67f954": "Bara en adress som T3 Connect hittat kan parkopplas direkt.",
   "3706b4712aa54731": "Anslut till den här miljön innan du parkopplar direkt.",
-  "19ec7f443ee94399": "Uppdatera T3 Code i den här miljön för att parkoppla direkt.",
   "2f27f3ecb9bf8c15": ["Miljön kunde inte utfärda en parkopplingskod: ", ["cause"]],
   "fdf05ae83a79abfe": "Den här miljön är inte längre sparad.",
   "515cd49a93147b17": "Den här enheten kunde inte signera parkopplingsbegäran.",
@@ -14043,6 +14042,7 @@
   "ef47854ab3206640": "Parkopplar…",
   "38d7dab5d4d934bd": "Parkoppla direkt",
   "4d46008614db6682": "Anslut till den här miljön via T3 Connect innan du parkopplar direkt.",
+  "47f9b3cccec4368d": "Uppdatera NusaCode i den här miljön för att parkoppla direkt.",
   "392aee0f679754d8": "Du loggade ut från T3 Connect under parkopplingen.",
   "7277ba8fdbec9bf4": "parkopplad direkt",
   "e5b172ccc7d67441": "Parkopplad direkt",
@@ -14168,8 +14168,8 @@
   "36f90da0385c22bf": ["Ansluter till ", ["target"], "…"],
   "a225a064cdcfc41a": [["target"], " har inte godkänt den här enheten än."],
   "9a0dec0467a9d35e": ["Kunde inte ansluta till ", ["target"], "."],
-  "308d0f4d21435be5": [["target"], " är inte online i T3 Code."],
-  "8b02d3cdb4d6ac64": "Starta T3 Code där och återanslut sedan för att länka utan parkopplingskod.",
+  "3f2e9b540d600494": [["target"], " är inte online i NusaCode."],
+  "2e977da6e80f2832": "Starta NusaCode där och återanslut sedan för att länka utan parkopplingskod.",
   "652e3e4292197762": "Bara när en tråd behöver dig",
   "c484a6192b725afd": "Godkännanden, frågor och fel. Avslutade turer förblir tysta.",
   "733b1f24386eec96": "Det gick inte att uppdatera aviseringar",
@@ -14244,6 +14244,26 @@
       }
     ]
   ],
+  "7a2a56a27f11a141": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Sökte bland NusaCode-verktyg ", ["count"], " gång"],
+        "other": ["Sökte bland NusaCode-verktyg ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "63a70ef2688dcc25": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte söka bland NusaCode-verktyg ", ["count"], " gång"],
+        "other": ["Försökte söka bland NusaCode-verktyg ", ["count"], " gånger"]
+      }
+    ]
+  ],
   "99d5c1ebf7b55fa5": [
     [
       "status",
@@ -14258,37 +14278,17 @@
       }
     ]
   ],
-  "7691b8f075264bbf": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Sökte bland T3-verktyg ", ["count"], " gång"],
-        "other": ["Sökte bland T3-verktyg ", ["count"], " gånger"]
-      }
-    ]
-  ],
-  "8da6d26f2524bdc3": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Försökte söka bland T3-verktyg ", ["count"], " gång"],
-        "other": ["Försökte söka bland T3-verktyg ", ["count"], " gånger"]
-      }
-    ]
-  ],
-  "0bbbf11cb77ddc50": [
+  "982774ba20a451ae": [
     [
       "status",
       "select",
       {
-        "completed": "Sökte bland T3-verktyg",
-        "declined": "Avböjde att söka bland T3-verktyg",
-        "failed": "Kunde inte söka bland T3-verktyg",
-        "inProgress": "Söker bland T3-verktyg",
-        "other": "Söker bland T3-verktyg",
-        "stopped": "Slutade söka bland T3-verktyg"
+        "completed": "Sökte bland NusaCode-verktyg",
+        "declined": "Avböjde att söka bland NusaCode-verktyg",
+        "failed": "Kunde inte söka bland NusaCode-verktyg",
+        "inProgress": "Söker bland NusaCode-verktyg",
+        "other": "Söker bland NusaCode-verktyg",
+        "stopped": "Slutade söka bland NusaCode-verktyg"
       }
     ]
   ],

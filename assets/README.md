@@ -1,16 +1,19 @@
 # Brand icons
 
-NusaCode Desktop uses NusaGate's mark: an N with a tilted halo ring. `prod/logo.svg` is the
-vector source. The PNG and ICO files in `prod/`, `dev/` and `nightly/` were rendered from that
-same drawing (prod on near black, dev on deep green, nightly on dark navy) and the dev web set is
-copied to `apps/web/public`. The file names still carry upstream's `t3-black` and `blueprint`
-prefixes so the build scripts and `scripts/lib/brand-assets.ts` keep working unchanged.
+NusaCode Desktop uses NusaGate's mark: an N with a tilted halo ring. The drawing lives in
+`scripts/lib/nusacode-mark.ts`, and `vp run icons:export` (`scripts/render-nusacode-icons.ts`)
+rasterizes it with sharp into every PNG and ICO in `prod/`, `dev/` and `nightly/` (prod on near
+black, dev on deep green, nightly on dark navy), writes `prod/logo.svg`, and copies the dev web set
+to `apps/web/public`. Run `vp run icons:check` to confirm the tracked files match the script byte
+for byte. Do not edit the generated files by hand; change the mark module and export again.
 
-The Icon Composer projects below now hold the same mark in `text.svg`, but nothing on this fork
-has re-exported them, so `vp run icons:check` will report the rendered PNGs as out of date.
-Treat the PNGs as the shipped artwork until someone exports through Icon Composer again.
+The file names still carry upstream's `t3-black` and `blueprint` prefixes so the build scripts and
+`scripts/lib/brand-assets.ts` keep working unchanged.
 
-The upstream notes for the Icon Composer pipeline follow.
+Everything below is upstream's documentation for its Icon Composer pipeline. This fork does not
+use it: the `app-icon.icon` projects are kept only to keep merges easy, and the old exporter is
+still reachable as `vp run icons:export:icon-composer` if someone installs Icon Composer. Where
+the notes below say `icons:export` or `icons:check`, they mean that old exporter.
 
 - `dev/app-icon.icon`
 - `nightly/app-icon.icon`

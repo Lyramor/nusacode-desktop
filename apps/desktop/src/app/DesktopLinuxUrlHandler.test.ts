@@ -37,7 +37,7 @@ const makeEnvironment = (path: Path.Path, overrides: Record<string, unknown> = {
     platform: "linux",
     isPackaged: true,
     isDevelopment: false,
-    displayName: "T3 Code (Alpha)",
+    displayName: "NusaCode (Alpha)",
     linuxDesktopEntryName: "com.nusagate.NusaCode.desktop",
     linuxApplicationsDir: "/home/alice/.local/share/applications",
     desktopLauncherPath: Option.none(),
@@ -207,7 +207,7 @@ describe("DesktopLinuxUrlHandler", () => {
     for (const dir of ["/home/alice/Applications", '/home/al ice/My "100%" $Apps\\x']) {
       const previous = dir + "/" + from;
       const previousEntry = DesktopLinuxUrlHandler.renderUrlHandlerDesktopEntry({
-        displayName: "T3 Code (Beta)",
+        displayName: "NusaCode (Beta)",
         execTarget: previous,
         scheme: "nusacode",
       });
@@ -284,7 +284,7 @@ describe("DesktopLinuxUrlHandler", () => {
       assert.include(
         recorded.files[0]?.content,
         DesktopLinuxUrlHandler.renderUrlHandlerDesktopEntry({
-          displayName: "T3 Code (Alpha)",
+          displayName: "NusaCode (Alpha)",
           execTarget: process.execPath,
           scheme: "nusacode",
           iconPath: "/home/alice/.local/share/icons/com.nusagate.NusaCode.desktop.png",

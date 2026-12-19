@@ -4,8 +4,9 @@ import type { CustomFrontendSource } from "../app/DesktopCustomFrontend.ts";
 import { m } from "../i18n/messages.ts";
 
 export const PICKER_ORIGIN = "https://frontend-picker.invalid";
-export const GUIDE = "https://t3.codes/docs/custom-frontends";
-export const TERMS = "https://t3.codes/terms-of-service#liability";
+export const GUIDE =
+  "https://github.com/Lyramor/nusacode-desktop/blob/dev/docs/user/custom-frontends.md";
+export const TERMS = "https://github.com/Lyramor/nusacode-desktop/blob/dev/LICENSE";
 
 const escapeHtml = (value: string) =>
   value.replace(
@@ -22,7 +23,7 @@ const styles = `
   --text: light-dark(#18181b, #f5f5f5);
   --muted: light-dark(#62626b, #a3a3a3);
   --border: light-dark(#d4d4d8, #393939);
-  --accent: light-dark(oklch(0.488 0.217 264), oklch(0.571 0.21 264));
+  --accent: #1a7a55;
   --warning: light-dark(#92400e, #fbbf24);
 }
 * { box-sizing: border-box; }
@@ -98,7 +99,7 @@ ${error ? `<p class="error" id="error" role="alert">${escapeHtml(error)}</p>` : 
 <div>
 <strong>${escapeHtml(m(msg("Only use code you trust.")))}</strong>
 <p>${escapeHtml(m(msg("This frontend and future edits can access your connected environments and run commands with your permissions.")))}</p>
-<p>${escapeHtml(m(msg("Use at your own risk. T3 Tools’ liability is limited.")))} <a href="${TERMS}">${escapeHtml(m(msg("Terms of Service")))}</a></p>
+<p>${escapeHtml(m(msg("Use at your own risk. This app comes with no warranty.")))} <a href="${TERMS}">${escapeHtml(m(msg("License")))}</a></p>
 </div>
 </aside>
 <footer>

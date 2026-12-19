@@ -1,6 +1,6 @@
 {
   "527b76c736c9b789": "NusaCode 启动失败",
-  "eb7a98801da6a8d7": "此 T3 主目录不可用",
+  "b90e97d3bb8572ac": "此 NusaCode 主目录不可用",
   "a296e790f9a214aa": ["切换到 ", ["requestedApp"], "？"],
   "0ce4afa127b42905": [
     "切换将关闭 ",
@@ -40,47 +40,43 @@
   "e343f96fe4a4f86a": "本次启动 NusaCode 将使用 Windows 后端，并在下次启动应用时重试 WSL。",
   "1d2cdba7f33a334f": "WSL 后端无法启动",
   "8c25821abbf6e36f": "正在回退到 Windows 后端，以便打开 NusaCode。修复 WSL 发行版后，请在“设置 > 共享与访问”中重新启用 WSL 后端。",
-  "f2fcf18e12c0e62e": "另一个 T3 Code 服务器（例如后台服务）正在使用此数据目录，或此目录已配置旧版后台服务。请停止该服务器，或尝试 `t3 update`。如果旧版启动器无法更新，请运行 `t3 service uninstall`，并可使用当前 CLI 运行 `t3 service install` 重新安装。如果 `t3` 缺失或过旧，请使用 `npx t3@latest`，并在每条命令中通过 `--base-dir` 指定该服务的 T3 主目录。然后重新打开 T3 Code。你也可以设置单独的 T3CODE_HOME，并与正在运行的服务器配对。",
-  "f0c0472d40ded9c8": [
-    "另一个 T3 Code 服务器（例如后台服务）正在使用此数据目录，或此目录已配置旧版后台服务。请停止该服务器，或尝试 `t3 update`。如果旧版启动器无法更新，请运行 `t3 service uninstall`，并可使用当前 CLI 运行 `t3 service install` 重新安装。如果 `t3` 缺失或过旧，请使用 `npx t3@latest`，并在每条命令中传入 `",
-    ["flag"],
-    "`。然后重新打开 T3 Code。你也可以设置单独的 T3CODE_HOME，并与正在运行的服务器配对。"
+  "4298df09ab5153d4": "Another NusaCode server is using this data folder. Quit any other NusaCode app or server that uses it, then reopen NusaCode. You can also give this app its own folder with T3CODE_HOME.",
+  "f515f52249f609e1": [
+    "Another NusaCode server is using the data folder ",
+    ["folder"],
+    ". Quit any other NusaCode app or server that uses it, then reopen NusaCode. You can also give this app its own folder with T3CODE_HOME."
   ],
-  "da633553704329ef": [
-    "T3 Code 后台服务正在使用此 T3 主目录（PID ",
+  "51828d770cb76098": [
+    "A NusaCode background service is using this data folder (PID ",
     ["pid"],
-    "，端口 ",
+    ", port ",
     ["port"],
-    "，版本 ",
+    ", version ",
     ["version"],
-    "）。请使用 `",
-    ["command"],
-    "` 停止它，然后重新打开 T3 Code。你也可以设置单独的 T3CODE_HOME 并与正在运行的服务器配对。"
+    "). Stop that service, then reopen NusaCode. You can also give this app its own folder with T3CODE_HOME."
   ],
-  "8d2a42527fff502b": [
-    "T3 Code 后台服务正在使用此 T3 主目录（PID ",
+  "727066536876fc83": [
+    "A NusaCode background service is using this data folder (PID ",
     ["pid"],
-    "，端口 ",
+    ", port ",
     ["port"],
-    "）。请使用 `",
-    ["command"],
-    "` 停止它，然后重新打开 T3 Code。你也可以设置单独的 T3CODE_HOME 并与正在运行的服务器配对。"
+    "). Stop that service, then reopen NusaCode. You can also give this app its own folder with T3CODE_HOME."
   ],
-  "57a607f86f2e172e": [
-    "另一个 T3 Code 服务器（例如 `t3 serve`，或通过 SSH 启动的服务器）正在使用此 T3 主目录（PID ",
+  "2c7d0f62db4e9a9c": [
+    "Another NusaCode server is using this data folder (PID ",
     ["pid"],
-    "，端口 ",
+    ", port ",
     ["port"],
-    "，版本 ",
+    ", version ",
     ["version"],
-    "）。如果是另一台机器上的 T3 Code 应用通过 SSH 启动了它，该应用会重新启动它：请在那里移除或断开该 SSH 环境，或退出该应用。然后停止该服务器，并重新打开 T3 Code。你也可以设置单独的 T3CODE_HOME 并与正在运行的服务器配对。"
+    "). If a NusaCode app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen NusaCode. You can also give this app its own folder with T3CODE_HOME."
   ],
-  "ced465c680b76749": [
-    "另一个 T3 Code 服务器（例如 `t3 serve`，或通过 SSH 启动的服务器）正在使用此 T3 主目录（PID ",
+  "db520fdc15b86110": [
+    "Another NusaCode server is using this data folder (PID ",
     ["pid"],
-    "，端口 ",
+    ", port ",
     ["port"],
-    "）。如果是另一台机器上的 T3 Code 应用通过 SSH 启动了它，该应用会重新启动它：请在那里移除或断开该 SSH 环境，或退出该应用。然后停止该服务器，并重新打开 T3 Code。你也可以设置单独的 T3CODE_HOME 并与正在运行的服务器配对。"
+    "). If a NusaCode app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen NusaCode. You can also give this app its own folder with T3CODE_HOME."
   ],
   "8d0e24a49eef1cd1": "请检查开发服务器，然后重试。",
   "84da4a267b180590": "将 Web 应用构建到此文件夹。出现 index.html 后窗口会重新加载。",
@@ -210,8 +206,8 @@
   "d0e24bc088b596e9": "浏览…",
   "823f1de841139edb": "请仅使用你信任的代码。",
   "bcc8af7701664bbc": "此前端及其后续修改可以访问已连接的环境，并以你的权限执行命令。",
-  "913be9aaf7c9ef7c": "使用风险由你自行承担。T3 Tools 的责任有限。",
-  "5b9857a9cd0e7a6f": "服务条款",
+  "9b663e1ac0ed3a28": "Use at your own risk. This app comes with no warranty.",
+  "df881fa7016bc429": "License",
   "da5fddb339325f89": "自定义前端指南",
   "cb27bf7770f47446": "信任并使用",
   "0b5b18ce5695dd0c": "前端服务器的身份已更改",

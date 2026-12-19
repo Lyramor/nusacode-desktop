@@ -1,6 +1,6 @@
 {
   "527b76c736c9b789": "NusaCode kunde inte starta",
-  "eb7a98801da6a8d7": "Den här T3-hemkatalogen är inte tillgänglig",
+  "b90e97d3bb8572ac": "Den här NusaCode-hemkatalogen är inte tillgänglig",
   "a296e790f9a214aa": ["Byt till ", ["requestedApp"], "?"],
   "0ce4afa127b42905": [
     "Vid bytet stängs ",
@@ -49,47 +49,43 @@
   "e343f96fe4a4f86a": "NusaCode använder Windows-backend för den här starten och försöker med WSL igen nästa gång appen startar.",
   "1d2cdba7f33a334f": "WSL-backend kunde inte starta",
   "8c25821abbf6e36f": "Faller tillbaka på Windows-backend så att NusaCode kan öppnas. Aktivera WSL-backend igen i Inställningar > Delning och åtkomst när WSL-distributionen är åtgärdad.",
-  "f2fcf18e12c0e62e": "En annan T3 Code-server, till exempel bakgrundstjänsten, använder den här datakatalogen, eller så är en äldre bakgrundstjänst konfigurerad för den. Stoppa den servern eller prova `t3 update`. Om den äldre startaren inte kan uppdatera kör du `t3 service uninstall` och installerar eventuellt om med `t3 service install` från ett aktuellt CLI. Använd `npx t3@latest` om `t3` saknas eller är inaktuellt, och skicka med `--base-dir` med tjänstens T3-hemkatalog till varje kommando. Öppna sedan T3 Code igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs.",
-  "f0c0472d40ded9c8": [
-    "En annan T3 Code-server, till exempel bakgrundstjänsten, använder den här datakatalogen, eller så är en äldre bakgrundstjänst konfigurerad för den. Stoppa den servern eller prova `t3 update`. Om den äldre startaren inte kan uppdatera kör du `t3 service uninstall` och installerar eventuellt om med `t3 service install` från ett aktuellt CLI. Använd `npx t3@latest` om `t3` saknas eller är inaktuellt, och skicka med `",
-    ["flag"],
-    "` till varje kommando. Öppna sedan T3 Code igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
+  "4298df09ab5153d4": "Another NusaCode server is using this data folder. Quit any other NusaCode app or server that uses it, then reopen NusaCode. You can also give this app its own folder with T3CODE_HOME.",
+  "f515f52249f609e1": [
+    "Another NusaCode server is using the data folder ",
+    ["folder"],
+    ". Quit any other NusaCode app or server that uses it, then reopen NusaCode. You can also give this app its own folder with T3CODE_HOME."
   ],
-  "da633553704329ef": [
-    "T3 Codes bakgrundstjänst använder den här T3-hemkatalogen (PID ",
+  "51828d770cb76098": [
+    "A NusaCode background service is using this data folder (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", version ",
     ["version"],
-    "). Stoppa den med `",
-    ["command"],
-    "` och öppna T3 Code igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
+    "). Stop that service, then reopen NusaCode. You can also give this app its own folder with T3CODE_HOME."
   ],
-  "8d2a42527fff502b": [
-    "T3 Codes bakgrundstjänst använder den här T3-hemkatalogen (PID ",
+  "727066536876fc83": [
+    "A NusaCode background service is using this data folder (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Stoppa den med `",
-    ["command"],
-    "` och öppna T3 Code igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
+    "). Stop that service, then reopen NusaCode. You can also give this app its own folder with T3CODE_HOME."
   ],
-  "57a607f86f2e172e": [
-    "En annan T3 Code-server (till exempel `t3 serve` eller en som startats över SSH) använder den här T3-hemkatalogen (PID ",
+  "2c7d0f62db4e9a9c": [
+    "Another NusaCode server is using this data folder (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", version ",
     ["version"],
-    "). Om en T3 Code-app på en annan dator startade den över SSH startar den appen om den: ta bort eller koppla från SSH-miljön där, eller avsluta appen. Stoppa sedan servern och öppna T3 Code igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
+    "). If a NusaCode app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen NusaCode. You can also give this app its own folder with T3CODE_HOME."
   ],
-  "ced465c680b76749": [
-    "En annan T3 Code-server (till exempel `t3 serve` eller en som startats över SSH) använder den här T3-hemkatalogen (PID ",
+  "db520fdc15b86110": [
+    "Another NusaCode server is using this data folder (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Om en T3 Code-app på en annan dator startade den över SSH startar den appen om den: ta bort eller koppla från SSH-miljön där, eller avsluta appen. Stoppa sedan servern och öppna T3 Code igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
+    "). If a NusaCode app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen NusaCode. You can also give this app its own folder with T3CODE_HOME."
   ],
   "8d0e24a49eef1cd1": "Kontrollera utvecklingsservern och försök igen.",
   "84da4a267b180590": "Bygg webbappen till den här mappen. Fönstret laddas om när index.html dyker upp.",
@@ -219,8 +215,8 @@
   "d0e24bc088b596e9": "Bläddra…",
   "823f1de841139edb": "Använd bara kod du litar på.",
   "bcc8af7701664bbc": "Gränssnittet och framtida ändringar kan komma åt dina anslutna miljöer och köra kommandon med dina behörigheter.",
-  "913be9aaf7c9ef7c": "Använd på egen risk. T3 Tools har begränsat ansvar.",
-  "5b9857a9cd0e7a6f": "Användarvillkor",
+  "9b663e1ac0ed3a28": "Use at your own risk. This app comes with no warranty.",
+  "df881fa7016bc429": "License",
   "da5fddb339325f89": "Guide till anpassade gränssnitt",
   "cb27bf7770f47446": "Lita på och använd",
   "0b5b18ce5695dd0c": "Gränssnittsserverns identitet har ändrats",

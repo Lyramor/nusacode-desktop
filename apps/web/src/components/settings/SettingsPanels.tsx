@@ -2767,7 +2767,7 @@ export function AboutSettingsPanel() {
           {...setting("privacy-policy")}
           description={
             telemetryOff === undefined
-              ? gt`How we handle your data, including the pseudonymous product usage data T3 Code collects.`
+              ? gt`What leaves your computer. NusaCode sends no product usage data.`
               : gt`How we handle your data. ${{ telemetryOff }}`
           }
           control={

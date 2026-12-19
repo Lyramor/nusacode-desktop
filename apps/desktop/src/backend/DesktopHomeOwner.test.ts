@@ -197,20 +197,17 @@ describe("DesktopHomeOwner.awaitHomeAvailable", () => {
 });
 
 describe("DesktopHomeOwner.homeOwnedMessage", () => {
-  it("gives a background service owner a stop command that names the T3 home", () => {
+  it("tells a background service owner apart without naming a CLI command", () => {
     const message = DesktopHomeOwner.homeOwnedMessage(
       Option.some({ pid: 24684, port: 3773, serviceManaged: true, serverVersion: "0.1.16" }),
       "C:\\Users\\me\\.t3",
     );
-    assert.match(message, /t3 service uninstall --base-dir \S+/);
-    assert.include(message, 't3 service uninstall --base-dir "C:\\Users\\me\\.t3"');
+    assert.include(message, "background service");
+    assert.notInclude(message, "t3 ");
   });
 
   it("names a known home when no owner is recorded, and stays generic when the home is unknown", () => {
-    assert.include(
-      DesktopHomeOwner.unknownHomeOwnerMessage("/home/me/.t3"),
-      '`--base-dir "/home/me/.t3"`',
-    );
-    assert.notInclude(DesktopHomeOwner.unknownHomeOwnerMessage(null), '--base-dir "');
+    assert.include(DesktopHomeOwner.unknownHomeOwnerMessage("/home/me/.t3"), "/home/me/.t3");
+    assert.notInclude(DesktopHomeOwner.unknownHomeOwnerMessage(null), "/home/me/.t3");
   });
 });

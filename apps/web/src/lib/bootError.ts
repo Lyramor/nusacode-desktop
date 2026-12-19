@@ -1,6 +1,8 @@
 import type { DesktopBridge, DesktopUpdateState } from "@t3tools/contracts";
 
 const FALLBACK_TRIAGE_COMMAND = "npx t3 triage";
+// The triage command investigates T3 Code and files issues on T3's repository, so this fork hides it.
+const OFFER_TRIAGE_COMMAND: boolean = false;
 const DOWNLOAD_URL = "https://github.com/Lyramor/nusacode-desktop/releases";
 const ISSUE_URL = "https://github.com/Lyramor/nusacode-desktop/issues/new";
 const LAST_FAILURE_KEY = "t3code:boot-failed-at";
@@ -328,7 +330,9 @@ export function showBootError(error: unknown) {
       },
     ),
   );
-  void resolveTriageCommand(bridge).then((value) => (command.textContent = value));
+  if (OFFER_TRIAGE_COMMAND) {
+    void resolveTriageCommand(bridge).then((value) => (command.textContent = value));
+  }
 
   let report = "(no error message)";
   try {
@@ -375,13 +379,17 @@ export function showBootError(error: unknown) {
           ),
         ]
       : []),
-    element("div", {}, [
-      element("p", {
-        textContent:
-          "Run this on the computer that runs NusaCode. Your agent can check the local logs and help you file a bug report.",
-      }),
-      element("div", { id: "boot-error-command" }, [command, copyCommand]),
-    ]),
+    ...(OFFER_TRIAGE_COMMAND
+      ? [
+          element("div", {}, [
+            element("p", {
+              textContent:
+                "Run this on the computer that runs NusaCode. Your agent can check the local logs and help you file a bug report.",
+            }),
+            element("div", { id: "boot-error-command" }, [command, copyCommand]),
+          ]),
+        ]
+      : []),
     element("div", {}, [
       details,
       element("p", {
