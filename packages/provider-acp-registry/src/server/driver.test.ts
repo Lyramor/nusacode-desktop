@@ -2,6 +2,7 @@ import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import {
   AcpRegistryOperationError,
+  BUNDLED_AGENT_INSTANCE_ID,
   DEFAULT_SERVER_SETTINGS,
   ProviderInstanceId,
   type ServerProvider,
@@ -135,6 +136,67 @@ describe("acpRegistrySnapshotReadiness", () => {
         [],
       ).auth.status,
     ).toBe("unknown");
+  });
+
+  it("counts a probe session of the bundled NusaCode engine as signed in to NusaGate", () => {
+    const snapshotFor = (
+      instanceId: ProviderInstanceId,
+      source: "local" | "registry",
+      probed: boolean,
+    ) =>
+      buildCheckedAcpRegistrySnapshot({
+        ...identity,
+        instanceId,
+        settings: decodeSettings(
+          source === "local"
+            ? { source, commandPath: "node", commandArgs: ["nusacode.js", "acp"] }
+            : { agentId: "test-agent" },
+        ),
+        checkedAt: "2026-08-13T10:00:00.000Z",
+        inspection: { status: "ready", agentId: "", version: null, distribution: "binary" },
+        ...(probed
+          ? {
+              probe: {
+                probe: {
+                  instanceId,
+                  ready: true,
+                  icon: null,
+                  authMethods: [
+                    {
+                      id: "nusagate-browser",
+                      name: "Sign in with NusaGate",
+                      description: null,
+                      type: "agent",
+                    },
+                  ],
+                  models: [],
+                  currentModelId: null,
+                  configOptions: [],
+                  sessionManagement: { ...noSessionManagement, canLogout: true },
+                },
+                slashCommands: [],
+                skills: [],
+              },
+            }
+          : {
+              probeError: new AcpRegistryOperationError({
+                reason: "authentication_failed",
+                message: "The ACP agent could not complete authentication.",
+              }),
+            }),
+      });
+
+    expect(snapshotFor(BUNDLED_AGENT_INSTANCE_ID, "local", true).auth).toEqual({
+      status: "authenticated",
+      label: "NusaGate",
+      canLogout: true,
+    });
+    expect(snapshotFor(BUNDLED_AGENT_INSTANCE_ID, "local", false).auth.status).toBe(
+      "unauthenticated",
+    );
+    // Any other agent keeps the general rule, even one the user names "nusacode" from the Registry.
+    expect(snapshotFor(identity.instanceId, "local", true).auth.status).toBe("unknown");
+    expect(snapshotFor(BUNDLED_AGENT_INSTANCE_ID, "registry", true).auth.status).toBe("unknown");
   });
 
   it("overlays live configuration without dropping probe-owned session capabilities", () => {
