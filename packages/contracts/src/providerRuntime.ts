@@ -27,6 +27,18 @@ export function isToolLifecycleItemType(value: string): value is ToolLifecycleIt
   return TOOL_LIFECYCLE_ITEM_TYPES.includes(value as ToolLifecycleItemType);
 }
 
+/**
+ * What an agent says the work cost, in its own currency (NusaCode reports whole rupiah). On a
+ * usage snapshot it is the session's running total; on a provider turn it is that turn's share.
+ * `minimum` means some replies had no price, so the real cost is at least this.
+ */
+export const ProviderCost = Schema.Struct({
+  amount: Schema.Number.check(Schema.isFinite()),
+  currency: TrimmedNonEmptyStringSchema.check(Schema.isMaxLength(32)),
+  minimum: Schema.optional(Schema.Literal(true)),
+});
+export type ProviderCost = typeof ProviderCost.Type;
+
 export const ThreadTokenUsageSnapshot = Schema.Struct({
   usedTokens: NonNegativeInt,
   totalProcessedTokens: Schema.optional(NonNegativeInt),
@@ -44,12 +56,9 @@ export const ThreadTokenUsageSnapshot = Schema.Struct({
   durationMs: Schema.optional(NonNegativeInt),
   compactsAutomatically: Schema.optional(Schema.Boolean),
   autoCompactThreshold: Schema.optional(PositiveInt),
-  cost: Schema.optional(
-    Schema.Struct({
-      amount: Schema.Number.check(Schema.isFinite()),
-      currency: TrimmedNonEmptyStringSchema.check(Schema.isMaxLength(32)),
-    }),
-  ),
+  cost: Schema.optional(ProviderCost),
+  /** The account balance the agent last reported, in the same shape as a cost. */
+  balance: Schema.optional(ProviderCost),
 });
 export type ThreadTokenUsageSnapshot = typeof ThreadTokenUsageSnapshot.Type;
 

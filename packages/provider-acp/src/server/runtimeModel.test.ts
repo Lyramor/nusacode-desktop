@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vite-plus/test";
 import type * as EffectAcpSchema from "effect-acp/compat";
 
 import {
+  acpTurnCost,
   decideToolCallUpdateEmission,
   applyAcpAgentTerminalUpdate,
   acpContentBlockDisplayText,
@@ -1012,6 +1013,59 @@ describe("AcpRuntimeModel", () => {
         updatedAt: "2026-08-23T00:00:00Z",
       },
     });
+  });
+
+  it("reads NusaCode's minimum flag and balance on a rupiah usage update", () => {
+    // Recorded from `nusacode acp`: whole rupiah, with the flag only when a reply had no price.
+    const usage = (cost: unknown) =>
+      parseSessionUpdateEvent({
+        sessionId: "session-1",
+        update: { sessionUpdate: "usage_update", used: 4_982, size: 1_048_576, cost },
+      } as EffectAcpSchema.SessionNotification).events[0];
+    expect(usage({ amount: 7, currency: "IDR" })).toMatchObject({
+      usage: { cost: { amount: 7, currency: "IDR" } },
+    });
+    expect(
+      usage({ amount: 7, currency: "IDR", _meta: { nusacode: { minimum: true } } }),
+    ).toMatchObject({ usage: { cost: { amount: 7, currency: "IDR", minimum: true } } });
+    // The balance rides on every update, priced or not.
+    const withBalance = parseSessionUpdateEvent({
+      sessionId: "session-1",
+      update: {
+        sessionUpdate: "usage_update",
+        used: 0,
+        size: 1_048_576,
+        _meta: { nusacode: { balance: { amount: 12_345, currency: "IDR" } } },
+      },
+    } as EffectAcpSchema.SessionNotification).events[0];
+    expect(withBalance).toMatchObject({
+      usage: { usedTokens: 0, balance: { amount: 12_345, currency: "IDR" } },
+    });
+    expect(withBalance?._tag === "UsageUpdated" && withBalance.usage.cost).toBeFalsy();
+  });
+
+  it("charges each turn what the session total grew by, starting over when it drops", () => {
+    const idr = (amount: number, minimum?: true) => ({
+      amount,
+      currency: "IDR",
+      ...(minimum ? { minimum } : {}),
+    });
+    expect(acpTurnCost(null, idr(6))).toEqual(idr(6));
+    expect(acpTurnCost(idr(6), idr(7))).toEqual(idr(1));
+    // Nothing new was billed, or nothing was ever reported.
+    expect(acpTurnCost(idr(7), idr(7))).toBeUndefined();
+    expect(acpTurnCost(idr(7), null)).toBeUndefined();
+    expect(acpTurnCost(null, idr(0))).toBeUndefined();
+    // The agent restarted and counts from zero again: never negative, the new total is the turn's.
+    expect(acpTurnCost(idr(7), idr(3))).toEqual(idr(3));
+    expect(acpTurnCost(idr(7), { amount: 2, currency: "USD" })).toEqual({
+      amount: 2,
+      currency: "USD",
+    });
+    // The floor belongs to the turn whose reply first had no price.
+    expect(acpTurnCost(idr(7), idr(9, true))).toEqual(idr(2, true));
+    expect(acpTurnCost(idr(9, true), idr(12, true))).toEqual(idr(3));
+    expect(acpTurnCost(idr(9, true), idr(4, true))).toEqual(idr(4, true));
   });
 
   it("projects ACP v2 plan replacement and removal updates", () => {

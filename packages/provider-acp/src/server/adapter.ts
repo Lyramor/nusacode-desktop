@@ -22,6 +22,7 @@ import {
   type ProviderApprovalDecision,
   type ProviderApprovalOption,
   type ProviderInstanceId,
+  type ProviderCost,
   type ProviderInteractionMode,
   type ProviderDriverKind,
   type ProviderRequestKind,
@@ -96,6 +97,7 @@ import { mcpToolPresentation } from "@t3tools/provider-core/server/mcpToolPresen
 import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
 import * as McpProviderSession from "@t3tools/provider-core/server/mcpSession";
 import {
+  acpTurnCost,
   applyAcpAgentTerminalUpdate,
   MAX_AGENT_TERMINAL_OUTPUT_CHARS,
   acpContentBlockDisplayText,
@@ -3108,6 +3110,10 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
         const contextUsageBySessionId = yield* Ref.make(
           new Map<string, ThreadTokenUsageSnapshot>(),
         );
+        // The agent's running cost total per session, and the part of it settled turns already
+        // claimed. Kept apart from context usage, which compaction clears.
+        const reportedCostBySessionId = new Map<string, ProviderCost | null>();
+        const chargedCostBySessionId = new Map<string, ProviderCost | null>();
         const nativeMetadataBySessionId = yield* Ref.make(
           new Map<string, OrchestrationV2ProviderThreadNativeMetadata>(),
         );
@@ -8472,6 +8478,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
             );
             if (stateEvent === undefined) return;
             if (stateEvent._tag === "UsageUpdated") {
+              reportedCostBySessionId.set(notification.sessionId, stateEvent.usage.cost ?? null);
               yield* Ref.update(contextUsageBySessionId, (current) =>
                 new Map(current).set(notification.sessionId, stateEvent.usage),
               );
@@ -11610,7 +11617,16 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
             flavor.executedModel === undefined
               ? undefined
               : yield* flavor.executedModel(context.nativeThreadId);
-          const settledTurn = providerTurnPayload(context, settledStatus, now);
+          const costTotal = reportedCostBySessionId.get(context.nativeThreadId) ?? null;
+          const turnCost = acpTurnCost(
+            chargedCostBySessionId.get(context.nativeThreadId) ?? null,
+            costTotal,
+          );
+          chargedCostBySessionId.set(context.nativeThreadId, costTotal);
+          const settledTurn = {
+            ...providerTurnPayload(context, settledStatus, now),
+            ...(turnCost === undefined ? {} : { cost: turnCost }),
+          };
           const turn: OrchestrationV2ProviderTurn =
             executedModel === undefined
               ? settledTurn
