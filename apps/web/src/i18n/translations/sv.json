@@ -23386,6 +23386,7 @@
   "17465962a6b31078": "Inga matchande arkiverade trådar",
   "bf48d23c0e9359d6": "Prova en annan titel, ett annat projekt eller en annan miljö.",
   "50423d47fe8e463f": "Den här kopian kan inte installera uppdateringar. Kör AppImage-filen direkt eller installera .deb-paketet på Ubuntu eller Debian.",
+  "138f9819b77d6e1e": "This build isn’t signed, so it can’t install updates itself. Download the new version from the release page and replace the app in Applications.",
   "c38ec1ad5100c82e": "Manuell uppdatering krävs",
   "bfd4ecb7c3b3287e": "Öppna nedladdningssidan",
   "f463760dbdf1e4fa": ["Uppdatera T3 Code till ", ["version"], " manuellt på den här datorn."],

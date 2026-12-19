@@ -1,0 +1,291 @@
+name: NusaCode Desktop release
+
+# Builds unsigned NusaCode Desktop installers for macOS, Windows and Linux and
+# publishes them as a GitHub Release of this fork, which is also the feed the
+# desktop updater reads. release.yml is T3's own pipeline (npm, relay, web,
+# signing) and only runs in pingdotgg/t3code; this reuses its per-platform
+# packaging job, release-desktop.yml, so packaging fixes arrive with upstream.
+#
+# Signing turns on by itself once the Apple or Azure secrets listed in
+# docs/operations/03_release.md exist in this repository; without them every
+# build is unsigned and the run still passes.
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to build, for example 0.2.0 (no leading v). Publishing tags the selected ref as v<version>."
+        required: true
+        type: string
+      publish:
+        description: "Publish a GitHub Release. Off keeps the installers as workflow artifacts only."
+        required: false
+        default: true
+        type: boolean
+
+concurrency:
+  group: nusacode-release-${{ github.event_name == 'push' && github.ref_name || inputs.version }}
+  cancel-in-progress: false
+
+permissions:
+  # release-desktop.yml reads this run's artifact list.
+  actions: read
+  contents: read
+
+jobs:
+  preflight:
+    name: Resolve version
+    if: github.repository != 'pingdotgg/t3code'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      tag: ${{ steps.meta.outputs.tag }}
+      prerelease: ${{ steps.meta.outputs.prerelease }}
+      publish: ${{ steps.meta.outputs.publish }}
+    steps:
+      - id: meta
+        name: Resolve version
+        shell: bash
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+          INPUT_PUBLISH: ${{ inputs.publish }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
+            raw="$GITHUB_REF_NAME"
+            publish=true
+          else
+            raw="$INPUT_VERSION"
+            publish="$INPUT_PUBLISH"
+          fi
+          version="${raw#v}"
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Invalid version: $raw (expected 1.2.3 or 1.2.3-beta.1)" >&2
+            exit 1
+          fi
+          # These suffixes switch build-desktop-artifact.ts to T3's nightly
+          # updater channel or drop the update feed altogether.
+          if [[ "$version" =~ -(nightly|preview|pr)\. ]]; then
+            echo "::error::$version uses a nightly/preview/pr suffix, which this fork does not publish." >&2
+            exit 1
+          fi
+          prerelease=false
+          [[ "$version" == *-* ]] && prerelease=true
+          {
+            echo "version=$version"
+            echo "tag=v$version"
+            echo "prerelease=$prerelease"
+            echo "publish=$publish"
+          } >> "$GITHUB_OUTPUT"
+          echo "Building $version (prerelease=$prerelease, publish=$publish)" >> "$GITHUB_STEP_SUMMARY"
+
+  # The platform-independent JS (server bundle, web client, Electron main),
+  # built once and handed to every packaging job as `js-bundle`, the artifact
+  # release-desktop.yml expects. No Clerk or relay values: T3 Connect stays off.
+  build_bundle:
+    name: Build JS bundle
+    needs: [preflight]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          sparse-checkout: |
+            /*
+            !/.repos/
+          sparse-checkout-cone-mode: false
+
+      - name: Setup dependencies
+        uses: ./.github/actions/setup-ci-deps
+        with:
+          install-args: --filter=t3... --filter=@t3tools/web... --filter=@t3tools/desktop... --filter=@t3tools/scripts...
+
+      - name: Align package versions to release version
+        run: node scripts/update-release-package-versions.ts "${{ needs.preflight.outputs.version }}"
+
+      - name: Build JS bundle
+        env:
+          T3CODE_TELEMETRY_CHANNEL: dev
+        run: vp run build:desktop:bundle
+
+      # Upload only the expected hidden file, without opting all build outputs into hidden uploads.
+      - name: Stage web asset manifest
+        shell: bash
+        run: |
+          manifest=apps/server/dist/client/.vite/manifest.json
+          if [[ -f "$manifest" ]]; then
+            cp "$manifest" apps/server/dist/client/vite-manifest.release.json
+          fi
+
+      - name: Upload JS bundle
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: js-bundle
+          path: |
+            apps/server/dist
+            apps/desktop/dist-electron
+          if-no-files-found: error
+          retention-days: 1
+
+  # Windows packages on Linux like upstream; with no CLI archive it embeds no
+  # WSL runtime, so the WSL backend is unavailable in these builds.
+  desktop:
+    name: Desktop ${{ matrix.label }}
+    needs: [preflight, build_bundle]
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: macOS arm64
+            runner: macos-15
+            platform: mac
+            target: dmg
+            arch: arm64
+            rust_target: aarch64-apple-darwin
+            resource_key: darwin-arm64
+            save_pnpm_store: true
+          - label: macOS x64
+            runner: macos-15
+            platform: mac
+            target: dmg
+            arch: x64
+            rust_target: x86_64-apple-darwin
+            resource_key: darwin-x64
+            save_pnpm_store: false
+          - label: Linux x64
+            runner: ubuntu-24.04
+            platform: linux
+            target: AppImage
+            arch: x64
+            rust_target: x86_64-unknown-linux-gnu
+            resource_key: linux-x64
+            save_pnpm_store: true
+          # node-pty compiles from source on Linux, so arm64 builds on arm64.
+          - label: Linux arm64
+            runner: ubuntu-24.04-arm
+            platform: linux
+            target: AppImage
+            arch: arm64
+            rust_target: aarch64-unknown-linux-gnu
+            resource_key: linux-arm64
+            save_pnpm_store: true
+          - label: Windows x64
+            runner: ubuntu-24.04
+            platform: win
+            target: nsis
+            arch: x64
+            rust_target: x86_64-pc-windows-msvc
+            resource_key: win32-x64
+            save_pnpm_store: false
+          - label: Windows arm64
+            runner: ubuntu-24.04
+            platform: win
+            target: nsis
+            arch: arm64
+            rust_target: aarch64-pc-windows-msvc
+            resource_key: win32-arm64
+            save_pnpm_store: false
+    uses: ./.github/workflows/release-desktop.yml
+    secrets: inherit
+    with:
+      label: ${{ matrix.label }}
+      runner: ${{ matrix.runner }}
+      platform: ${{ matrix.platform }}
+      target: ${{ matrix.target }}
+      arch: ${{ matrix.arch }}
+      rust_target: ${{ matrix.rust_target }}
+      resource_key: ${{ matrix.resource_key }}
+      save_pnpm_store: ${{ matrix.save_pnpm_store }}
+      version: ${{ needs.preflight.outputs.version }}
+      ref: ${{ github.sha }}
+      # Any channel but `preview` keeps the updater manifests and blockmaps.
+      release_channel: stable
+      cli_archive: false
+      wsl_runtime: false
+      relay_client_tracing: false
+      clerk_publishable_key: ""
+      clerk_jwt_template: ""
+      clerk_cli_oauth_client_id: ""
+      relay_url: ""
+
+  release:
+    name: Publish GitHub Release
+    needs: [preflight, desktop]
+    if: needs.preflight.outputs.publish == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          sparse-checkout: |
+            /*
+            !/.repos/
+          sparse-checkout-cone-mode: false
+
+      - name: Setup dependencies
+        uses: ./.github/actions/setup-ci-deps
+        with:
+          install-args: --filter=@t3tools/scripts...
+
+      - name: Download all desktop artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: desktop-*
+          merge-multiple: true
+          path: release-assets
+
+      # electron-updater reads one manifest per platform and channel; each
+      # macOS and Windows job wrote its own arch's, so join them.
+      - name: Merge desktop updater manifests
+        run: node scripts/merge-release-update-manifests.ts release-assets
+
+      - name: Write checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd release-assets
+          # electron-builder's config dump, not something to ship.
+          rm -f builder-debug*.yml
+          sha256sum -- * > SHA256SUMS
+          cat SHA256SUMS
+
+      - name: Publish release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.preflight.outputs.tag }}
+          VERSION: ${{ needs.preflight.outputs.version }}
+          PRERELEASE: ${{ needs.preflight.outputs.prerelease }}
+        run: |
+          set -euo pipefail
+          cat > release-notes.md <<'EOF'
+          These builds are not code-signed yet.
+
+          - **macOS:** open the DMG and drag the app to Applications. If macOS says the app is damaged or can't be checked, run `xattr -dr com.apple.quarantine /Applications/<app>.app` once, then open it again. Updates are not installed automatically on macOS; the app shows when a new version is out and links here.
+          - **Windows:** SmartScreen may warn about an unknown publisher. Choose **More info**, then **Run anyway**.
+          - **Linux:** use the AppImage (`chmod +x` first) or install the `.deb`.
+
+          Verify a download with `sha256sum -c SHA256SUMS --ignore-missing`.
+          EOF
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            # A rerun of the same version replaces its assets.
+            gh release upload "$TAG" release-assets/* --clobber
+          else
+            flags=()
+            [[ "$PRERELEASE" == "true" ]] && flags+=(--prerelease) || flags+=(--latest)
+            gh release create "$TAG" release-assets/* \
+              --target "$GITHUB_SHA" \
+              --title "NusaCode Desktop v$VERSION" \
+              --notes-file release-notes.md \
+              --generate-notes \
+              "${flags[@]}"
+          fi

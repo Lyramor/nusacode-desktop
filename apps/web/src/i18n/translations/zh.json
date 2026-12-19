@@ -21959,6 +21959,7 @@
   "17465962a6b31078": "没有匹配的已归档会话",
   "bf48d23c0e9359d6": "请尝试其他标题、项目或环境。",
   "50423d47fe8e463f": "此副本无法安装更新。请直接运行 AppImage，或在 Ubuntu 或 Debian 上安装 .deb 软件包。",
+  "138f9819b77d6e1e": "This build isn’t signed, so it can’t install updates itself. Download the new version from the release page and replace the app in Applications.",
   "c38ec1ad5100c82e": "需要手动更新",
   "bfd4ecb7c3b3287e": "打开下载页面",
   "f463760dbdf1e4fa": ["请在这台设备上手动将 T3 Code 更新到 ", ["version"], " 版本。"],

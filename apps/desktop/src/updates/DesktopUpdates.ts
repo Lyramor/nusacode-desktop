@@ -117,6 +117,16 @@ const decodeDownloadAttempts = Schema.decodeUnknownOption(DownloadAttempts);
 const encodeDownloadAttempts = Schema.encodeEffect(DownloadAttempts);
 
 const decodeAppUpdateYmlConfig = Schema.decodeUnknownEffect(AppUpdateYmlConfig);
+// Written into the packaged package.json by scripts/build-desktop-artifact.ts for unsigned builds.
+const AppPackageSigning = Schema.fromJsonString(
+  Schema.Struct({ t3codeUnsigned: Schema.optional(Schema.Boolean) }),
+);
+const decodeAppPackageSigning = Schema.decodeUnknownEffect(AppPackageSigning);
+/** The GitHub repository whose releases this fork's builds update from. */
+const DESKTOP_RELEASE_REPOSITORY = { owner: "Lyramor", repo: "nusacode-desktop" } as const;
+/** Where a copy that can't install its own update downloads it: that version's release page. */
+export const desktopReleasePageUrl = (version: string) =>
+  `https://github.com/${DESKTOP_RELEASE_REPOSITORY.owner}/${DESKTOP_RELEASE_REPOSITORY.repo}/releases/tag/v${encodeURIComponent(version)}`;
 const decodeUpdateInfo = Schema.decodeUnknownEffect(UpdateInfo);
 const decodeDownloadProgressInfo = Schema.decodeUnknownEffect(DownloadProgressInfo);
 
@@ -502,24 +512,40 @@ export const make = Effect.gen(function* () {
 
   const officialFeed = Option.exists(
     appUpdateYmlConfig,
-    (feed) => feed.provider === "github" && feed.owner === "pingdotgg" && feed.repo === "t3code",
+    (feed) =>
+      feed.provider === "github" &&
+      feed.owner === DESKTOP_RELEASE_REPOSITORY.owner &&
+      feed.repo === DESKTOP_RELEASE_REPOSITORY.repo,
   );
   // AUR also unpacks AppImages. Leave system-owned copies to their package manager.
   const userId = yield* HostProcess.UserId;
-  const manualInstall =
-    (mockUpdates || officialFeed) &&
+  const extractedAppImage =
     environment.platform === "linux" &&
     environment.isPackaged &&
     !isDebPackage &&
     Option.isNone(config.appImagePath) &&
-    policy.message === null &&
-    policy.feedUrl === undefined &&
     userId !== undefined &&
     userId !== 0 &&
     (yield* fileSystem.stat(environment.path.join(environment.resourcesPath, "..", "AppRun")).pipe(
       Effect.map((info) => info.type === "File" && Option.contains(info.uid, userId)),
       Effect.orElseSucceed(() => false),
     ));
+  // Squirrel.Mac only installs an update whose signature matches the running app, which an ad hoc
+  // signature never does. An unsigned Mac build still checks, then points at the release page.
+  const unsignedMac =
+    environment.platform === "darwin" &&
+    environment.isPackaged &&
+    (yield* fileSystem
+      .readFileString(environment.path.join(environment.appRoot, "package.json"))
+      .pipe(
+        Effect.flatMap(decodeAppPackageSigning),
+        Effect.map((metadata) => metadata.t3codeUnsigned === true),
+        Effect.orElseSucceed(() => false),
+      ));
+  const manualInstall =
+    (((mockUpdates || officialFeed) && extractedAppImage) || unsignedMac) &&
+    policy.message === null &&
+    policy.feedUrl === undefined;
 
   const resolveDisabledReason = Effect.sync(() => {
     return Option.fromNullishOr(

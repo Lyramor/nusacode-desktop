@@ -41,6 +41,8 @@ export interface UpdatesHarnessOptions {
   readonly platform?: NodeJS.Platform;
   readonly packageType?: string | undefined;
   readonly extractedAppImage?: boolean;
+  /** Marks the packaged package.json as an unsigned build, as the desktop build script does. */
+  readonly unsignedApp?: boolean;
   readonly installRecord?: string | undefined;
   readonly policy?: DesktopUpdatePolicy.UpdatePolicy;
   readonly appVersion?: string;
@@ -260,6 +262,10 @@ export function makeHarness(options: UpdatesHarnessOptions = {}) {
 
   const updateRestartMarkers = new Set<string>();
   const updateMarkerContents = new Map<string, string>();
+  // Served by the same lookup as the markers: the packaged package.json an unsigned build ships.
+  if (options.unsignedApp) {
+    updateMarkerContents.set("/repo/package.json", JSON.stringify({ t3codeUnsigned: true }));
+  }
   const installRecords = new Map<string, string>();
   const deletedFiles = new Set<string>();
   let previousInstallRecord = options.installRecord;
