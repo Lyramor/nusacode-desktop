@@ -410,6 +410,54 @@ describe("ACP Registry probe", () => {
     }).pipe(Effect.scoped, Effect.provide(layerCatalog)),
   );
 
+  it.live("carries the reasoning level into a hidden session, but never a mode", () =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const directory = yield* fs.makeTempDirectoryScoped({ prefix: "acp-title-" });
+      const requestLogPath = NodePath.join(directory, "requests.ndjson");
+      const textGeneration = yield* makeAcpRegistryTextGeneration({
+        instanceId,
+        settings: localMockSettings,
+        environment: {
+          ...process.env,
+          T3_ACP_ANTIGRAVITY: "1",
+          T3_ACP_ANTIGRAVITY_THOUGHT_LEVEL: "1",
+          T3_ACP_SESSION_LIFECYCLE: "1",
+          T3_ACP_V2_MANAGEMENT: "1",
+          T3_ACP_REQUEST_LOG_PATH: requestLogPath,
+          T3_ACP_PROMPT_RESPONSE_TEXT: '{"title":"Migrate Sessions to Postgres"}',
+        },
+      });
+
+      const result = yield* textGeneration.generateThreadTitle({
+        cwd: process.cwd(),
+        message: "Move session storage from Redis to Postgres",
+        modelSelection: {
+          instanceId,
+          model: "gemini-test-high",
+          options: [
+            { id: "thought_level", value: "low" },
+            { id: "mode", value: "yolo" },
+          ],
+        },
+      });
+
+      expect(result.title).toBe("Migrate Sessions to Postgres");
+      const requests = (yield* fs.readFileString(requestLogPath))
+        .split("\n")
+        .filter((line) => line.length > 0)
+        .map((line) => JSON.parse(line));
+      expect(
+        requests
+          .filter((request) => request.method === "session/set_config_option")
+          .map((request) => [request.params.configId, request.params.value]),
+      ).toEqual([
+        ["model", "gemini-test-high"],
+        ["thought_level", "low"],
+      ]);
+    }).pipe(Effect.scoped, Effect.provide(layerCatalog)),
+  );
+
   it.live("times only the agent's answer, not its startup, against a response timeout", () =>
     Effect.gen(function* () {
       const generateBranchName = (env: Record<string, string>) =>

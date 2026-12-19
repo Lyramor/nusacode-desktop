@@ -10,7 +10,10 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import type { ProviderTextGeneration } from "@t3tools/provider-core/server/textGeneration";
 import * as TextGenerationOperations from "@t3tools/provider-core/server/textGenerationOperations";
 import { findModelConfigOption } from "@t3tools/provider-acp/server/runtimeModel";
-import { flattenSelectChoices } from "@t3tools/provider-acp/server/sessionConfig";
+import {
+  flattenSelectChoices,
+  isAcpThoughtLevelOption,
+} from "@t3tools/provider-acp/server/sessionConfig";
 
 import * as AcpRegistrySupport from "./AcpRegistrySupport.ts";
 import {
@@ -83,6 +86,22 @@ export const makeAcpRegistryTextGeneration = Effect.fn("AcpRegistryTextGeneratio
           (isCustomModel || modelState.availableModels.some((choice) => choice.modelId === model))
         ) {
           yield* runtime.setSessionModel(model);
+        }
+      }
+      // Only reasoning selects carry over: a mode or other option could let the hidden session act.
+      for (const selection of request.modelSelection.options ?? []) {
+        if (typeof selection.value !== "string") continue;
+        const option = (yield* runtime.getConfigOptions).find(
+          (candidate) => candidate.id === selection.id,
+        );
+        if (
+          option?.type === "select" &&
+          isAcpThoughtLevelOption(option) &&
+          option.currentValue !== selection.value &&
+          flattenSelectChoices(option.options).some((choice) => choice.value === selection.value)
+        ) {
+          // A model that refuses the level still answers at its own.
+          yield* runtime.setConfigOption(option.id, selection.value).pipe(Effect.ignore);
         }
       }
       // Agent startup can take as long as the answer on a loaded machine; only the answer is timed.

@@ -1,5 +1,7 @@
 import {
+  BUNDLED_AGENT_TEXT_GENERATION_SELECTION,
   DEFAULT_SERVER_SETTINGS,
+  DEFAULT_TEXT_GENERATION_MODEL,
   ProjectId,
   ProviderDriverKind,
   ProviderInstanceId,
@@ -57,6 +59,33 @@ describe("fallbackTextGenerationModelSelection", () => {
         { defaultModelSelection: threadDefault },
       ),
     ).toEqual({ instanceId: "opencode", model: "opencode/big-pickle" });
+  });
+  it("prefers the bundled NusaCode agent's cheap preset over every other driver", () => {
+    const nusacode = BUNDLED_AGENT_TEXT_GENERATION_SELECTION.instanceId;
+    const providerInstances = {
+      [nusacode]: { driver: ProviderDriverKind.make("acpRegistry"), config: {} },
+    };
+    expect(fallbackTextGenerationModelSelection(providerInstances, () => true)).toEqual(
+      BUNDLED_AGENT_TEXT_GENERATION_SELECTION,
+    );
+    // Not set up (a test server, or a bare `t3`): the stock order still applies.
+    expect(
+      fallbackTextGenerationModelSelection({}, (instanceId) => instanceId === "codex"),
+    ).toEqual({ instanceId: "codex", model: DEFAULT_TEXT_GENERATION_MODEL });
+    // A signed-out NusaCode is skipped like any other unusable instance.
+    expect(
+      fallbackTextGenerationModelSelection(
+        providerInstances,
+        (instanceId) => instanceId !== nusacode,
+      ),
+    ).toEqual({ instanceId: "codex", model: DEFAULT_TEXT_GENERATION_MODEL });
+  });
+  it("defaults text generation to NusaCode through NusaGate", () => {
+    expect(DEFAULT_SERVER_SETTINGS.textGenerationModelSelection).toEqual({
+      instanceId: "nusacode",
+      model: "nusagate/gpt-6-luna",
+      options: [{ id: "thought_level", value: "low" }],
+    });
   });
   it("replaces the sidebar row layout whole, so an empty one restores the stock layout", () => {
     const custom = applyServerSettingsPatch(DEFAULT_SERVER_SETTINGS, {
