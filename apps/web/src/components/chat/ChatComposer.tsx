@@ -63,6 +63,7 @@ import {
   clampManagedRuntimeMode,
   ProviderDriverKind,
   ProviderInstanceId,
+  PROVIDER_ADDING_OFFERED,
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
   PROVIDER_SEND_TURN_MAX_FILE_BYTES,
   PROVIDER_SEND_TURN_MAX_IMAGE_BYTES,
@@ -1272,7 +1273,9 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
   const managedPolicy = useManagedPolicy(environmentId);
   // Same gate as Settings: a policy that allows no provider leaves nothing to add.
   const canAddProvider =
-    canManageProviders && managedPolicy?.limits?.providers?.allowedDrivers?.length !== 0;
+    PROVIDER_ADDING_OFFERED &&
+    canManageProviders &&
+    managedPolicy?.limits?.providers?.allowedDrivers?.length !== 0;
   const runtimeModeLimitsFor = runtimeModeLimitsTarget(
     environmentId,
     draftRuntimeModeLimitsInstance(selectedProviderEntry?.instanceId, multipleModelSelections),
