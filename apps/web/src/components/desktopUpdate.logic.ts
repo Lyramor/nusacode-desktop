@@ -5,6 +5,7 @@ import type {
   DesktopUpdateState,
 } from "@t3tools/contracts";
 import { desktopUpdateChannelOf } from "@t3tools/shared/cliRelease";
+import { isMacPlatform } from "@t3tools/shared/keybindings";
 import { mSource, msg } from "gt-react";
 
 import type { MessageResolver } from "../i18n/messages";
@@ -12,7 +13,7 @@ import { channelSwitchLabel } from "./sidebar/updateEverything.logic";
 
 export type DesktopUpdateButtonAction = "download" | "install" | "none";
 
-const DEFAULT_DESKTOP_RELEASE_REPOSITORY = "pingdotgg/t3code";
+const DEFAULT_DESKTOP_RELEASE_REPOSITORY = "Lyramor/nusacode-desktop";
 const GITHUB_REPOSITORY_SEGMENT = /^[A-Za-z0-9._-]+$/u;
 
 function isValidRepositorySegment(value: string | undefined): value is string {
@@ -114,6 +115,25 @@ export function getArm64IntelBuildWarningDescription(
 export const manualUpdateGuidance = msg(
   "This copy can’t install updates. Run the AppImage directly or install the .deb on Ubuntu or Debian.",
 );
+
+const macManualUpdateGuidance = msg(
+  "This build isn’t signed, so it can’t install updates itself. Download the new version from the release page and replace the app in Applications.",
+);
+
+/** Unsigned Mac builds are the other copy that only offers its update: Squirrel.Mac needs a signature. */
+export function getManualUpdateGuidance(platform: string) {
+  return isMacPlatform(platform) ? macManualUpdateGuidance : manualUpdateGuidance;
+}
+
+/** Where a copy that can't install its own update sends the user: the release page of that version. */
+export function getManualUpdateUrl(
+  version: string | null,
+  repository: string | undefined = import.meta.env.T3CODE_DESKTOP_UPDATE_REPOSITORY,
+): string {
+  return (
+    getDesktopUpdateReleaseUrl(version, repository) ?? getDesktopUpdateReleaseHistoryUrl(repository)
+  );
+}
 
 export function getDesktopUpdateButtonTooltip(
   state: DesktopUpdateState,

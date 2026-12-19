@@ -23244,6 +23244,7 @@
   "17465962a6b31078": "No matching archived threads",
   "bf48d23c0e9359d6": "Try another title, project, or environment.",
   "50423d47fe8e463f": "This copy can’t install updates. Run the AppImage directly or install the .deb on Ubuntu or Debian.",
+  "138f9819b77d6e1e": "This build isn’t signed, so it can’t install updates itself. Download the new version from the release page and replace the app in Applications.",
   "c38ec1ad5100c82e": "Manual update required",
   "bfd4ecb7c3b3287e": "Open downloads",
   "f463760dbdf1e4fa": ["Update T3 Code to ", ["version"], " manually on this machine."],

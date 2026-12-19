@@ -985,6 +985,7 @@ interface StagePackageJson {
   readonly buildVersion: string;
   readonly t3codeCommitHash: string;
   readonly t3codeWebAuthn?: MacWebAuthnEntitlements;
+  readonly t3codeUnsigned?: true;
   readonly private: true;
   readonly packageManager: string;
   readonly description: string;
@@ -4201,6 +4202,9 @@ const buildDesktopArtifactUnlocked = Effect.fn("buildDesktopArtifactUnlocked")(f
     t3codeCommitHash: commitHash,
     // Read by apps/desktop/src/preview/Passkeys.ts; must match the signed entitlements.
     ...(macWebAuthn ? { t3codeWebAuthn: macWebAuthn } : {}),
+    // Read by apps/desktop/src/updates/DesktopUpdates.ts: Squirrel.Mac refuses to install into an
+    // unsigned app, so such a build only points at the release page.
+    ...(options.signed ? {} : { t3codeUnsigned: true as const }),
     private: true,
     packageManager: rootPackageJson.packageManager,
     description:

@@ -236,5 +236,6 @@
   "4188ef53a7b02ef1": "이미지",
   "c38ec1ad5100c82e": "수동 업데이트 필요",
   "50423d47fe8e463f": "이 복사본은 업데이트를 설치할 수 없습니다. AppImage를 직접 실행하거나 Ubuntu 또는 Debian에서 .deb 패키지를 설치하세요.",
+  "138f9819b77d6e1e": "This build isn’t signed, so it can’t install updates itself. Download the new version from the release page and replace the app in Applications.",
   "9836bb67559ddebc": "다운로드 페이지 열기"
 }

@@ -2,7 +2,6 @@ import { useAtomValue } from "@effect/atom-react";
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
 import { managedUpdatesDenial } from "@t3tools/client-runtime/contract-labels";
 import { type DesktopBridge, type DesktopUpdateState } from "@t3tools/contracts";
-import { desktopDownloadPage } from "@t3tools/shared/cliRelease";
 import * as Schema from "effect/Schema";
 import { ArrowUpCircleIcon, TriangleAlertIcon } from "lucide-react";
 import { getMessages, msg, T, useGT, useMessages } from "gt-react";
@@ -26,9 +25,10 @@ import {
   getDesktopUpdateDownloadedVersion,
   getDesktopUpdateIdleTooltip,
   getDesktopUpdateInstallConfirmationMessage,
+  getManualUpdateGuidance,
+  getManualUpdateUrl,
   installDesktopUpdate,
   isDesktopUpdateButtonDisabled,
-  manualUpdateGuidance,
   resolveDesktopUpdateButtonAction,
   shouldShowArm64IntelBuildWarning,
 } from "../desktopUpdate.logic";
@@ -230,13 +230,7 @@ export async function confirmAndInstallLocalUpdate(
   await installLocalUpdate(bridge, version);
 }
 
-function ManualUpdateNotice({
-  version,
-  channel,
-}: {
-  version: string;
-  channel: DesktopUpdateState["channel"];
-}) {
+function ManualUpdateNotice({ version }: { version: string }) {
   const gt = useGT();
   const messages = useMessages();
   const [dismissed, dismiss] = useLocalStorage("t3code:dismissed-manual-update", "", Schema.String);
@@ -258,14 +252,16 @@ function ManualUpdateNotice({
         </PopoverTrigger>
         <PopoverPopup side="top" align="end" width="md">
           <PopoverTitle>{title}</PopoverTitle>
-          <p className="mt-2 text-sm text-muted-foreground">{messages(manualUpdateGuidance)}</p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            {messages(getManualUpdateGuidance(navigator.platform))}
+          </p>
           <div className="mt-3 flex justify-end gap-2">
             <Button size="sm" variant="ghost" onClick={() => dismiss(version)}>
               <T>Dismiss</T>
             </Button>
             <Button
               size="sm"
-              onClick={() => void ensureLocalApi().shell.openExternal(desktopDownloadPage(channel))}
+              onClick={() => void ensureLocalApi().shell.openExternal(getManualUpdateUrl(version))}
             >
               <T>Open downloads</T>
             </Button>
@@ -703,9 +699,7 @@ function SidebarUpdateControl() {
 
   return (
     <>
-      {manualVersion && state && !run ? (
-        <ManualUpdateNotice version={manualVersion} channel={state.channel} />
-      ) : null}
+      {manualVersion && state && !run ? <ManualUpdateNotice version={manualVersion} /> : null}
       {control}
       {confirmDialog}
     </>
