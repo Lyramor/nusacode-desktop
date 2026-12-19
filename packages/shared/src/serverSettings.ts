@@ -1,5 +1,6 @@
 import type { ModelPreferences } from "@t3tools/contracts/settings";
 import {
+  BUNDLED_AGENT_TEXT_GENERATION_SELECTION,
   codexMcpToolApprovalKey,
   DEFAULT_MODEL_BY_PROVIDER,
   DEFAULT_TEXT_GENERATION_MODEL,
@@ -54,6 +55,8 @@ export function isModelSelectionProviderEnabled(
   return resolveTextGenerationSelectionEnabled(settings, null, selection.instanceId);
 }
 
+const ACP_REGISTRY_DRIVER = ProviderDriverKind.make("acpRegistry");
+
 const TEXT_GENERATION_FALLBACK_DRIVERS = [
   "codex",
   "claudeAgent",
@@ -94,6 +97,15 @@ export function fallbackTextGenerationModelSelection(
         : [],
     ),
   ];
+  // NusaCode Desktop's own agent goes first; the drivers above get no default instance in this build.
+  const bundledSelection = BUNDLED_AGENT_TEXT_GENERATION_SELECTION;
+  const bundled = providerInstances[bundledSelection.instanceId];
+  if (
+    bundled?.driver === ACP_REGISTRY_DRIVER &&
+    isEnabled(bundledSelection.instanceId, bundled.driver, bundledSelection.model)
+  ) {
+    return bundledSelection;
+  }
   for (const [instanceId, driver] of candidates) {
     for (const selection of selectionsFor(instanceId, driver)) {
       if (isEnabled(instanceId, driver, selection.model)) return selection;

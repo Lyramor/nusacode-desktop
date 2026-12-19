@@ -1173,8 +1173,8 @@ export function EnvironmentProviderSettings({
         readOnly={readOnly}
       />
 
-      {/* The server drops text generators under a provider allow-list. */}
-      {managedPolicy?.limits?.providers?.allowedDrivers === undefined ? (
+      {/* The server drops text generators under a provider allow-list; this build offers none. */}
+      {PROVIDER_ADDING_OFFERED && managedPolicy?.limits?.providers?.allowedDrivers === undefined ? (
         <TextGeneratorsSettings
           key={`text-generators:${environmentId}`}
           environmentId={environmentId}

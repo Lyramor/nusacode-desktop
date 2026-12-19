@@ -522,6 +522,49 @@ describe("instance-scoped model selection", () => {
   });
 });
 
+describe("resolveAppModelSelectionState with the bundled NusaCode agent", () => {
+  const nusacode = provider({
+    provider: ProviderDriverKind.make("acpRegistry"),
+    instanceId: "nusacode",
+    models: ["nusagate/deepseek-v4.1-flash", "nusagate/gpt-6-luna", "nusagate/gpt-6.3-astra"],
+  });
+
+  it("uses NusaGate's cheap preset by default", () => {
+    expect(resolveAppModelSelectionState(DEFAULT_UNIFIED_SETTINGS, [nusacode])).toMatchObject({
+      instanceId: "nusacode",
+      model: "nusagate/gpt-6-luna",
+    });
+  });
+
+  it("moves a selection saved for a hidden provider to that preset, not the chat default", () => {
+    const settings = {
+      ...DEFAULT_UNIFIED_SETTINGS,
+      textGenerationModelSelection: createModelSelection(
+        ProviderInstanceId.make("codex"),
+        "gpt-6-luna",
+      ),
+    };
+    expect(resolveAppModelSelectionState(settings, [nusacode])).toMatchObject({
+      instanceId: "nusacode",
+      model: "nusagate/gpt-6-luna",
+    });
+  });
+
+  it("keeps a NusaGate model the user picked", () => {
+    const settings = {
+      ...DEFAULT_UNIFIED_SETTINGS,
+      textGenerationModelSelection: createModelSelection(
+        ProviderInstanceId.make("nusacode"),
+        "nusagate/deepseek-v4.1-flash",
+      ),
+    };
+    expect(resolveAppModelSelectionState(settings, [nusacode])).toMatchObject({
+      instanceId: "nusacode",
+      model: "nusagate/deepseek-v4.1-flash",
+    });
+  });
+});
+
 describe("resolveAppModelSelectionState in a project scope", () => {
   it("skips a provider the project turned off", () => {
     const projectId = ProjectId.make("project");

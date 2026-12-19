@@ -18314,6 +18314,7 @@
   "a615ef88ebb1a9d0": "풀 리퀘스트가 있는 스레드는 비활성 상태로 정리되지 않습니다. 병합과 닫기는 계속 적용됩니다.",
   "2817cd8f9d90912d": "텍스트 생성",
   "2853fd05d87932f7": "스레드 제목과 기타 생성 텍스트에 사용됩니다. 소스 제어는 별도 설정이 있습니다. 제공자의 텍스트 생성기도 여기에 표시됩니다.",
+  "0f13621eae7d6f3b": "For thread titles and other generated text, written by NusaCode through NusaGate. Source control has its own setting.",
   "539e8eba01e1978b": "텍스트 생성 모델 기본값으로 재설정",
   "05747a6c1e5a21d8": "텍스트 생성 모델이 저장되지 않았습니다",
   "cd3bbca43f9ed096": "선택한 대상의 스트리밍 모드가 서로 다릅니다.",

@@ -19212,6 +19212,7 @@
   "a615ef88ebb1a9d0": "Inaktivitet markerar inte trådar med en pull request som klara. Merge och stängning gör det fortfarande.",
   "2817cd8f9d90912d": "Textgenerering",
   "2853fd05d87932f7": "För trådtitlar och annan genererad text. Versionshantering har en egen inställning. Textgeneratorer från Leverantörer visas också här.",
+  "0f13621eae7d6f3b": "For thread titles and other generated text, written by NusaCode through NusaGate. Source control has its own setting.",
   "539e8eba01e1978b": "Återställ modell för textgenerering till standard",
   "05747a6c1e5a21d8": "Modellen för textgenerering sparades inte",
   "cd3bbca43f9ed096": "De valda målen använder olika strömningslägen.",

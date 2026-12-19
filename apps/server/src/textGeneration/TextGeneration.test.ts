@@ -2,6 +2,7 @@ import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { it } from "@effect/vitest";
 import {
+  BUNDLED_AGENT_TEXT_GENERATION_SELECTION,
   DEFAULT_TEXT_GENERATION_MODEL_BY_PROVIDER,
   ProjectId,
   ProviderDriverKind,
@@ -351,4 +352,91 @@ it.effect.each(["openrouter", "opencode"] as const)(
         /^Review guides need a coding agent that can read the checkout/,
       );
     }),
+);
+
+const BUNDLED_AGENT_STATES = ["hidden provider selected", "signed out", "no agent"] as const;
+
+it.effect.each(BUNDLED_AGENT_STATES)("NusaCode text generation: %s", (state) =>
+  Effect.gen(function* () {
+    const nusacode = BUNDLED_AGENT_TEXT_GENERATION_SELECTION.instanceId;
+    const driver = ProviderDriverKind.make("acpRegistry");
+    const calls: ModelSelection[] = [];
+    const snapshot: ServerProvider = {
+      instanceId: nusacode,
+      driver,
+      enabled: true,
+      installed: true,
+      status: state === "signed out" ? "error" : "ready",
+      auth: { status: state === "signed out" ? "unauthenticated" : "authenticated" },
+      version: null,
+      checkedAt: "1970-01-01T00:00:00Z",
+      models: [],
+      slashCommands: [],
+      skills: [],
+    };
+    const instance = {
+      instanceId: nusacode,
+      driverKind: driver,
+      continuationIdentity: { driverKind: driver, continuationKey: nusacode },
+      displayName: undefined,
+      enabled: true,
+      snapshot: makeStaticSnapshot(snapshot),
+      orchestrationAdapter: makeTestOrchestrationAdapter(nusacode, driver),
+      textGeneration: makeRecordingTextGeneration(
+        calls,
+        JSON.stringify({ title: "Generated title" }),
+      ),
+    } satisfies ProviderInstance;
+    const service = yield* TextGeneration.make.pipe(
+      Effect.provide(
+        Layer.mergeAll(
+          layerProviderInstanceRegistry(state === "no agent" ? [] : [instance]),
+          TextGenerators.layer.pipe(
+            Layer.provide(
+              Layer.succeed(
+                HttpClient.HttpClient,
+                HttpClient.make(() => Effect.die("unexpected http request")),
+              ),
+            ),
+            Layer.provide(NodeServices.layer),
+            Layer.provide(NodeCrypto.layer),
+          ),
+          layerEmptySourceControlRegistry,
+          ProviderInstallationGate.layer,
+        ).pipe(
+          Layer.provideMerge(
+            ServerSettings.layerTest({
+              providerInstances: { [nusacode]: { driver, config: {} } },
+            }),
+          ),
+        ),
+      ),
+    );
+    // A selection saved before this build hid Codex, as an upgrade would carry it.
+    const codexSelection = {
+      instanceId: ProviderInstanceId.make("codex"),
+      model: DEFAULT_TEXT_GENERATION_MODEL_BY_PROVIDER[ProviderDriverKind.make("codex")]!,
+    };
+    const generated = yield* service
+      .generateThreadTitle({
+        cwd: "/tmp",
+        message: "hello",
+        linkedContext: "",
+        modelSelection:
+          state === "signed out" ? BUNDLED_AGENT_TEXT_GENERATION_SELECTION : codexSelection,
+      })
+      .pipe(Effect.exit);
+    if (state === "hidden provider selected") {
+      expect(generated).toEqual(Exit.succeed({ title: "Generated title" }));
+      expect(calls).toEqual([BUNDLED_AGENT_TEXT_GENERATION_SELECTION]);
+      return;
+    }
+    expect(calls).toEqual([]);
+    expect(Exit.isFailure(generated)).toBe(true);
+    expect(JSON.stringify(generated)).toMatch(
+      state === "signed out"
+        ? /NusaCode is not signed in to NusaGate/
+        : /No text generation provider is available/,
+    );
+  }),
 );

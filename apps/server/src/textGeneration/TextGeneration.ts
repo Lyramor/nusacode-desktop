@@ -3,6 +3,7 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import type { ModelSelection, ProjectId, ProviderInstanceId } from "@t3tools/contracts";
 import {
+  BUNDLED_AGENT_INSTANCE_ID,
   isProviderAvailable,
   isProviderTextGenerationCapable,
   resolveProjectProviderInstanceEnabled,
@@ -100,6 +101,8 @@ export const make = Effect.gen(function* () {
     const now = DateTime.toEpochMillis(yield* DateTime.now);
     const selected = snapshots.find((provider) => provider.instanceId === selection.instanceId);
     const selectedDisabled = selected?.enabled === false;
+    // A selection saved for a provider this build hides names no running instance.
+    const selectedMissing = selected === undefined && textGenerator === undefined;
     // A review guide reaches a text generator or non-investigating agent only through a fallback.
     const cannotInvestigate =
       operation === "generateReviewGuide" &&
@@ -109,6 +112,7 @@ export const make = Effect.gen(function* () {
     const unusable =
       cannotInvestigate ||
       selectedDisabled ||
+      selectedMissing ||
       (selected?.enabled === true &&
         (!isProviderTextGenerationCapable(selected) ||
           selected.models.find((model) => model.slug === selection.model)
@@ -159,11 +163,25 @@ export const make = Effect.gen(function* () {
           "Review guides need a coding agent that can read the checkout. None is ready. Pick Codex or Claude as the review guide model in Settings → Source control & issues.",
       });
     }
-    if (selectedDisabled && selection.instanceId === selected.instanceId) {
+    if ((selectedDisabled || selectedMissing) && selection.instanceId === rejectedId) {
       return yield* new TextGenerationError({
         operation,
         detail:
           "No text generation provider is available. Enable a provider that can generate text in Settings → Providers.",
+      });
+    }
+    // A signed-out or missing NusaCode engine fails every attempt; say how to fix it instead.
+    if (
+      selection.instanceId === BUNDLED_AGENT_INSTANCE_ID &&
+      selection.instanceId === rejectedId &&
+      selected?.status === "error" &&
+      (!selected.installed || selected.auth.status === "unauthenticated")
+    ) {
+      return yield* new TextGenerationError({
+        operation,
+        detail: selected.installed
+          ? "NusaCode is not signed in to NusaGate, so it cannot write this text. Sign in under Settings → Providers, or write it yourself."
+          : "The NusaCode engine is not available, so it cannot write this text. Check NusaCode under Settings → Providers, or write it yourself.",
       });
     }
     return yield* installationGate.execute(

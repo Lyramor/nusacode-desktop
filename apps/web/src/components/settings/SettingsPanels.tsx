@@ -19,6 +19,7 @@ import {
   IDLE_COMPACTION_MODES,
   type IdleCompactionMode,
   globalIdleCompaction,
+  PROVIDER_ADDING_OFFERED,
   ProviderDriverKind,
   type ProviderInstanceId,
   type SidebarProjectGroupingMode,
@@ -2318,7 +2319,11 @@ export function ThreadsSettingsPanel() {
           serverScoped
           settingKeys={["textGenerationModelSelection"]}
           {...setting("text-generation-model")}
-          description={gt`For thread titles and other generated text. Source control has its own setting. Text generators from Providers also appear here.`}
+          description={
+            PROVIDER_ADDING_OFFERED
+              ? gt`For thread titles and other generated text. Source control has its own setting. Text generators from Providers also appear here.`
+              : gt`For thread titles and other generated text, written by NusaCode through NusaGate. Source control has its own setting.`
+          }
           resetAction={
             hasServerTargets && isTextGenerationModelDirty ? (
               <SettingResetButton

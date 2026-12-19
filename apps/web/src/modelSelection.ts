@@ -1,5 +1,5 @@
 import {
-  DEFAULT_TEXT_GENERATION_MODEL,
+  BUNDLED_AGENT_TEXT_GENERATION_SELECTION,
   DEFAULT_TEXT_GENERATION_MODEL_BY_PROVIDER,
   defaultInstanceIdForDriver,
   type ModelSelection,
@@ -41,7 +41,6 @@ import { sortModelsForProviderInstance } from "./modelOrdering";
 import { resolveModelShortName } from "@t3tools/client-runtime/provider-clients";
 
 export const MAX_CUSTOM_MODEL_LENGTH = 256;
-const DEFAULT_TEXT_GENERATION_INSTANCE_ID = ProviderInstanceId.make("codex");
 
 // Legacy per-driver buckets would leak custom-instance models into stock instances.
 export function readInstanceCustomModels(
@@ -421,10 +420,8 @@ export function resolveAppModelSelectionState(
   // Project-scoped entries; snapshots alone carry only the environment's enabled flag.
   scopedEntries?: ReadonlyArray<ProviderInstanceEntry>,
 ): ModelSelection {
-  const selection = settings.textGenerationModelSelection ?? {
-    instanceId: DEFAULT_TEXT_GENERATION_INSTANCE_ID,
-    model: DEFAULT_TEXT_GENERATION_MODEL,
-  };
+  const selection =
+    settings.textGenerationModelSelection ?? BUNDLED_AGENT_TEXT_GENERATION_SELECTION;
   const supportedProviders = providers.filter(
     (provider) => provider.supportsTextGeneration !== false,
   );
@@ -439,7 +436,13 @@ export function resolveAppModelSelectionState(
   const entry =
     selectedEntry ?? entries.find((candidate) => candidate.enabled && candidate.isAvailable);
   if (entry) {
-    const selectedModel = selectedEntry ? selection.model : null;
+    // A selection naming a hidden provider lands on the bundled agent's cheap preset, not its chat default.
+    const preset = selectedEntry
+      ? selection
+      : entry.instanceId === BUNDLED_AGENT_TEXT_GENERATION_SELECTION.instanceId
+        ? BUNDLED_AGENT_TEXT_GENERATION_SELECTION
+        : null;
+    const selectedModel = preset?.model ?? null;
     // Use the cheap generation default; the catalog default is the expensive chat flagship.
     const options = getTextGenerationModelOptionsForInstance(settings, entry);
     const model =
@@ -461,7 +464,7 @@ export function resolveAppModelSelectionState(
       provider,
       model,
       models: entry.models,
-      modelOptions: selectedEntry ? selection.options : undefined,
+      modelOptions: preset?.options,
       includePlanAgent: selectsPlanAgent(selection.options),
     });
 

@@ -20801,6 +20801,7 @@
   "a615ef88ebb1a9d0": "Bezczynność nie dokańcza wątków z pull requestem. Scalanie i zamykanie nadal to robią.",
   "2817cd8f9d90912d": "Generowanie tekstu",
   "2853fd05d87932f7": "Do tytułów wątków i innego generowanego tekstu. Kontrola wersji ma własne ustawienie. Generatory tekstu z sekcji Dostawcy też się tu pojawiają.",
+  "0f13621eae7d6f3b": "For thread titles and other generated text, written by NusaCode through NusaGate. Source control has its own setting.",
   "539e8eba01e1978b": "Zresetuj model generowania tekstu do domyślnego",
   "05747a6c1e5a21d8": "Nie zapisano modelu generowania tekstu",
   "cd3bbca43f9ed096": "Wybrane cele używają różnych trybów streamowania.",

@@ -1,3 +1,4 @@
+import type { ModelSelection } from "./modelSelection.ts";
 import { ProviderDriverKind, ProviderInstanceId } from "./providerInstance.ts";
 
 /**
@@ -18,3 +19,15 @@ export const isProviderDriverOffered = (driver: ProviderDriverKind): boolean =>
 
 /** Off hides every "add provider" entry point, ACP Registry search included. */
 export const PROVIDER_ADDING_OFFERED = false;
+
+/**
+ * Thread titles, commit messages and other short text go through the bundled agent too, so a
+ * fresh install never points them at a hidden provider. GPT 6 Luna has NusaGate's lowest input
+ * price, and input is what a hidden session mostly pays for: the engine's own prompt dwarfs the
+ * answer. `thought_level` is the engine's ACP reasoning select; short text needs little.
+ */
+export const BUNDLED_AGENT_TEXT_GENERATION_SELECTION: ModelSelection = {
+  instanceId: BUNDLED_AGENT_INSTANCE_ID,
+  model: "nusagate/gpt-6-luna",
+  options: [{ id: "thought_level", value: "low" }],
+};
