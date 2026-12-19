@@ -1,5 +1,6 @@
 import { showBootError } from "./lib/bootError";
 import { chunkLoadState, handleChunkLoadErrors } from "./lib/chunkReloadGuard";
+import { startLaunchSplash } from "./launchSplash";
 
 handleChunkLoadErrors();
 
@@ -10,9 +11,16 @@ for (const name of ["dispose", "asyncDispose"] as const) {
   }
 }
 
+// Before main loads, so the scene is already playing while the app's code downloads and parses.
+const launchSplash = startLaunchSplash();
+
 // Shared dev chunks need the React refresh preamble first. Catch failures before React mounts.
 export const boot = import("./main")
-  .then(({ startup }) => startup)
+  .then(({ startup, resolveLaunchSplashTagline }) => {
+    launchSplash?.showTagline(resolveLaunchSplashTagline());
+    return startup;
+  })
   .catch((error: unknown) => {
     if (!chunkLoadState.reloadScheduled) showBootError(error);
   });
+launchSplash?.leaveWhenReady(boot);

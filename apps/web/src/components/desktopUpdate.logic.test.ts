@@ -4,7 +4,10 @@ import type { DesktopUpdateState } from "@t3tools/contracts";
 import {
   getDesktopUpdateButtonTooltip,
   getDesktopUpdateActionError,
+  getManualUpdateGuidance,
+  getManualUpdateUrl,
   installDesktopUpdate,
+  manualUpdateGuidance,
   resolveDesktopUpdateButtonAction,
 } from "./desktopUpdate.logic";
 
@@ -99,5 +102,21 @@ describe("desktop update button state", () => {
       downloadedVersion: "1.1.0",
     };
     expect(resolveDesktopUpdateButtonAction(state)).toBe("download");
+  });
+});
+
+describe("manual desktop updates", () => {
+  it("links to the offered version's release page, or the release list without one", () => {
+    expect(getManualUpdateUrl("1.2.4", "Lyramor/nusacode-desktop")).toBe(
+      "https://github.com/Lyramor/nusacode-desktop/releases/tag/v1.2.4",
+    );
+    expect(getManualUpdateUrl(null, "")).toBe(
+      "https://github.com/Lyramor/nusacode-desktop/releases",
+    );
+  });
+
+  it("gives an unsigned Mac build its own guidance instead of the AppImage one", () => {
+    expect(getManualUpdateGuidance("Linux x86_64")).toBe(manualUpdateGuidance);
+    expect(getManualUpdateGuidance("MacIntel")).not.toBe(manualUpdateGuidance);
   });
 });

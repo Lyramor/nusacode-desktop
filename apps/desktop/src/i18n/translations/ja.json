@@ -242,5 +242,6 @@
   "c38ec1ad5100c82e": "手動更新が必要です",
   "6cf7118c2b8a79a4": ["NusaCode ", ["version"], " を利用できます。"],
   "50423d47fe8e463f": "このコピーでは更新をインストールできません。AppImage を直接実行するか、Ubuntu または Debian で .deb パッケージをインストールしてください。",
+  "138f9819b77d6e1e": "This build isn’t signed, so it can’t install updates itself. Download the new version from the release page and replace the app in Applications.",
   "9836bb67559ddebc": "ダウンロードページを開く"
 }

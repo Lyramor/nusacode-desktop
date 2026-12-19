@@ -239,5 +239,6 @@
   "c38ec1ad5100c82e": "Mise à jour manuelle requise",
   "6cf7118c2b8a79a4": ["NusaCode ", ["version"], " est disponible."],
   "50423d47fe8e463f": "Cette copie ne peut pas installer les mises à jour. Lancez directement l’AppImage ou installez le paquet .deb sous Ubuntu ou Debian.",
+  "138f9819b77d6e1e": "This build isn’t signed, so it can’t install updates itself. Download the new version from the release page and replace the app in Applications.",
   "9836bb67559ddebc": "Voir les téléchargements"
 }

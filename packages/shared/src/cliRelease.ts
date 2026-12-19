@@ -103,13 +103,6 @@ export function desktopUpdateChannelOf(version: string): "latest" | "nightly" {
   return cliReleaseChannelOf(version) === "nightly" ? "nightly" : "latest";
 }
 
-// NusaCode Desktop ships every track from the fork's GitHub releases page.
-export function desktopDownloadPage(channel: "latest" | "nightly"): string {
-  return channel === "nightly"
-    ? "https://github.com/Lyramor/nusacode-desktop/releases"
-    : "https://github.com/Lyramor/nusacode-desktop/releases/latest";
-}
-
 /**
  * The update feed file a desktop app on this platform reads, which an update mirror publishes at
  * its root beside the release's CLI archives.

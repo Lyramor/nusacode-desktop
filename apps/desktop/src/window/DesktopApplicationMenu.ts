@@ -4,8 +4,8 @@ import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
-import { desktopDownloadPage } from "@t3tools/shared/cliRelease";
 import type { DesktopUpdateChannel } from "@t3tools/contracts";
+import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as Electron from "electron";
 import { msg } from "gt-i18n";
 
@@ -122,10 +122,15 @@ const checkForUpdatesFromMenu = Effect.gen(function* () {
       type: "info",
       title: m(msg("Manual update required")),
       message: m(msg`NusaCode ${{ version: updateState.availableVersion }} is available.`),
+      // On a Mac this is an unsigned build; on Linux an extracted AppImage.
       detail: m(
-        msg(
-          "This copy can’t install updates. Run the AppImage directly or install the .deb on Ubuntu or Debian.",
-        ),
+        (yield* HostProcess.Platform) === "darwin"
+          ? msg(
+              "This build isn’t signed, so it can’t install updates itself. Download the new version from the release page and replace the app in Applications.",
+            )
+          : msg(
+              "This copy can’t install updates. Run the AppImage directly or install the .deb on Ubuntu or Debian.",
+            ),
       ),
       buttons: [m(msg("Open downloads")), m(msg("Later"))],
       defaultId: 0,
@@ -133,7 +138,7 @@ const checkForUpdatesFromMenu = Effect.gen(function* () {
     });
     if (response === 0) {
       const shell = yield* ElectronShell.ElectronShell;
-      yield* shell.openExternal(desktopDownloadPage(updateState.channel));
+      yield* shell.openExternal(DesktopUpdates.desktopReleasePageUrl(updateState.availableVersion));
     }
   } else if (updateState.status === "available") {
     const { response } = yield* electronDialog.showMessageBox({

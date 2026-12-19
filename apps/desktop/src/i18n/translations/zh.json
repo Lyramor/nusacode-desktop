@@ -227,5 +227,6 @@
   "c38ec1ad5100c82e": "需要手动更新",
   "6cf7118c2b8a79a4": ["NusaCode ", ["version"], " 可用。"],
   "50423d47fe8e463f": "此副本无法安装更新。请直接运行 AppImage，或在 Ubuntu 或 Debian 上安装 .deb 软件包。",
+  "138f9819b77d6e1e": "This build isn’t signed, so it can’t install updates itself. Download the new version from the release page and replace the app in Applications.",
   "9836bb67559ddebc": "打开下载页面"
 }
