@@ -432,6 +432,7 @@ import {
   keptProviderTurns,
   latestProviderTurnTokenUsage,
   resumeCompactionAvailableAtMs,
+  sumProviderCosts,
 } from "@t3tools/client-runtime/state/context-window";
 import {
   MOBILE_COMPOSER_VIEW_TRANSITION_NAME,
@@ -4342,6 +4343,7 @@ export default function ChatView(props: ChatViewProps) {
                   }
                   listRef={legendListRef}
                   runs={serverProjection?.runs ?? []}
+                  {...(serverProjection === null ? {} : { costProjection: serverProjection })}
                   latestRun={activeActivityRun}
                   announcedRun={announcedRun(activeActivityRun, serverProjection?.runs ?? [])}
                   detailBehindShell={isDetailBehindShell(
@@ -4843,6 +4845,13 @@ export default function ChatView(props: ChatViewProps) {
                     model: activeUsageModel,
                     sources: serverConfig?.usageLimitSources ?? EMPTY_USAGE_LIMIT_SOURCES,
                     contextWindow: activeContextWindow,
+                    cost: sumProviderCosts(
+                      (serverProjection?.providerTurns ?? []).map((turn) => turn.cost),
+                    ),
+                    costPartial:
+                      serverThreadHistory.hasMoreHistory ||
+                      (serverThreadHistory.gaps?.length ?? 0) > 0,
+                    balance: activeProviderThread?.contextUsage?.balance ?? null,
                   }}
                   taskList={detailsTaskList}
                 />

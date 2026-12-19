@@ -1,3 +1,6 @@
+import type { ProviderCost, RunId } from "@t3tools/contracts";
+import { providerCostsByRunId } from "@t3tools/client-runtime/state/context-window";
+import type { ThreadStructure } from "@t3tools/client-runtime/state/models";
 import { useLocale, useMessages } from "gt-react";
 import { useState } from "react";
 import type { MessageResolver } from "../../i18n/messages";
@@ -40,6 +43,32 @@ export function useStableHandoffRuns(
 ): ReadonlyArray<HandoffTimelineRun> {
   const [project] = useState(createHandoffRunsProjector);
   return project(runs);
+}
+
+export type RunCosts = ReadonlyMap<RunId, ReadonlyArray<ProviderCost>>;
+const EMPTY_RUN_COSTS: RunCosts = new Map();
+
+// Costs change only when a turn settles; a new map on every structural update would re-render
+// every row through the shared row context.
+function createRunCostsProjector() {
+  let signature = "";
+  let value = EMPTY_RUN_COSTS;
+  return (projection: Pick<ThreadStructure, "providerTurns" | "attempts"> | undefined) => {
+    const next = projection === undefined ? EMPTY_RUN_COSTS : providerCostsByRunId(projection);
+    const nextSignature = JSON.stringify([...next]);
+    if (nextSignature !== signature) {
+      signature = nextSignature;
+      value = next;
+    }
+    return value;
+  };
+}
+
+export function useStableRunCosts(
+  projection: Pick<ThreadStructure, "providerTurns" | "attempts"> | undefined,
+): RunCosts {
+  const [project] = useState(createRunCostsProjector);
+  return project(projection);
 }
 
 interface TimelineRowsEntry {

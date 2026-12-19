@@ -346,6 +346,26 @@ it("opens Edit on the first destination prompt and only offers a conversation re
 });
 
 describe("MessagesTimeline work rows", () => {
+  it("shows what each finished turn cost under its reply", async () => {
+    const runId = RunId.make("priced-run");
+    await using screen = await renderTimeline(
+      [
+        message("Reply with just: ok", { runId }, "prompt"),
+        message("ok", { role: "assistant", runId }, "reply"),
+      ],
+      {
+        costProjection: {
+          attempts: [{ id: "attempt-1", runId }],
+          providerTurns: [
+            { runAttemptId: "attempt-1", cost: { amount: 6, currency: "IDR" } },
+            { runAttemptId: "attempt-1", cost: { amount: 1, currency: "IDR" } },
+          ],
+        } as never,
+      },
+    );
+    await vi.waitFor(() => expect(screen.text().replace(/\s/gu, " ")).toContain("Rp 7"));
+  });
+
   it("stays at the end when a shorter question reveals an unmeasured earlier reply", async () => {
     setup();
     const props = baseProps();
