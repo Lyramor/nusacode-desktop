@@ -12,6 +12,7 @@ import {
   type EnvironmentId,
   type MessageId,
   type OrchestrationV2TurnItem,
+  type ProviderCost,
   type RunAttemptId,
   type ScopedThreadRef,
   type RunId,
@@ -68,6 +69,8 @@ export interface TimelineRowSharedState {
   windowsHost?: boolean;
   skills: ReadonlyArray<ProviderMentionSkill>;
   runs: ReadonlyArray<HandoffTimelineRun>;
+  /** What each run cost, for the reply footer; empty where costs are not shown. */
+  runCosts: ReadonlyMap<RunId, ReadonlyArray<ProviderCost>>;
   activeThreadEnvironmentId: EnvironmentId;
   onRevertToTurnCount: (targetTurnCount: number, messageId: MessageId) => void;
   onUseArtifactTemplate: (template: CodexArtifactTemplate) => void;

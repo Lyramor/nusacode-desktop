@@ -18,6 +18,7 @@ import {
 } from "./clientPolicy.ts";
 import type {
   OrchestrationV2ProviderThreadNativeMetadata,
+  ProviderCost,
   ThreadTokenUsageSnapshot,
   ToolLifecycleItemType,
 } from "@t3tools/contracts";
@@ -1777,6 +1778,25 @@ function boundToolCallRawPayload(
   };
 }
 
+/**
+ * One turn's share of a session's running cost total: what the total grew by since the last turn
+ * was charged. Agents count from zero again when their process or session restarts, so a total
+ * that went down (or changed currency) started over and all of it belongs to this turn.
+ */
+export function acpTurnCost(
+  charged: ProviderCost | null,
+  total: ProviderCost | null,
+): ProviderCost | undefined {
+  if (total === null || total.amount <= 0) return undefined;
+  const restarted =
+    charged === null || charged.currency !== total.currency || total.amount < charged.amount;
+  const amount = restarted ? total.amount : total.amount - charged.amount;
+  if (amount <= 0) return undefined;
+  // The total only says some reply was unpriced; it was this turn's when the flag just appeared.
+  const minimum = total.minimum === true && (restarted || charged.minimum !== true);
+  return { amount, currency: total.currency, ...(minimum ? { minimum } : {}) };
+}
+
 export function parseSessionUpdateEvent(params: EffectAcpSchema.SessionNotification): {
   readonly modeId?: string;
   readonly events: ReadonlyArray<AcpParsedSessionEvent>;
@@ -1993,12 +2013,29 @@ export function parseSessionUpdateEvent(params: EffectAcpSchema.SessionNotificat
     }
     case "usage_update": {
       const currency = upd.cost?.currency.trim().slice(0, 32);
+      // NusaCode's own extensions: some replies had no price, so the total is a floor; and the
+      // NusaGate balance, which ACP has no field for.
+      const costMeta = upd.cost?._meta?.nusacode;
+      const minimum = isRecord(costMeta) && costMeta.minimum === true;
+      const updateMeta = upd._meta?.nusacode;
+      const balanceMeta = isRecord(updateMeta) ? updateMeta.balance : undefined;
+      const balance =
+        isRecord(balanceMeta) &&
+        typeof balanceMeta.amount === "number" &&
+        Number.isFinite(balanceMeta.amount) &&
+        typeof balanceMeta.currency === "string" &&
+        balanceMeta.currency.trim() !== ""
+          ? { amount: balanceMeta.amount, currency: balanceMeta.currency.trim().slice(0, 32) }
+          : undefined;
       events.push({
         _tag: "UsageUpdated",
         usage: {
           usedTokens: upd.used,
           ...(upd.size > 0 ? { maxTokens: upd.size } : {}),
-          ...(upd.cost && currency ? { cost: { amount: upd.cost.amount, currency } } : {}),
+          ...(upd.cost && currency
+            ? { cost: { amount: upd.cost.amount, currency, ...(minimum ? { minimum } : {}) } }
+            : {}),
+          ...(balance === undefined ? {} : { balance }),
         },
         rawPayload: params,
       });

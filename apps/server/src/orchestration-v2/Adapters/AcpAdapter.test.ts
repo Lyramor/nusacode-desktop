@@ -608,6 +608,51 @@ describe("AcpAdapter", () => {
     }).pipe(Effect.provide(layerTest)),
   );
 
+  it.effect("charges each settled turn its share of the agent's running cost", () =>
+    Effect.gen(function* () {
+      // Running totals as NusaCode reports them, with a restart (7 -> 2) before the third turn.
+      const totals: ReadonlyArray<ReadonlyArray<Record<string, unknown> | undefined>> = [
+        [undefined, { amount: 6, currency: "IDR" }],
+        [
+          { amount: 6, currency: "IDR" },
+          { amount: 7, currency: "IDR" },
+        ],
+        [{ amount: 2, currency: "IDR" }],
+        [{ amount: 2, currency: "IDR" }],
+        [{ amount: 5, currency: "IDR", _meta: { nusacode: { minimum: true } } }],
+      ];
+      let promptOrdinal = 0;
+      const acp = yield* openAcpHarness({
+        runtime: {
+          onPrompt: Effect.fn("cost.onPrompt")(function* (_p, _o, ctrl) {
+            for (const cost of totals[promptOrdinal++] ?? []) {
+              yield* ctrl.emitSessionUpdate({
+                sessionUpdate: "usage_update",
+                used: 4_982,
+                size: 1_048_576,
+                ...(cost === undefined ? {} : { cost }),
+              } as EffectAcpSchema.SessionUpdate);
+            }
+            return END_TURN;
+          }),
+        },
+      });
+      const turnCost = Effect.fn("turnCost")(function* (text: string) {
+        const { turn } = yield* acp.thread.turn(text);
+        const id = yield* turn.providerTurnId;
+        return acp
+          .eventsOf("provider_turn.updated")
+          .find((e) => e.providerTurn.id === id && e.providerTurn.status === "completed")
+          ?.providerTurn.cost;
+      });
+      assert.deepEqual(yield* turnCost("turn 1"), { amount: 6, currency: "IDR" });
+      assert.deepEqual(yield* turnCost("turn 2"), { amount: 1, currency: "IDR" });
+      assert.deepEqual(yield* turnCost("turn 3"), { amount: 2, currency: "IDR" });
+      assert.isUndefined(yield* turnCost("turn 4"));
+      assert.deepEqual(yield* turnCost("turn 5"), { amount: 3, currency: "IDR", minimum: true });
+    }).pipe(Effect.provide(layerTest)),
+  );
+
   it.effect("fails an end_turn the outcome check rejects and restarts before the next turn", () =>
     Effect.gen(function* () {
       const checking = yield* Deferred.make<void>();

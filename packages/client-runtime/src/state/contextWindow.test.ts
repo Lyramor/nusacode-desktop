@@ -14,7 +14,11 @@ import {
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
 
-import { compactBeforeSendTokens } from "./contextWindow.ts";
+import {
+  compactBeforeSendTokens,
+  providerCostsByRunId,
+  sumProviderCosts,
+} from "./contextWindow.ts";
 import type { ThreadStructure } from "./models.ts";
 import { v2Projection } from "./orchestrationV2TestFixtures.ts";
 
@@ -202,5 +206,46 @@ describe("compactBeforeSendTokens", () => {
     expect(compactBeforeSendTokens(sendInput(overrides as Parameters<typeof sendInput>[0]))).toBe(
       expected ? 293_611 : null,
     );
+  });
+});
+
+describe("provider costs", () => {
+  const idr = (amount: number, minimum?: true) => ({
+    amount,
+    currency: "IDR",
+    ...(minimum ? { minimum } : {}),
+  });
+
+  it("adds a thread's turns up per currency and keeps a floor a floor", () => {
+    expect(sumProviderCosts([idr(6), undefined, idr(1, true), idr(0)])).toEqual([idr(7, true)]);
+    expect(sumProviderCosts([idr(6), { amount: 0.5, currency: "USD" }, idr(2)])).toEqual([
+      idr(8),
+      { amount: 0.5, currency: "USD" },
+    ]);
+  });
+
+  it("gives each run the cost of the provider turns its attempts ran", () => {
+    const run1 = RunId.make("run-1");
+    const run2 = RunId.make("run-2");
+    const turn = (attempt: string | null, cost?: ReturnType<typeof idr>) =>
+      ({ runAttemptId: attempt, ...(cost ? { cost } : {}) }) as never;
+    const costs = providerCostsByRunId({
+      attempts: [
+        { id: "attempt-1", runId: run1 },
+        { id: "attempt-2", runId: run2 },
+        { id: "attempt-3", runId: run2 },
+      ] as never,
+      providerTurns: [
+        turn("attempt-1", idr(6)),
+        turn("attempt-2", idr(1)),
+        turn("attempt-3", idr(2)),
+        turn("attempt-3"),
+        turn(null, idr(9)),
+      ],
+    });
+    expect([...costs]).toEqual([
+      [run1, [idr(6)]],
+      [run2, [idr(3)]],
+    ]);
   });
 });

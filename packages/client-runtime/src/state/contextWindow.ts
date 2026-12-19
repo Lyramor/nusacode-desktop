@@ -4,6 +4,8 @@ import {
   type OrchestrationV2ProviderTurn,
   type OrchestrationV2ProviderTurnTokenUsage,
   type OrchestrationV2ProviderThread,
+  type ProviderCost,
+  type RunId,
   type ServerProvider,
   type ServerSettings,
   type ThreadTokenUsageSnapshot,
@@ -97,6 +99,44 @@ export function latestProviderTurnTokenUsage(
   );
 }
 
+/** Adds costs up per currency, in the order each currency first appears. */
+export function sumProviderCosts(
+  costs: Iterable<ProviderCost | undefined>,
+): ReadonlyArray<ProviderCost> {
+  const totals = new Map<string, ProviderCost>();
+  for (const cost of costs) {
+    if (cost === undefined || !(cost.amount > 0)) continue;
+    const total = totals.get(cost.currency);
+    const minimum = total?.minimum === true || cost.minimum === true;
+    totals.set(cost.currency, {
+      amount: (total?.amount ?? 0) + cost.amount,
+      currency: cost.currency,
+      ...(minimum ? { minimum } : {}),
+    });
+  }
+  return [...totals.values()];
+}
+
+/**
+ * What each run cost, from the provider turns it ran. Turns of rewound runs still count here and
+ * in the thread's total: the agent was paid for them either way.
+ */
+export function providerCostsByRunId(
+  projection: Pick<ThreadStructure, "providerTurns" | "attempts">,
+): ReadonlyMap<RunId, ReadonlyArray<ProviderCost>> {
+  const runIdByAttemptId = new Map(
+    projection.attempts.map((attempt) => [attempt.id, attempt.runId]),
+  );
+  const costsByRunId = new Map<RunId, Array<ProviderCost>>();
+  for (const turn of projection.providerTurns) {
+    if (turn.cost === undefined || turn.runAttemptId === null) continue;
+    const runId = runIdByAttemptId.get(turn.runAttemptId);
+    if (runId === undefined) continue;
+    costsByRunId.set(runId, [...(costsByRunId.get(runId) ?? []), turn.cost]);
+  }
+  return new Map([...costsByRunId].map(([runId, costs]) => [runId, sumProviderCosts(costs)]));
+}
+
 type CompactionItem = Extract<ThreadStructureTurnItem, { readonly type: "compaction" }>;
 
 // A retired provider thread's items say nothing about the active conversation.
@@ -141,6 +181,7 @@ function compactionSnapshot(
     compactsAutomatically: true,
     autoCompactThreshold: null,
     cost: null,
+    balance: null,
     updatedAt,
   };
 }
@@ -205,6 +246,7 @@ export function deriveLatestContextWindowSnapshot(
       compactsAutomatically: true,
       autoCompactThreshold: liveUsage.autoCompactThreshold ?? null,
       cost: null,
+      balance: null,
       updatedAt: liveUsage.updatedAt,
     };
   }
@@ -239,6 +281,7 @@ export function deriveLatestContextWindowSnapshot(
       durationMs: asFiniteNumber(providerUsage.durationMs),
       compactsAutomatically: providerUsage.compactsAutomatically ?? null,
       cost: providerUsage.cost ?? null,
+      balance: providerUsage.balance ?? null,
       autoCompactThreshold: providerUsage.autoCompactThreshold ?? null,
       updatedAt: DateTime.formatIso(providerUsageUpdatedAt),
     };

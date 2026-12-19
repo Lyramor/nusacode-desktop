@@ -174,7 +174,13 @@ import {
 } from "./timelineViewport";
 import { useThreadFindPositionReader } from "./useThreadFindPositionReader";
 import { ThreadActivityAnnouncer } from "./ThreadActivityAnnouncer";
-import { useStableHandoffRuns, useIncrementalTimelineRows, useStableRows } from "./useTimelineRows";
+import {
+  useStableHandoffRuns,
+  useIncrementalTimelineRows,
+  useStableRows,
+  useStableRunCosts,
+} from "./useTimelineRows";
+import type { ThreadStructure } from "@t3tools/client-runtime/state/models";
 import { useClientSettings } from "../../hooks/useSettings";
 import { useAtomValue } from "@effect/atom-react";
 import { serverEnvironment } from "../../state/server";
@@ -362,6 +368,8 @@ interface MessagesTimelineProps {
   workspaceRoot: string | undefined;
   skills?: ReadonlyArray<ProviderMentionSkill>;
   runs: ReadonlyArray<HandoffTimelineRun>;
+  /** The thread's provider turns and attempts, to show what each reply cost. */
+  costProjection?: Pick<ThreadStructure, "providerTurns" | "attempts">;
   anchorMessageId: MessageId | null;
   onAnchorReady: (messageId: MessageId, anchorIndex: number) => void;
   onAnchorSizeChanged: (messageId: MessageId, size: number) => void;
@@ -485,6 +493,7 @@ const ConversationTimeline = memo(function ConversationTimeline({
   workspaceRoot,
   skills = EMPTY_TIMELINE_SKILLS,
   runs: runsProp,
+  costProjection,
   anchorMessageId,
   onAnchorReady,
   onAnchorSizeChanged,
@@ -875,6 +884,7 @@ const ConversationTimeline = memo(function ConversationTimeline({
   );
   // Run status/timestamps change per stream event; keep them out of shared row context.
   const runs = useStableHandoffRuns(runsProp);
+  const runCosts = useStableRunCosts(costProjection);
   const minimapItems = deriveTimelineMinimapItems(rows);
   const minimapRowIndices = minimapItems.map((item) => item.rowIndex);
   const restoreRowIndex = restoringThreadPosition
@@ -1519,6 +1529,7 @@ const ConversationTimeline = memo(function ConversationTimeline({
     windowsHost,
     skills,
     runs,
+    runCosts,
     activeThreadEnvironmentId,
     onRevertToTurnCount,
     onRunShellCommand,
