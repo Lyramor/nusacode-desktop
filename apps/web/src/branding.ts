@@ -34,3 +34,5 @@ export const APP_REPOSITORY_URL = "https://github.com/Lyramor/nusacode-desktop";
 export const DESKTOP_DOWNLOAD_URL = `${APP_REPOSITORY_URL}/releases`;
 // NusaCode has no phone app, so null hides every screen that promotes T3's.
 export const MOBILE_APP_URL: string | null = null;
+// The star prompt asks people to star T3's repository, so the fork never shows it.
+export const GITHUB_STAR_PROMPT_ENABLED: boolean = false;
