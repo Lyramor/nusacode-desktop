@@ -23410,6 +23410,7 @@
   "17465962a6b31078": "No matching archived threads",
   "bf48d23c0e9359d6": "Try another title, project, or environment.",
   "50423d47fe8e463f": "Salinan ini tidak bisa menginstal pembaruan. Jalankan AppImage secara langsung atau instal .deb di Ubuntu atau Debian.",
+  "138f9819b77d6e1e": "Build ini tidak ditandatangani, jadi tidak bisa memasang update sendiri. Unduh versi baru dari halaman rilis, lalu ganti aplikasi di folder Applications.",
   "c38ec1ad5100c82e": "Perlu pembaruan manual",
   "bfd4ecb7c3b3287e": "Buka unduhan",
   "f463760dbdf1e4fa": ["Perbarui T3 Code ke ", ["version"], " secara manual di mesin ini."],

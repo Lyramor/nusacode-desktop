@@ -231,5 +231,6 @@
   "4188ef53a7b02ef1": "Gambar",
   "c38ec1ad5100c82e": "Perlu pembaruan manual",
   "50423d47fe8e463f": "Salinan ini tidak bisa menginstal pembaruan. Jalankan AppImage secara langsung atau instal .deb di Ubuntu atau Debian.",
+  "138f9819b77d6e1e": "Build ini tidak ditandatangani, jadi tidak bisa memasang update sendiri. Unduh versi baru dari halaman rilis, lalu ganti aplikasi di folder Applications.",
   "9836bb67559ddebc": "Buka folder unduhan"
 }
