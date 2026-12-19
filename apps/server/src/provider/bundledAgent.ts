@@ -13,16 +13,16 @@ import * as ServerConfig from "../config.ts";
 import * as Settings from "../serverSettings.ts";
 
 /** A NusaCode checkout or its `bin/nusacode.js`, for running a local engine. */
-export const ENGINE_OVERRIDE_ENV = "NUSACODE_DESKTOP_ENGINE";
+const ENGINE_OVERRIDE_ENV = "NUSACODE_DESKTOP_ENGINE";
 /** Set by the packaged desktop app to the engine it ships under its resources. */
-export const BUNDLED_ENGINE_ENV = "NUSACODE_DESKTOP_BUNDLED_ENGINE";
+const BUNDLED_ENGINE_ENV = "NUSACODE_DESKTOP_BUNDLED_ENGINE";
 // Only used when running from source, so a dev checkout works without any setup.
 const DEV_ENGINE_PATH =
   "/Users/lyramor/Developer/nusacode/.claude/worktrees/agent-a7e707096cd72dead/bin/nusacode.js";
 
-export type EngineSource = "override" | "bundled" | "dev";
+type EngineSource = "override" | "bundled" | "dev";
 
-export const resolveEnginePath = (
+const resolveEnginePath = (
   environment: NodeJS.ProcessEnv,
   path: Path.Path,
 ): { readonly enginePath: string; readonly source: EngineSource } => {

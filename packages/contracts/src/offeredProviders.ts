@@ -9,7 +9,7 @@ export const BUNDLED_AGENT_INSTANCE_ID = ProviderInstanceId.make("nusacode");
 export const BUNDLED_AGENT_DISPLAY_NAME = "NusaCode";
 
 /** Drivers whose default instance the server creates. The bundled agent rides on `acpRegistry`. */
-export const OFFERED_PROVIDER_DRIVERS: ReadonlyArray<ProviderDriverKind> = [
+const OFFERED_PROVIDER_DRIVERS: ReadonlyArray<ProviderDriverKind> = [
   ProviderDriverKind.make("acpRegistry"),
 ];
 
