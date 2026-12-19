@@ -768,4 +768,27 @@ export const make = Effect.gen(function* () {
   return DesktopCliCommand.of({ state, install, uninstall, addToPath, installOnFirstLaunch });
 });
 
-export const layer = Layer.effect(DesktopCliCommand, make);
+// NusaCode Desktop never puts a command on PATH. `t3` is T3 Code's name and a real T3 install
+// may sit next to this app, so Settings hides the row (supported: false) and first launch skips
+// it. The launcher under this app's own home stays for the boot error triage command.
+const withoutPathCommand = (service: DesktopCliCommand["Service"]) => {
+  const disabled = Effect.fail(
+    new DesktopCliCommandError({
+      message: "NusaCode Desktop does not install a terminal command.",
+    }),
+  );
+  return DesktopCliCommand.of({
+    ...service,
+    state: Effect.map(service.state, (current): DesktopCliCommandState => ({
+      supported: false,
+      installedPath: null,
+      onPath: false,
+      launcherPath: current.launcherPath,
+    })),
+    install: disabled,
+    addToPath: disabled,
+    installOnFirstLaunch: Effect.void,
+  });
+};
+
+export const layer = Layer.effect(DesktopCliCommand, Effect.map(make, withoutPathCommand));

@@ -99,6 +99,10 @@ export const make = Effect.gen(function* () {
       applicationName: environment.displayName,
       applicationVersion: environment.appVersion,
       version: Option.getOrElse(commitHash, () => "unknown"),
+      // T3's trademark policy asks forks to say plainly that they are unofficial.
+      credits:
+        "An unofficial fork of T3 Code. Not affiliated with or endorsed by T3 Tools, Inc. MIT License.",
+      website: "https://github.com/Lyramor/nusacode-desktop",
     });
 
     if (environment.platform === "win32") {
