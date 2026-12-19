@@ -4,6 +4,12 @@ T3 Code uses an LLM for lightweight background text tasks: thread titles, branch
 
 By default, a coding agent handles these tasks by starting a session per request. Adding a dedicated **text generator** API is usually much faster and cheaper.
 
+## NusaCode
+
+NusaCode writes this text through NusaGate by default, with **GPT 6 Luna** (`nusagate/gpt-6-luna`) at low reasoning: NusaGate's lowest input price, at about Rp5 for a thread title. Each request starts a short hidden NusaCode session, so it takes about 2 seconds; commit messages and pull requests send the diff too and cost more. Pick another NusaGate model in **Settings → Threads → Text generation model**. Text generators are hidden in this build.
+
+If NusaCode is not signed in, a new thread keeps the first words of your prompt as its title, and committing with an empty message fails with a hint to sign in or write the message yourself.
+
 ## Add a text generator
 
 Open **Settings → Providers → Text generators → Add generator** (stored per environment; API keys support [Secrets](./secrets.md)):
