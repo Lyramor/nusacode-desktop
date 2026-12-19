@@ -1,6 +1,25 @@
 # Release Runbook
 
-Unified release workflow: `.github/workflows/release.yml`. Beta is a product label, not a release channel—channels remain `stable` and `nightly` (plus `preview` for maintainer test builds).
+## NusaCode Desktop (this fork)
+
+`.github/workflows/nusacode-release.yml` builds the desktop app for macOS (arm64, x64: DMG + zip), Windows (x64, arm64: NSIS) and Linux (x64, arm64: AppImage + deb) on GitHub-hosted runners, through the same per-platform job as upstream (`release-desktop.yml`), and publishes a GitHub Release with `SHA256SUMS` and the updater manifests. Nothing goes to npm, AUR, Vercel or T3's relay, and there is no CLI archive, so Windows builds carry no WSL runtime.
+
+- **Release:** push a `vX.Y.Z` tag (`vX.Y.Z-beta.1` publishes a prerelease), or dispatch the workflow with a `version`. Dispatching with `publish` off keeps the installers as workflow artifacts. `-nightly.`, `-preview.` and `-pr.` versions are refused: they switch the build to T3's nightly channel or drop the update feed.
+- **Update feed:** the build bakes `GITHUB_REPOSITORY` (or `T3CODE_DESKTOP_UPDATE_REPOSITORY`) into `app-update.yml`, so installs update from this repository's latest non-prerelease release. Windows and Linux update unsigned. An unsigned Mac build only announces the update and links to the release page: Squirrel.Mac will not install into an ad hoc signed app.
+- **Signing:** off until the Apple or Azure secrets below exist in the repository; the run passes without them.
+- **Upstream workflows:** jobs that need T3's runners, secrets or services check `github.repository == 'pingdotgg/t3code'`, and `release.yml` skips itself. `ci.yml` runs here on GitHub-hosted runners for pull requests and pushes to `main` and `dev`.
+
+Local unsigned build (about 9 minutes on an M-series Mac, JS build included):
+
+```sh
+T3CODE_DESKTOP_UPDATE_REPOSITORY=Lyramor/nusacode-desktop vp run dist:desktop:dmg:arm64
+```
+
+Builds are unsigned unless `--signed` (or `T3CODE_DESKTOP_SIGNED=true`) is passed; without it the script also turns off keychain identity discovery. The resource monitor needs Rust with the target installed (`rustup target add aarch64-apple-darwin`). Without Rust, put a prebuilt `t3-resource-monitor` at `native/resource-monitor/target/aarch64-apple-darwin/release/` and set `T3CODE_DESKTOP_REUSE_RESOURCE_MONITOR=true`. Without `T3CODE_DESKTOP_UPDATE_REPOSITORY` the build has no feed and its updater stays off. Output lands in `release/`.
+
+## T3 Code (upstream)
+
+The rest of this runbook describes upstream's pipeline. Unified release workflow: `.github/workflows/release.yml`. Beta is a product label, not a release channel—channels remain `stable` and `nightly` (plus `preview` for maintainer test builds).
 
 ## Channels and triggers
 
