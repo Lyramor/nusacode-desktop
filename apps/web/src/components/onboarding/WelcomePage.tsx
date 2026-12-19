@@ -24,6 +24,7 @@ import {
   AuthTerminalOperateScope,
   CommandId,
   AuthOrchestrationOperateScope,
+  BUNDLED_AGENT_INSTANCE_ID,
   isManagedDriverAllowed,
   PROVIDER_ADDING_OFFERED,
   ProviderDriverKind,
@@ -120,6 +121,7 @@ import {
   SetupAgentRow,
   useWelcomeSetup,
 } from "./WelcomeAgentSetup";
+import { WelcomeNusaCode } from "./WelcomeNusaCode";
 import { ACPRegistryIcon } from "../Icons";
 import { Button, InlineButton } from "../ui/button";
 import { Checkbox } from "../ui/checkbox";
@@ -162,8 +164,13 @@ export function WelcomePage({
   const label =
     environments.find((environment) => environment.environmentId === environmentId)?.label ??
     gt`this computer`;
-  const { readyCount } = useWelcomeAgents(environmentId);
-  const agentReady = readyCount > 0;
+  const { readyCount, providers } = useWelcomeAgents(environmentId);
+  // This build ships one agent, NusaCode, with its own sign-in step. Until the list loads it is
+  // assumed there, so the generic agent setup does not flash first.
+  const nusaCode = providers?.find((provider) => provider.instanceId === BUNDLED_AGENT_INSTANCE_ID);
+  const showNusaCode = nusaCode !== undefined || (providers == null && !PROVIDER_ADDING_OFFERED);
+  // NusaCode reads as ready while its first sign-in check runs, so wait for the check itself.
+  const agentReady = showNusaCode ? nusaCode?.auth.status === "authenticated" : readyCount > 0;
   // Projects and the phone wait for an agent, unless Settings opened the page to import projects.
   const projectsOpen = agentReady || reviewProjects;
   // The phone and `t3` on PATH belong to the primary computer, so only it offers them.
@@ -329,13 +336,21 @@ export function WelcomePage({
         {isElectron ? <WorkspacePageHeader electron /> : null}
         <div className="min-h-0 flex-1 overflow-y-auto scrollbar-gutter-both">
           <div className="mx-auto flex min-h-full w-full max-w-3xl flex-col px-6 pt-12 pb-8 sm:pt-20">
-            <AgentsSection
-              environmentId={environmentId}
-              label={label}
-              isPrimary={isPrimary}
-              setupInstanceId={setupInstanceId}
-              onImportSourceEnabled={() => scans[0]?.refresh()}
-            />
+            {showNusaCode ? (
+              <WelcomeNusaCode
+                environmentId={environmentId}
+                provider={nusaCode}
+                footer={isPrimary ? <CliPathSetup /> : null}
+              />
+            ) : (
+              <AgentsSection
+                environmentId={environmentId}
+                label={label}
+                isPrimary={isPrimary}
+                setupInstanceId={setupInstanceId}
+                onImportSourceEnabled={() => scans[0]?.refresh()}
+              />
+            )}
             {projectsOpen ? (
               <div id={`projects:${environmentId}`}>
                 {scanRequested ? (

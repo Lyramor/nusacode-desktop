@@ -13178,6 +13178,13 @@
   "be77eeb30301c795": "Copiar código",
   "334f545e31230af8": "Outras formas de entrar",
   "082d6b5048cbd8b4": "Usar um terminal",
+  "22d94fea585256b5": "Could not save the key. Try again.",
+  "1bf39006851e7d30": "Sign-in was declined on nusagate.com, so NusaCode is not signed in.",
+  "b80f39b5b62dba86": "Sign-in took too long and stopped. Try again.",
+  "fba27238c0cf1b05": "Could not reach NusaGate. Check your internet connection and try again.",
+  "ec4be2140cc4c76d": "Sign-in did not finish. Try again.",
+  "a2800325ef8d9331": "Signed in to NusaGate",
+  "31ea96ab19c321bb": "Waiting for the browser…",
   "d3552539c76d387a": "Limite de varredura atingido. Alguns projetos ou conversas podem estar faltando.",
   "27e2c59b9e59f246": "Esta conexão não pode importar projetos nem histórico de threads.",
   "6ac430698dc9d51d": "Concluindo a configuração",
@@ -13211,6 +13218,59 @@
   "642ecfa8af2c8496": "Importar threads e começar",
   "ac9167d5a510730a": "Começar",
   "6bb4f61dd7ada5b5": "Tudo pronto.",
+  "37aa8cf9392a1bf4": "Welcome to NusaCode.",
+  "b1a86db39df18d54": "Signed in to NusaGate.",
+  "95830e18c34351ef": "Sign in to start.",
+  "46c87d388718625b": "Paste your key",
+  "519021c30950aa74": "NusaCode still cannot sign in with this key. Check it and try again.",
+  "9fc41571b5f7ae24": "Agent",
+  "cd6a24c5e2e263c9": "Checking NusaCode…",
+  "1215f416c95d5164": "NusaGate API key",
+  "cfebf10d05a066bb": "Save key",
+  "ba83d8b3eed83175": "Get a key on nusagate.com",
+  "919ecf535f41658e": "The key is stored on this computer, apart from your settings.",
+  "51522b2c73725e02": [
+    "Prompts are paid from your NusaGate balance in rupiah. Top up anytime at",
+    " ",
+    {
+      "t": "a",
+      "i": 1,
+      "c": "nusagate.com"
+    },
+    "."
+  ],
+  "3840c53faea46f11": "NusaCode is a coding agent that works in your projects. You pay only for what you use, in rupiah, from your NusaGate balance.",
+  "f6859e1c9307666d": "Sign in with NusaGate",
+  "79c9acda7b68c762": "Use an API key",
+  "4e7792cd7816dfdd": [
+    "No account yet? Create one or top up your balance at",
+    " ",
+    {
+      "t": "a",
+      "i": 1,
+      "c": "nusagate.com"
+    },
+    "."
+  ],
+  "3dbeddf1b1b1dcfc": "This connection cannot manage agents.",
+  "5070baec7d0061a6": [
+    "Approve NusaCode on ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " in your browser, then come back here."
+  ],
+  "ac2312c4c810fed2": [
+    "Open ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " and approve NusaCode there, then come back here."
+  ],
+  "6078803ad97c5aaa": "Open the page again",
+  "336c07639649818f": "Could not open your browser. Open this link yourself:",
   "7d5509b89344d487": [
     [
       "count",
@@ -18189,6 +18249,10 @@
   "8b7fa7359bc5eed1": "Iniciando login…",
   "7d01ccd5023dea7a": "Verificando credenciais e carregando modelos…",
   "1930483bf4818623": "Verificando sua conta…",
+  "c9918080b3af98f3": "Checking your key…",
+  "c1e2527943943ded": "Checking your NusaGate sign-in…",
+  "6bbf1d085aa8a36d": "NusaCode cannot start right now.",
+  "2da10feda785e931": "Not signed in",
   "134a7d9754fc2217": "Conclua o login no terminal abaixo.",
   "effd613ec02d2f4c": "Informe suas credenciais abaixo.",
   "0739a81c1e02a6b3": "Conectado.",
@@ -18272,6 +18336,9 @@
   "965f8441ae89f0ab": ["Comando de atualização do ", ["provider"], " copiado"],
   "f8629709823c09c4": "Execute-o em um terminal quando estiver pronto para atualizar.",
   "1dab73615bc88ab3": ["Não foi possível copiar o comando de atualização do ", ["provider"]],
+  "4a2aa898ab8b1608": "NusaGate API key",
+  "6a11c90dd949c6e4": "Optional. Signs in without the browser. Get a key at nusagate.com.",
+  "7564fa8f97d6c805": "Paste API key",
   "d756b352c0ab8b98": "Incompatível",
   "cefb1c0307768675": "Sem suporte",
   "bd07ccc79ad985fc": "Suporte limitado",

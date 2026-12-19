@@ -51,7 +51,12 @@ import { Popover, PopoverPopup, PopoverTrigger } from "../ui/popover";
 import { Switch } from "../ui/switch";
 import { ManagedControl, ManagedNotice } from "../ManagedPolicy";
 import { managedInstanceLocks, useManagedPolicy } from "../../state/managedPolicy";
-import { disallowedProviderMessage, isManagedDriverAllowed } from "@t3tools/contracts";
+import {
+  BUNDLED_AGENT_API_KEY_ENV,
+  BUNDLED_AGENT_INSTANCE_ID,
+  disallowedProviderMessage,
+  isManagedDriverAllowed,
+} from "@t3tools/contracts";
 import { stackedThreadToast, toastManager } from "../ui/toast";
 import type {
   ProviderClientDefinition,
@@ -1037,7 +1042,19 @@ export function ProviderInstanceCard({
         : (rest as ProviderInstanceConfig),
     );
   };
-  const environmentFields = driverOption?.environmentFields ?? [];
+  // The bundled agent's key gets its own masked field instead of a row in Environment.
+  const environmentFields: ReadonlyArray<ProviderEnvironmentField> =
+    instanceId === BUNDLED_AGENT_INSTANCE_ID
+      ? [
+          {
+            name: BUNDLED_AGENT_API_KEY_ENV,
+            label: gt`NusaGate API key`,
+            description: gt`Optional. Signs in without the browser. Get a key at nusagate.com.`,
+            placeholder: gt`Paste API key`,
+            sensitive: true,
+          },
+        ]
+      : (driverOption?.environmentFields ?? []);
   const environmentFieldNames = new Set(environmentFields.map((field) => field.name));
   const genericEnvironment = providerEnvironmentWithoutNames(
     instance.environment,

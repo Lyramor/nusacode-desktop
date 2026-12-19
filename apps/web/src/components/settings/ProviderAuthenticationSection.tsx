@@ -5,13 +5,15 @@ import {
   squashAtomCommandFailure,
   type AtomCommandResult,
 } from "@t3tools/client-runtime/state/runtime";
-import type {
-  EnvironmentId,
-  ProviderAuthInteraction,
-  ProviderAuthRespondInput,
-  ProviderAuthResponse,
-  ProviderInstanceId,
-  ServerProvider,
+import {
+  BUNDLED_AGENT_API_KEY_ENV,
+  BUNDLED_AGENT_INSTANCE_ID,
+  type EnvironmentId,
+  type ProviderAuthInteraction,
+  type ProviderAuthRespondInput,
+  type ProviderAuthResponse,
+  type ProviderInstanceId,
+  type ServerProvider,
 } from "@t3tools/contracts";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { lazy, Suspense, useRef, useState } from "react";
@@ -19,7 +21,10 @@ import { CopyIcon } from "lucide-react";
 
 import { writeTextToClipboard } from "../../hooks/useCopyToClipboard";
 import { isWebUrl } from "../../browser/webUrl";
+import { usePersistEnvironmentProviderInstanceMutation } from "../../hooks/useSettings";
 import { ensureLocalApi } from "../../localApi";
+import { environmentWithoutApiKey } from "../../onboarding/nusaGateSignIn.logic";
+import { appAtomRegistry } from "../../rpc/atomRegistry";
 import { useEnvironmentQuery } from "../../state/query";
 import { serverEnvironment } from "../../state/server";
 import { useAtomCommand } from "../../state/use-atom-command";
@@ -56,6 +61,7 @@ export function ProviderAuthenticationSection({
   const complete = useAtomCommand(serverEnvironment.completeProviderAuth, commands);
   const cancel = useAtomCommand(serverEnvironment.cancelProviderAuth, commands);
   const logout = useAtomCommand(serverEnvironment.logoutProviderAuth, commands);
+  const persistProviderInstance = usePersistEnvironmentProviderInstanceMutation(environmentId);
   const [methodId, setMethodId] = useState("");
   const [draft, setDraft] = useState({ id: "", values: {} as Record<string, string> });
   const [error, setError] = useState<string | null>(null);
@@ -171,6 +177,20 @@ export function ProviderAuthenticationSection({
       pending?.close();
       setError(gt`Could not open the sign-in page. Copy the link and open it in your browser.`);
     }
+  }
+
+  async function removeBundledApiKey() {
+    const instance = appAtomRegistry.get(serverEnvironment.configValueAtom(environmentId))?.settings
+      .providerInstances[instanceId];
+    if (!instance?.environment?.some((variable) => variable.name === BUNDLED_AGENT_API_KEY_ENV))
+      return;
+    await run(() =>
+      persistProviderInstance({
+        operation: "upsert",
+        instanceId,
+        instance: { ...instance, environment: environmentWithoutApiKey(instance.environment) },
+      }),
+    );
   }
 
   function updateDraft(name: string, value: string) {
@@ -345,8 +365,11 @@ export function ProviderAuthenticationSection({
                     .dialogs.confirm(
                       gt`Sign out of ${{ provider: provider.displayName ?? provider.driver }} on ${{ environment: environmentLabel }}? This stops running threads that share this sign-in. Thread history is kept.`,
                     )
-                    .then((confirmed) => {
-                      if (confirmed) void run(() => logout(target));
+                    .then(async (confirmed) => {
+                      if (!confirmed || !(await run(() => logout(target)))) return;
+                      // The engine forgets the key it saved; a key in this instance's settings
+                      // is the app's to remove, or the agent would stay signed in.
+                      if (instanceId === BUNDLED_AGENT_INSTANCE_ID) await removeBundledApiKey();
                     });
                 }}
               >

@@ -13051,6 +13051,13 @@
   "be77eeb30301c795": "Salin kode",
   "334f545e31230af8": "Cara lain untuk masuk",
   "082d6b5048cbd8b4": "Pakai terminal",
+  "22d94fea585256b5": "Kunci tidak bisa disimpan. Coba lagi.",
+  "1bf39006851e7d30": "Masuk ditolak di nusagate.com, jadi NusaCode belum masuk.",
+  "b80f39b5b62dba86": "Proses masuk terlalu lama dan dihentikan. Coba lagi.",
+  "fba27238c0cf1b05": "Tidak bisa menghubungi NusaGate. Periksa koneksi internet kamu lalu coba lagi.",
+  "ec4be2140cc4c76d": "Proses masuk tidak selesai. Coba lagi.",
+  "a2800325ef8d9331": "Sudah masuk ke NusaGate",
+  "31ea96ab19c321bb": "Menunggu browser…",
   "d3552539c76d387a": "Batas pemindaian tercapai. Beberapa proyek atau percakapan mungkin tidak muncul.",
   "27e2c59b9e59f246": "Koneksi ini tidak bisa mengimpor proyek atau riwayat thread.",
   "6ac430698dc9d51d": "Menyelesaikan penyiapan",
@@ -13084,6 +13091,59 @@
   "642ecfa8af2c8496": "Impor thread dan mulai",
   "ac9167d5a510730a": "Mulai",
   "6bb4f61dd7ada5b5": "Semua siap.",
+  "37aa8cf9392a1bf4": "Selamat datang di NusaCode.",
+  "b1a86db39df18d54": "Sudah masuk ke NusaGate.",
+  "95830e18c34351ef": "Masuk untuk mulai.",
+  "46c87d388718625b": "Tempel kunci kamu",
+  "519021c30950aa74": "NusaCode masih belum bisa masuk dengan kunci ini. Periksa lalu coba lagi.",
+  "9fc41571b5f7ae24": "Agent",
+  "cd6a24c5e2e263c9": "Memeriksa NusaCode…",
+  "1215f416c95d5164": "API key NusaGate",
+  "cfebf10d05a066bb": "Simpan kunci",
+  "ba83d8b3eed83175": "Dapatkan kunci di nusagate.com",
+  "919ecf535f41658e": "Kunci disimpan di komputer ini, terpisah dari pengaturan kamu.",
+  "51522b2c73725e02": [
+    "Prompt dibayar dari saldo NusaGate kamu dalam rupiah. Isi saldo kapan saja di",
+    " ",
+    {
+      "t": "a",
+      "i": 1,
+      "c": "nusagate.com"
+    },
+    "."
+  ],
+  "3840c53faea46f11": "NusaCode adalah coding agent yang bekerja di proyek kamu. Kamu hanya membayar yang kamu pakai, dalam rupiah, dari saldo NusaGate kamu.",
+  "f6859e1c9307666d": "Masuk dengan NusaGate",
+  "79c9acda7b68c762": "Pakai API key",
+  "4e7792cd7816dfdd": [
+    "Belum punya akun? Buat akun atau isi saldo di",
+    " ",
+    {
+      "t": "a",
+      "i": 1,
+      "c": "nusagate.com"
+    },
+    "."
+  ],
+  "3dbeddf1b1b1dcfc": "Koneksi ini tidak bisa mengelola agent.",
+  "5070baec7d0061a6": [
+    "Setujui NusaCode di ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " di browser kamu, lalu kembali ke sini."
+  ],
+  "ac2312c4c810fed2": [
+    "Buka ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " dan setujui NusaCode di sana, lalu kembali ke sini."
+  ],
+  "6078803ad97c5aaa": "Buka halamannya lagi",
+  "336c07639649818f": "Browser kamu tidak bisa dibuka. Buka tautan ini sendiri:",
   "7d5509b89344d487": [
     [
       "count",
@@ -18038,6 +18098,10 @@
   "8b7fa7359bc5eed1": "Memulai proses masuk…",
   "7d01ccd5023dea7a": "Memeriksa kredensial dan memuat model…",
   "1930483bf4818623": "Memeriksa akunmu…",
+  "c9918080b3af98f3": "Memeriksa kunci kamu…",
+  "c1e2527943943ded": "Memeriksa status masuk NusaGate kamu…",
+  "6bbf1d085aa8a36d": "NusaCode belum bisa berjalan sekarang.",
+  "2da10feda785e931": "Belum masuk",
   "134a7d9754fc2217": "Selesaikan proses masuk di terminal di bawah.",
   "effd613ec02d2f4c": "Masukkan kredensialmu di bawah.",
   "0739a81c1e02a6b3": "Sudah masuk.",
@@ -18121,6 +18185,9 @@
   "965f8441ae89f0ab": ["Perintah pembaruan ", ["provider"], " disalin"],
   "f8629709823c09c4": "Jalankan di terminal saat kamu siap memperbarui.",
   "1dab73615bc88ab3": ["Tidak bisa menyalin perintah pembaruan ", ["provider"]],
+  "4a2aa898ab8b1608": "API key NusaGate",
+  "6a11c90dd949c6e4": "Opsional. Masuk tanpa browser. Dapatkan kunci di nusagate.com.",
+  "7564fa8f97d6c805": "Tempel API key",
   "d756b352c0ab8b98": "Tidak kompatibel",
   "cefb1c0307768675": "Tidak didukung",
   "bd07ccc79ad985fc": "Dukungan terbatas",

@@ -7,6 +7,10 @@ The Welcome page runs on a fresh local installation to help you verify an agent,
 - To import more projects later, open **Settings → Projects → Import projects and their threads**. It scans the environment shown there and opens the full project list; pick another environment in Settings to import from it.
 - Hosted `app.t3.codes` skips this page and prompts you to sign in to T3 Connect and run `t3 connect` on your computer instead.
 
+## NusaCode
+
+In NusaCode Desktop the agent step is NusaCode's sign-in. **Sign in with NusaGate** opens nusagate.com in your browser; approve NusaCode there and the page shows **Signed in to NusaGate**. **Use an API key** takes a key from nusagate.com instead. Prompts are paid from your NusaGate balance in rupiah. Projects open once you are signed in.
+
 ## Agents
 
 Claude Code, Codex, and Antigravity are always listed first. Other agents on the computer follow, then **Add more agents** for everything else.
