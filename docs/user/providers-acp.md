@@ -6,7 +6,7 @@ T3 Code negotiates ACP v2 preview when supported and falls back to ACP v1 automa
 
 ## NusaCode
 
-NusaCode is the built-in agent and is set up on first start; other agents are hidden in this build. Sign in from its card in **Settings → Providers** with **Sign in with NusaGate**, or add `NUSAGATE_API_KEY` under the card's **Environment**. To run a different NusaCode engine, set `NUSACODE_DESKTOP_ENGINE` to a NusaCode checkout (or its `bin/nusacode.js`) before starting.
+NusaCode is the built-in agent and is set up on first start; other agents are hidden in this build. The Welcome page offers **Sign in with NusaGate**, which opens nusagate.com to approve NusaCode, or **Use an API key**. Later, sign in or out from its card in **Settings → Providers**, or paste a key into its **NusaGate API key** field. **Sign out** forgets both the browser sign-in and a key saved in the app. To run a different NusaCode engine, set `NUSACODE_DESKTOP_ENGINE` to a NusaCode checkout (or its `bin/nusacode.js`) before starting.
 
 ## Add an agent
 

@@ -8,6 +8,10 @@ import { ProviderDriverKind, ProviderInstanceId } from "./providerInstance.ts";
  */
 export const BUNDLED_AGENT_INSTANCE_ID = ProviderInstanceId.make("nusacode");
 export const BUNDLED_AGENT_DISPLAY_NAME = "NusaCode";
+/** Where the bundled agent's account lives, shown as its sign-in label. */
+export const BUNDLED_AGENT_AUTH_LABEL = "NusaGate";
+/** The variable the engine reads a NusaGate API key from, as advertised by its env_var method. */
+export const BUNDLED_AGENT_API_KEY_ENV = "NUSAGATE_API_KEY";
 
 /** Drivers whose default instance the server creates. The bundled agent rides on `acpRegistry`. */
 const OFFERED_PROVIDER_DRIVERS: ReadonlyArray<ProviderDriverKind> = [

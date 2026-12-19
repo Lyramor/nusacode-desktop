@@ -15,7 +15,7 @@ import {
 import * as Cause from "effect/Cause";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { userEvent } from "vite-plus/test/browser";
-import { expect, it, vi } from "vite-plus/test";
+import { describe, expect, it, vi } from "vite-plus/test";
 
 import "~/index.css";
 import { act, render } from "../../../test/render";
@@ -296,11 +296,12 @@ function signInsStartWith(interactions: Record<string, Partial<ProviderAuthState
   );
 }
 
-async function mountWelcome() {
+async function mountWelcome(locale?: string) {
   return render(
     <RegistryContext.Provider value={appAtomRegistry}>
       <WelcomePage environmentId={primaryId} onDone={() => {}} />
     </RegistryContext.Provider>,
+    locale === undefined ? {} : { locale },
   );
 }
 
@@ -819,4 +820,197 @@ it("follows the Codex CLI install after Set up moves a signed-out ChatGPT accoun
     }),
   );
   expect(pageText()).not.toContain("Installing");
+});
+
+describe("NusaCode", () => {
+  const NUSAGATE_PAGE = "https://nusagate.com/oauth/authorize?client=nusacode";
+  const nusaCode = (overrides: Partial<ServerProvider> = {}): ServerProvider => ({
+    instanceId: ProviderInstanceId.make("nusacode"),
+    driver: ProviderDriverKind.make("acpRegistry"),
+    displayName: "NusaCode",
+    enabled: true,
+    installed: true,
+    version: "0.4.0",
+    status: "error",
+    auth: { status: "unauthenticated", label: "Sign in with NusaGate" },
+    checkedAt: "2026-12-01T00:00:00.000Z",
+    models: [],
+    slashCommands: [],
+    skills: [],
+    setup: { canInstall: false, canAuthenticate: true },
+    ...overrides,
+  });
+  const signedIn = {
+    status: "ready",
+    auth: { status: "authenticated", label: "NusaGate", canLogout: true },
+  } as const;
+  const consentPage = (url = NUSAGATE_PAGE): Partial<ProviderAuthState> => ({
+    interaction: { type: "browser", id: "elicitation-1", url, requiresConsent: true },
+  });
+  const instances = {
+    nusacode: {
+      driver: "acpRegistry",
+      environment: [{ name: "OTHER", value: "kept", sensitive: false }],
+    },
+  };
+  const setNusaCodeAuth = (overrides: Partial<ProviderAuthState>) =>
+    setAuth("nusacode", signIn("nusacode", overrides));
+  // The desktop shell opens pages for the app; a web page may only open one from a click.
+  const onDesktop = () => {
+    Object.assign(window, { desktopBridge: {} });
+    return { [Symbol.dispose]: () => Reflect.deleteProperty(window, "desktopBridge") };
+  };
+
+  it("signs in with NusaGate in one click and then shows the account as signed in", async () => {
+    setup([nusaCode()], instances);
+    signInsStartWith({ nusacode: { phase: "starting" } });
+    await using _screen = await mountWelcome();
+    using _desktop = onDesktop();
+
+    expect(pageText()).toContain("Welcome to NusaCode. Sign in to start.");
+    expect(pageText()).toContain("in rupiah, from your NusaGate balance");
+    expect(document.querySelector('a[href="https://nusagate.com"]')).not.toBeNull();
+    expect(pageText()).not.toContain("Set up your agents");
+    expect(pageText()).toContain("Projects · after your first agent is ready");
+    expect(button("Start").disabled).toBe(true);
+
+    await click("Sign in with NusaGate");
+    expect(state.startProviderAuth).toHaveBeenCalledWith({
+      environmentId: primaryId,
+      input: { instanceId: "nusacode", callbackMode: "client", methodId: "nusagate-browser" },
+    });
+    expect(pageText()).toContain("Starting sign-in…");
+
+    // The engine sends its consent page; the click already agreed to open it.
+    await act(async () => setNusaCodeAuth(consentPage()));
+    await vi.waitFor(() => expect(state.openExternal).toHaveBeenCalledWith(NUSAGATE_PAGE));
+    expect(state.respondProviderAuth).toHaveBeenCalledWith({
+      environmentId: primaryId,
+      input: {
+        instanceId: "nusacode",
+        flowId: "nusacode-flow",
+        interactionId: "elicitation-1",
+        response: { type: "browser", action: "accept" },
+      },
+    });
+    expect(pageText()).toContain("Waiting for the browser…");
+    expect(pageText()).toContain("Approve NusaCode on nusagate.com in your browser");
+
+    await act(async () => setNusaCodeAuth({ phase: "verifying" }));
+    expect(pageText()).toContain("Checking your account…");
+
+    await act(async () => {
+      setNusaCodeAuth({ phase: "succeeded", flowId: null });
+      setProviders([nusaCode(signedIn)]);
+    });
+    expect(pageText()).toContain("You're set. Signed in to NusaGate.");
+    expect(pageText()).toContain("Ready");
+    expect(pageText()).not.toContain("after your first agent is ready");
+    expect(button("Start").disabled).toBe(false);
+    expect(state.openExternal).toHaveBeenCalledOnce();
+  });
+
+  it("waits for a click to open the page in a web browser, and cancels on request", async () => {
+    setup([nusaCode()], instances);
+    signInsStartWith({ nusacode: consentPage() });
+    await using _screen = await mountWelcome();
+
+    await click("Sign in with NusaGate");
+    expect(state.openExternal).not.toHaveBeenCalled();
+    expect(pageText()).toContain("Open nusagate.com and approve NusaCode there");
+    expect(button("Open nusagate.com").disabled).toBe(false);
+
+    await click("Cancel sign-in");
+    expect(state.cancelProviderAuth).toHaveBeenCalledWith({
+      environmentId: primaryId,
+      input: { instanceId: "nusacode", flowId: "nusacode-flow" },
+    });
+    await act(async () => setNusaCodeAuth({ phase: "cancelled", flowId: null }));
+    expect(button("Sign in with NusaGate").disabled).toBe(false);
+    expect(document.querySelector('[role="alert"]')).toBeNull();
+  });
+
+  it("never opens a page outside nusagate.com by itself", async () => {
+    setup([nusaCode()], instances);
+    signInsStartWith({ nusacode: consentPage("https://example.com/phish") });
+    await using _screen = await mountWelcome();
+    using _desktop = onDesktop();
+
+    await click("Sign in with NusaGate");
+    expect(state.openExternal).not.toHaveBeenCalled();
+    expect(state.respondProviderAuth).not.toHaveBeenCalled();
+    expect(button("Open example.com").disabled).toBe(false);
+  });
+
+  it.each([
+    [
+      "The ACP agent could not complete sign-in. Sign-in was cancelled",
+      "Sign-in was declined on nusagate.com, so NusaCode is not signed in.",
+    ],
+    ["Sign-in expired. Start again.", "Sign-in took too long and stopped. Try again."],
+    [
+      "The ACP agent could not complete sign-in. fetch failed",
+      "Could not reach NusaGate. Check your internet connection and try again.",
+    ],
+  ])("says plainly why a sign-in failed: %s", async (message, plain) => {
+    setup([nusaCode()], instances);
+    signInsStartWith({ nusacode: { phase: "starting" } });
+    await using _screen = await mountWelcome();
+
+    await click("Sign in with NusaGate");
+    await act(async () => setNusaCodeAuth({ phase: "failed", flowId: null, message }));
+    expect(document.querySelector('[role="alert"]')?.textContent).toBe(plain);
+    expect(button("Sign in with NusaGate").disabled).toBe(false);
+  });
+
+  it("saves an API key as a sensitive variable of the NusaCode instance", async () => {
+    setup([nusaCode()], instances);
+    await using _screen = await mountWelcome();
+
+    await click("Use an API key");
+    const input = document.querySelector<HTMLInputElement>('input[type="password"]');
+    expect(input).not.toBeNull();
+    await userEvent.type(input!, "  ngk_test_123  ");
+    await click("Save key");
+    expect(state.mutateProviderInstance).toHaveBeenCalledWith({
+      environmentId: primaryId,
+      input: {
+        patch: {},
+        providerInstanceMutation: {
+          operation: "upsert",
+          instanceId: "nusacode",
+          instance: {
+            driver: "acpRegistry",
+            environment: [
+              { name: "OTHER", value: "kept", sensitive: false },
+              { name: "NUSAGATE_API_KEY", value: "ngk_test_123", sensitive: true },
+            ],
+          },
+        },
+      },
+    });
+    expect(pageText()).toContain("Checking your key…");
+    expect(document.querySelector('input[type="password"]')).toBeNull();
+
+    await act(async () => setProviders([nusaCode(signedIn)]));
+    expect(pageText()).toContain("You're set. Signed in to NusaGate.");
+  });
+
+  it("keeps Start closed while the first sign-in check runs", async () => {
+    setup([nusaCode({ status: "ready", auth: { status: "unknown" } })], instances);
+    await using _screen = await mountWelcome();
+
+    expect(pageText()).toContain("Checking your NusaGate sign-in…");
+    expect(button("Start").disabled).toBe(true);
+    expect(pageText()).not.toContain("Sign in with NusaGate");
+  });
+
+  it("speaks Indonesian", async () => {
+    setup([nusaCode()], instances);
+    await using _screen = await mountWelcome("id");
+
+    expect(pageText()).toContain("Selamat datang di NusaCode. Masuk untuk mulai.");
+    expect(button("Masuk dengan NusaGate").disabled).toBe(false);
+    expect(button("Pakai API key").disabled).toBe(false);
+  });
 });

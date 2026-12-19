@@ -12158,6 +12158,13 @@
   "be77eeb30301c795": "复制配对码",
   "334f545e31230af8": "其他登录方式",
   "082d6b5048cbd8b4": "使用终端",
+  "22d94fea585256b5": "Could not save the key. Try again.",
+  "1bf39006851e7d30": "Sign-in was declined on nusagate.com, so NusaCode is not signed in.",
+  "b80f39b5b62dba86": "Sign-in took too long and stopped. Try again.",
+  "fba27238c0cf1b05": "Could not reach NusaGate. Check your internet connection and try again.",
+  "ec4be2140cc4c76d": "Sign-in did not finish. Try again.",
+  "a2800325ef8d9331": "Signed in to NusaGate",
+  "31ea96ab19c321bb": "Waiting for the browser…",
   "d3552539c76d387a": "已达扫描上限，部分项目或对话可能缺失。",
   "27e2c59b9e59f246": "此连接无法导入项目或会话历史。",
   "6ac430698dc9d51d": "正在完成设置",
@@ -12189,6 +12196,59 @@
   "642ecfa8af2c8496": "导入会话并开始",
   "ac9167d5a510730a": "开始",
   "6bb4f61dd7ada5b5": "一切就绪。",
+  "37aa8cf9392a1bf4": "Welcome to NusaCode.",
+  "b1a86db39df18d54": "Signed in to NusaGate.",
+  "95830e18c34351ef": "Sign in to start.",
+  "46c87d388718625b": "Paste your key",
+  "519021c30950aa74": "NusaCode still cannot sign in with this key. Check it and try again.",
+  "9fc41571b5f7ae24": "Agent",
+  "cd6a24c5e2e263c9": "Checking NusaCode…",
+  "1215f416c95d5164": "NusaGate API key",
+  "cfebf10d05a066bb": "Save key",
+  "ba83d8b3eed83175": "Get a key on nusagate.com",
+  "919ecf535f41658e": "The key is stored on this computer, apart from your settings.",
+  "51522b2c73725e02": [
+    "Prompts are paid from your NusaGate balance in rupiah. Top up anytime at",
+    " ",
+    {
+      "t": "a",
+      "i": 1,
+      "c": "nusagate.com"
+    },
+    "."
+  ],
+  "3840c53faea46f11": "NusaCode is a coding agent that works in your projects. You pay only for what you use, in rupiah, from your NusaGate balance.",
+  "f6859e1c9307666d": "Sign in with NusaGate",
+  "79c9acda7b68c762": "Use an API key",
+  "4e7792cd7816dfdd": [
+    "No account yet? Create one or top up your balance at",
+    " ",
+    {
+      "t": "a",
+      "i": 1,
+      "c": "nusagate.com"
+    },
+    "."
+  ],
+  "3dbeddf1b1b1dcfc": "This connection cannot manage agents.",
+  "5070baec7d0061a6": [
+    "Approve NusaCode on ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " in your browser, then come back here."
+  ],
+  "ac2312c4c810fed2": [
+    "Open ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " and approve NusaCode there, then come back here."
+  ],
+  "6078803ad97c5aaa": "Open the page again",
+  "336c07639649818f": "Could not open your browser. Open this link yourself:",
   "7d5509b89344d487": [
     [
       "count",
@@ -16892,6 +16952,10 @@
   "8b7fa7359bc5eed1": "正在启动登录…",
   "7d01ccd5023dea7a": "正在检查凭据并加载模型…",
   "1930483bf4818623": "正在检查你的账户…",
+  "c9918080b3af98f3": "Checking your key…",
+  "c1e2527943943ded": "Checking your NusaGate sign-in…",
+  "6bbf1d085aa8a36d": "NusaCode cannot start right now.",
+  "2da10feda785e931": "Not signed in",
   "134a7d9754fc2217": "在下方终端中完成登录。",
   "effd613ec02d2f4c": "在下方输入凭据。",
   "0739a81c1e02a6b3": "已登录",
@@ -16975,6 +17039,9 @@
   "965f8441ae89f0ab": ["已复制 ", ["provider"], " 更新命令"],
   "f8629709823c09c4": "准备好更新时，在终端中运行此命令。",
   "1dab73615bc88ab3": ["无法复制 ", ["provider"], " 更新命令"],
+  "4a2aa898ab8b1608": "NusaGate API key",
+  "6a11c90dd949c6e4": "Optional. Signs in without the browser. Get a key at nusagate.com.",
+  "7564fa8f97d6c805": "Paste API key",
   "d756b352c0ab8b98": "不兼容",
   "cefb1c0307768675": "不支持",
   "bd07ccc79ad985fc": "有限支持",

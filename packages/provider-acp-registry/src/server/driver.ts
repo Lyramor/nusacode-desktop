@@ -1,4 +1,6 @@
 import {
+  BUNDLED_AGENT_AUTH_LABEL,
+  BUNDLED_AGENT_INSTANCE_ID,
   officialAcpRegistryIconUrlForAgentId,
   ProviderDriverKind,
   resolveOfficialAcpRegistryIconUrl,
@@ -484,6 +486,15 @@ const buildInitialAcpRegistrySnapshot = Effect.fn("AcpRegistryDriver.buildInitia
   },
 );
 
+/**
+ * The NusaCode engine this build ships refuses `session/new` with auth_required until it has a
+ * NusaGate key, so its probe session does prove sign-in. Other agents may open discovery sessions
+ * before sign-in, which is why the rule is not general.
+ */
+const probeSessionProvesSignIn = (
+  input: SnapshotIdentity & { readonly settings: AcpRegistrySettings },
+) => input.instanceId === BUNDLED_AGENT_INSTANCE_ID && input.settings.source === "local";
+
 export function buildCheckedAcpRegistrySnapshot(
   input: SnapshotIdentity & {
     readonly settings: AcpRegistrySettings;
@@ -524,11 +535,17 @@ export function buildCheckedAcpRegistrySnapshot(
     // Failed discovery is a warning: an installed agent may still run real turns.
     status: probeFailed ? "warning" : readiness.status,
     auth: input.probe
-      ? {
-          // Discovery sessions and an empty auth-method list do not prove sign-in.
-          status: "unknown",
-          canLogout: input.probe.probe.sessionManagement.canLogout,
-        }
+      ? probeSessionProvesSignIn(input)
+        ? {
+            status: "authenticated",
+            label: BUNDLED_AGENT_AUTH_LABEL,
+            canLogout: input.probe.probe.sessionManagement.canLogout,
+          }
+        : {
+            // Discovery sessions and an empty auth-method list do not prove sign-in.
+            status: "unknown",
+            canLogout: input.probe.probe.sessionManagement.canLogout,
+          }
       : input.probeError?.reason === "authentication_failed"
         ? {
             status: "unauthenticated",
