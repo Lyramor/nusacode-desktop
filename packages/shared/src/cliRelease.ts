@@ -103,10 +103,11 @@ export function desktopUpdateChannelOf(version: string): "latest" | "nightly" {
   return cliReleaseChannelOf(version) === "nightly" ? "nightly" : "latest";
 }
 
+// NusaCode Desktop ships every track from the fork's GitHub releases page.
 export function desktopDownloadPage(channel: "latest" | "nightly"): string {
   return channel === "nightly"
-    ? "https://t3.codes/download?channel=nightly"
-    : "https://t3.codes/download";
+    ? "https://github.com/Lyramor/nusacode-desktop/releases"
+    : "https://github.com/Lyramor/nusacode-desktop/releases/latest";
 }
 
 /**

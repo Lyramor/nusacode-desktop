@@ -43,7 +43,13 @@ import { createModelSelection, pickModelSelection } from "@t3tools/shared/model"
 import { resolvePastedPath } from "@t3tools/shared/path";
 import * as Equal from "effect/Equal";
 import * as Schema from "effect/Schema";
-import { APP_VERSION, HOSTED_APP_CHANNEL, HOSTED_APP_CHANNEL_LABEL } from "../../branding";
+import {
+  APP_REPOSITORY_URL,
+  APP_VERSION,
+  HOSTED_APP_CHANNEL,
+  HOSTED_APP_CHANNEL_LABEL,
+  MOBILE_APP_URL,
+} from "../../branding";
 import { AboutVersionTitle } from "./AboutVersionTitle";
 import { CliCommandSettingsRow } from "./CliCommandSettingsRow";
 import { MobileAppSettingsRow } from "./MobileAppSettingsRow";
@@ -2729,7 +2735,7 @@ export function AboutSettingsPanel() {
             />
           </>
         )}
-        <MobileAppSettingsRow />
+        {MOBILE_APP_URL === null ? null : <MobileAppSettingsRow />}
         {primaryEnvironmentId === null ? null : (
           <SettingsRow
             {...setting("welcome-page")}
@@ -2768,7 +2774,7 @@ export function AboutSettingsPanel() {
         />
         <SettingsRow
           {...setting("open-source-licenses")}
-          description={gt`Notices for dependencies, assets, and optional tools used by T3 Code.`}
+          description={gt`Notices for dependencies, assets, and optional tools used by NusaCode.`}
           control={
             <Button
               render={<Link to="/settings/open-source-licenses" />}
@@ -2776,6 +2782,19 @@ export function AboutSettingsPanel() {
               variant="outline"
             >
               <T>View licenses</T>
+            </Button>
+          }
+        />
+        <SettingsRow
+          title={gt`Unofficial fork`}
+          description={gt`NusaCode Desktop is an unofficial fork of T3 Code. It is not affiliated with or endorsed by T3 Tools, Inc.`}
+          control={
+            <Button
+              render={<a href={APP_REPOSITORY_URL} target="_blank" rel="noreferrer noopener" />}
+              size="sm"
+              variant="outline"
+            >
+              <T>View source</T>
             </Button>
           }
         />
