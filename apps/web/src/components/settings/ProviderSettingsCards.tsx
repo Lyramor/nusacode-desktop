@@ -4,6 +4,7 @@ import { CheckIcon, ChevronDownIcon, EllipsisIcon } from "lucide-react";
 import { useId, type ReactNode } from "react";
 
 import { cn } from "../../lib/utils";
+import { NusaGateMark } from "../NusaGateMark";
 import { ManagedControl } from "../ManagedPolicy";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
@@ -60,12 +61,7 @@ export function NusaGateProviderCard({
   return (
     <div className="overflow-hidden rounded-xl border bg-card">
       <div className="flex items-center gap-4 py-4 ps-5 pe-4">
-        <span
-          aria-hidden
-          className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary text-xl font-extrabold text-primary-foreground"
-        >
-          N
-        </span>
+        <NusaGateMark className="size-10" />
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <div className="flex min-w-0 flex-wrap items-center gap-2">
             <h3 className="text-base font-semibold text-foreground">NusaGate</h3>

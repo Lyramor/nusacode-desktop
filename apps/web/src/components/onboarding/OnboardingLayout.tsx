@@ -4,23 +4,14 @@ import type { ReactNode } from "react";
 
 import { isElectron } from "../../env";
 import { cn } from "../../lib/utils";
+import { NusaGateMark } from "../NusaGateMark";
 import { workspaceAreaProps } from "../../lib/workspaceFocus";
 import { ONBOARDING_STEPS, type OnboardingStep } from "../../onboarding/onboardingFlow.logic";
 import { Button } from "../ui/button";
 
-/** The square N mark. A tile with a letter, so it needs no image and follows the theme. */
+/** NusaGate's mark at the setup rail and provider card sizes. */
 export function NusaMark({ size = "md" }: { readonly size?: "md" | "lg" }) {
-  return (
-    <span
-      aria-hidden
-      className={cn(
-        "inline-flex shrink-0 items-center justify-center bg-primary font-semibold text-primary-foreground",
-        size === "lg" ? "size-10 rounded-lg text-xl" : "size-7 rounded-md text-base",
-      )}
-    >
-      N
-    </span>
-  );
+  return <NusaGateMark className={size === "lg" ? "size-10" : "size-7"} />;
 }
 
 function useStepCopy() {

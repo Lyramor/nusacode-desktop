@@ -5,6 +5,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 
 import { useEnvironmentIdentificationMode } from "../../hooks/useSettings";
 import { cn } from "../../lib/utils";
+import { NusaGateMark } from "../NusaGateMark";
 import {
   resolveEnvironmentIdentificationPillLabel,
   resolveSidebarStageBackdropVariant,
@@ -119,12 +120,7 @@ function SidebarBrand() {
 function SidebarBrandMark() {
   return (
     <span className="inline-flex min-w-0 items-center gap-2 text-sm font-semibold">
-      <span
-        aria-hidden
-        className="flex size-6 shrink-0 items-center justify-center rounded-md bg-primary text-sm font-bold text-primary-foreground"
-      >
-        {"N"}
-      </span>
+      <NusaGateMark className="size-6" />
       <span className="truncate">{"NusaCode"}</span>
     </span>
   );
