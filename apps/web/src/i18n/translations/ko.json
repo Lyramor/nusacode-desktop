@@ -14817,6 +14817,32 @@
   "e747678bca485d48": ["버전 ", ["version"], " 복사"],
   "18040c4f55f3b533": "버전",
   "fd1d2853467e6195": "버전 복사",
+  "2f2ea701220e5166": ["Updated ", ["time"]],
+  "112460bad0510af3": "Sign out of NusaGate? This stops running threads. Thread history is kept.",
+  "cd825d6cb779c50f": "Could not sign out. Try again.",
+  "29dd6c661562b5c5": "Connect this computer to see your NusaGate account.",
+  "d77ab2e2ea88bfc1": "NusaGate balance",
+  "e23c12c3b050384a": "NusaCode reports your balance after your next prompt.",
+  "6a99cc9f64fcd4e8": "Top up",
+  "8be1cb0243229ac3": "Open NusaGate dashboard",
+  "3d24970273bd8c2c": [
+    "Updated ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ago"
+  ],
+  "b13dcb154f7209c3": "Checking your NusaGate sign-in…",
+  "9a27cd5ca80e0516": [
+    "Signed in as ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "ac00dc3c94a9bf33": "Signed in to NusaGate",
+  "556ab79d9cd249c7": "Not signed in to NusaGate",
   "9b43664a04147b5d": "ACP를 준비할 수 없습니다.",
   "c1700d02d01e7577": "ACP Registry 검색",
   "63d9d513f86087ec": "에이전트 검색…",
@@ -18144,7 +18170,9 @@
   "fd8f43bc63f03412": "재정의한 곳",
   "eca8f0f5e82dca02": "진단",
   "52057c74d550af7f": "오픈 소스 라이선스",
-  "473ea76fac6331f3": "설정 이동 경로",
+  "6484ae12c7e2545c": "Set the theme, color palette, and text size. Changes show up in every window right away.",
+  "9b0e06f536a2d1c3": "NusaGate runs every model through one account and one balance.",
+  "d71f0de37bfb7d8b": "Your NusaGate balance pays for every model. Each prompt is billed in rupiah.",
   "57943d12141efe5b": "프롬프트 글꼴 미리 보기",
   "854fe94fefc3a156": "터미널 글꼴 미리 보기",
   "be28117a8a56a863": "인터페이스 글꼴",
@@ -19799,6 +19827,7 @@
       }
     ]
   ],
+  "2fc5b68ca8f0bd8e": "Back to thread",
   "7acaee18e3a7470e": [["provider"], "에서 로그인 필요"],
   "30a9a76e5bc07697": [["provider"], "에서 시작하지 못함"],
   "ed16b7112186fcee": "에이전트에서 찾은 서버",
@@ -20249,6 +20278,7 @@
   "009cca2f3dd7fb4d": "채팅",
   "057b5e3a90013be0": "변경 사항 및 풀 리퀘스트",
   "6cc80e231e32f6d3": "단축키",
+  "f24770964b088bb4": "Account & balance",
   "c1d65ff684515b18": "예약된 작업",
   "6d094f19f872ffda": "도구",
   "d539069ef50b4453": "소스 제어 및 이슈",
@@ -20260,6 +20290,7 @@
   "c9fdb65e43b1029c": "음성",
   "b9bb3d505fb6423f": "소스 제어 및 이슈",
   "b5833e5aa46f8faa": "공유 및 액세스",
+  "ad11d675715aad61": "Keybindings",
   "aba29d437ae25c42": "환경설정",
   "6eefc4a4a2fea182": "코드",
   "b35682794f0edef1": "연결",
@@ -20398,6 +20429,8 @@
   "6cd876a197a18762": "캡처 깜박임",
   "5984818f07f6decd": "캡처 애니메이션",
   "7d8c4fc69eb08bd8": "에이전트 CLI Codex Claude Cursor Grok fx Kiro OpenCode Antigravity Google 로그인 로그아웃 설치 구독 인스턴스 인증 API 키 모델 구성 바이너리 경로 구성 디렉터리 codex_home 섀도 홈 엔드포인트 인수 환경 변수 표시 이름 강조 색상 사용자 지정 즐겨찾기 숨김 자동 압축 네이티브 세션 가져오기 재개",
+  "786b7cacdb62d1b4": "NusaGate balance",
+  "daa43e7bd4c6e2bd": "account wallet top up rupiah sign out nusagate dashboard",
   "c7d523a8080278d1": "사용량 제공자",
   "5adabd515ad931c3": "사용량 소스 CLIProxyAPI CLI 프록시 허브 할당량 구독 한도 관리 키 추가 제거",
   "9064800223f7e641": "텍스트 생성기",

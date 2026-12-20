@@ -15710,6 +15710,32 @@
   "e747678bca485d48": ["Copiar la versión ", ["version"]],
   "18040c4f55f3b533": "Versión",
   "fd1d2853467e6195": "Copiar versión",
+  "2f2ea701220e5166": ["Updated ", ["time"]],
+  "112460bad0510af3": "Sign out of NusaGate? This stops running threads. Thread history is kept.",
+  "cd825d6cb779c50f": "Could not sign out. Try again.",
+  "29dd6c661562b5c5": "Connect this computer to see your NusaGate account.",
+  "d77ab2e2ea88bfc1": "NusaGate balance",
+  "e23c12c3b050384a": "NusaCode reports your balance after your next prompt.",
+  "6a99cc9f64fcd4e8": "Top up",
+  "8be1cb0243229ac3": "Open NusaGate dashboard",
+  "3d24970273bd8c2c": [
+    "Updated ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ago"
+  ],
+  "b13dcb154f7209c3": "Checking your NusaGate sign-in…",
+  "9a27cd5ca80e0516": [
+    "Signed in as ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "ac00dc3c94a9bf33": "Signed in to NusaGate",
+  "556ab79d9cd249c7": "Not signed in to NusaGate",
   "9b43664a04147b5d": "No se pudo preparar el ACP.",
   "c1700d02d01e7577": "Buscar en el ACP Registry",
   "63d9d513f86087ec": "Buscar agentes…",
@@ -19150,7 +19176,9 @@
   "fd8f43bc63f03412": "Anulado por",
   "eca8f0f5e82dca02": "Diagnóstico",
   "52057c74d550af7f": "Licencias de código abierto",
-  "473ea76fac6331f3": "Ruta de navegación de ajustes",
+  "6484ae12c7e2545c": "Set the theme, color palette, and text size. Changes show up in every window right away.",
+  "9b0e06f536a2d1c3": "NusaGate runs every model through one account and one balance.",
+  "d71f0de37bfb7d8b": "Your NusaGate balance pays for every model. Each prompt is billed in rupiah.",
   "57943d12141efe5b": "Vista previa de la fuente del prompt",
   "854fe94fefc3a156": "Vista previa de la fuente de la terminal",
   "be28117a8a56a863": "Fuente de la interfaz",
@@ -20835,6 +20863,7 @@
       }
     ]
   ],
+  "2fc5b68ca8f0bd8e": "Back to thread",
   "7acaee18e3a7470e": [["provider"], " requiere iniciar sesión"],
   "30a9a76e5bc07697": ["No se pudo iniciar en ", ["provider"]],
   "ed16b7112186fcee": "Encontrados en tus agentes",
@@ -21285,6 +21314,7 @@
   "009cca2f3dd7fb4d": "Chat",
   "057b5e3a90013be0": "Diffs y pull requests",
   "6cc80e231e32f6d3": "Atajos de teclado",
+  "f24770964b088bb4": "Account & balance",
   "c1d65ff684515b18": "Tareas programadas",
   "6d094f19f872ffda": "Herramientas",
   "d539069ef50b4453": "Control de versiones e issues",
@@ -21296,6 +21326,7 @@
   "c9fdb65e43b1029c": "Voz",
   "b9bb3d505fb6423f": "Versiones e issues",
   "b5833e5aa46f8faa": "Compartir y acceso",
+  "ad11d675715aad61": "Keybindings",
   "aba29d437ae25c42": "Preferencias",
   "6eefc4a4a2fea182": "Código",
   "b35682794f0edef1": "Conexiones",
@@ -21434,6 +21465,8 @@
   "6cd876a197a18762": "Destello de captura",
   "5984818f07f6decd": "Animaciones de captura",
   "7d8c4fc69eb08bd8": "agentes cli codex claude cursor grok fx kiro opencode antigravity google iniciar sesión cerrar sesión instalar suscripción instancias autenticación clave de api modelos configuración binario ruta directorio de configuración codex_home shadow home endpoint argumentos variables de entorno nombre visible color de acento personalizado favorito oculto compactación automática sesiones nativas importar reanudar",
+  "786b7cacdb62d1b4": "NusaGate balance",
+  "daa43e7bd4c6e2bd": "account wallet top up rupiah sign out nusagate dashboard",
   "c7d523a8080278d1": "Proveedores de uso",
   "5adabd515ad931c3": "fuentes de uso CLIProxyAPI proxy de CLI hub cuota suscripción límites gestión clave añadir quitar",
   "9064800223f7e641": "Generadores de texto",

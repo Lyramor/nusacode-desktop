@@ -15638,6 +15638,32 @@
   "e747678bca485d48": ["Salin versi ", ["version"]],
   "18040c4f55f3b533": "Versi",
   "fd1d2853467e6195": "Salin versi",
+  "2f2ea701220e5166": ["Diperbarui ", ["time"]],
+  "112460bad0510af3": "Keluar dari NusaGate? Thread yang sedang berjalan akan berhenti. Riwayat thread tetap disimpan.",
+  "cd825d6cb779c50f": "Gagal keluar. Coba lagi.",
+  "29dd6c661562b5c5": "Hubungkan komputer ini untuk melihat akun NusaGate kamu.",
+  "d77ab2e2ea88bfc1": "Saldo NusaGate",
+  "e23c12c3b050384a": "NusaCode melaporkan saldo kamu setelah prompt berikutnya.",
+  "6a99cc9f64fcd4e8": "Isi saldo",
+  "8be1cb0243229ac3": "Buka dasbor NusaGate",
+  "3d24970273bd8c2c": [
+    "Diperbarui ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " lalu"
+  ],
+  "b13dcb154f7209c3": "Memeriksa status masuk NusaGate kamu…",
+  "9a27cd5ca80e0516": [
+    "Masuk sebagai ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "ac00dc3c94a9bf33": "Sudah masuk ke NusaGate",
+  "556ab79d9cd249c7": "Belum masuk ke NusaGate",
   "9b43664a04147b5d": "ACP tidak bisa disiapkan.",
   "c1700d02d01e7577": "Cari di ACP Registry",
   "63d9d513f86087ec": "Cari agent…",
@@ -19060,7 +19086,9 @@
   "fd8f43bc63f03412": "Ditimpa oleh",
   "eca8f0f5e82dca02": "Diagnostik",
   "52057c74d550af7f": "Lisensi open source",
-  "473ea76fac6331f3": "Breadcrumb pengaturan",
+  "6484ae12c7e2545c": "Atur tema, palet warna, dan ukuran teks. Perubahan langsung terlihat di semua jendela.",
+  "9b0e06f536a2d1c3": "NusaGate menjalankan semua model lewat satu akun dan satu saldo.",
+  "d71f0de37bfb7d8b": "Saldo NusaGate dipakai untuk semua model. Tagihan dihitung per prompt dalam rupiah.",
   "57943d12141efe5b": "Pratinjau font prompt",
   "854fe94fefc3a156": "Pratinjau font terminal",
   "be28117a8a56a863": "Font antarmuka",
@@ -20741,6 +20769,7 @@
       }
     ]
   ],
+  "2fc5b68ca8f0bd8e": "Kembali ke thread",
   "7acaee18e3a7470e": [["provider"], " perlu login"],
   "30a9a76e5bc07697": ["Gagal memulai di ", ["provider"]],
   "ed16b7112186fcee": "Ditemukan di agent kamu",
@@ -21188,6 +21217,7 @@
   "009cca2f3dd7fb4d": "Chat",
   "057b5e3a90013be0": "Diff & pull request",
   "6cc80e231e32f6d3": "Shortcut keyboard",
+  "f24770964b088bb4": "Akun & saldo",
   "c1d65ff684515b18": "Tugas terjadwal",
   "6d094f19f872ffda": "Tool",
   "d539069ef50b4453": "Source control & issue",
@@ -21199,6 +21229,7 @@
   "c9fdb65e43b1029c": "Suara",
   "b9bb3d505fb6423f": "Source control & issue",
   "b5833e5aa46f8faa": "Berbagi & akses",
+  "ad11d675715aad61": "Shortcut",
   "aba29d437ae25c42": "Preferensi",
   "6eefc4a4a2fea182": "Kode",
   "b35682794f0edef1": "Koneksi",
@@ -21337,6 +21368,8 @@
   "6cd876a197a18762": "Kilat tangkapan",
   "5984818f07f6decd": "Animasi tangkapan",
   "7d8c4fc69eb08bd8": "agents cli codex claude cursor grok fx kiro opencode antigravity google sign in sign out install subscription instances authentication api key models configuration binary path config directory codex_home shadow home endpoint arguments environment variables display name accent color custom favorite hidden auto compact native sessions import resume masuk keluar instal langganan autentikasi konfigurasi direktori argumen variabel nama tampilan warna aksen kustom favorit tersembunyi sesi impor lanjutkan",
+  "786b7cacdb62d1b4": "Saldo NusaGate",
+  "daa43e7bd4c6e2bd": "akun dompet isi saldo top up rupiah keluar nusagate dasbor",
   "c7d523a8080278d1": "Provider penggunaan",
   "5adabd515ad931c3": "usage sources CLIProxyAPI CLI proxy hub quota subscription limits management key add remove penggunaan sumber kuota langganan batas kelola kunci tambah hapus",
   "9064800223f7e641": "Generator teks",

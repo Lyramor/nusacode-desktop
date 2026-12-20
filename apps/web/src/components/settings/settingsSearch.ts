@@ -28,6 +28,7 @@ export type SettingsPath =
   | "/settings/keybindings"
   | "/settings/snap-shot"
   | "/settings/providers"
+  | "/settings/account"
   | "/settings/tools"
   | "/settings/threads"
   | "/settings/browser"
@@ -111,6 +112,7 @@ export const SETTINGS_SECTION_LABELS: Readonly<Record<SettingsPath, string>> = {
   "/settings/keybindings": msg("Keybindings"),
   "/settings/snap-shot": msg("SnapShots"),
   "/settings/providers": msg("Providers"),
+  "/settings/account": msg("Account & balance"),
   "/settings/threads": msg("Threads"),
   "/settings/browser": msg("Browser"),
   "/settings/devices": msg("Devices"),
@@ -133,6 +135,7 @@ export const SETTINGS_NAV_LABELS: Readonly<Record<SettingsPath, string | Msg>> =
   ...SETTINGS_SECTION_LABELS,
   "/settings/source-control": msg({ context: "settings navigation item" })`Source control & issues`,
   "/settings/access": msg({ context: "settings navigation item" })`Sharing & access`,
+  "/settings/keybindings": msg({ context: "settings navigation item" })`Keybindings`,
 };
 
 type SettingsNavGroup = {
@@ -141,7 +144,11 @@ type SettingsNavGroup = {
   readonly paths: ReadonlyArray<SettingsPath>;
 };
 
-/** Sidebar order. A group with a hidden heading is set apart on screen by space alone. */
+/**
+ * Sidebar order. A group with a hidden heading is set apart on screen by space alone. The first
+ * group follows NusaCode's own settings design: the pages most people open, with NusaGate's
+ * provider and account next to each other.
+ */
 const ALL_SETTINGS_NAV_GROUPS: ReadonlyArray<SettingsNavGroup> = [
   {
     heading: msg("Preferences"),
@@ -149,9 +156,11 @@ const ALL_SETTINGS_NAV_GROUPS: ReadonlyArray<SettingsNavGroup> = [
     paths: [
       "/settings/general",
       "/settings/appearance",
+      "/settings/providers",
+      "/settings/account",
+      "/settings/keybindings",
       "/settings/chat",
       "/settings/diffs",
-      "/settings/keybindings",
       "/settings/voice",
       "/settings/snap-shot",
     ],
@@ -159,7 +168,6 @@ const ALL_SETTINGS_NAV_GROUPS: ReadonlyArray<SettingsNavGroup> = [
   {
     heading: msg("Agents"),
     paths: [
-      "/settings/providers",
       "/settings/tools",
       "/settings/threads",
       "/settings/browser",
@@ -1265,6 +1273,12 @@ const SETTINGS_SEARCH_ITEMS = [
     ],
   },
   {
+    id: "nusagate-balance",
+    title: msg("NusaGate balance"),
+    to: "/settings/account",
+    searchTerms: [msg("account wallet top up rupiah sign out nusagate dashboard")],
+  },
+  {
     id: "usage-providers",
     title: msg("Usage providers"),
     to: "/settings/providers",
@@ -1754,6 +1768,7 @@ const SETTINGS_CATEGORY_SCOPES: Readonly<Record<SettingsPath, SettingsSearchScop
   "/settings/snap-shot": null,
   "/settings/keybindings": null,
   "/settings/providers": null,
+  "/settings/account": null,
   "/settings/threads": null,
   "/settings/browser": null,
   "/settings/devices": null,

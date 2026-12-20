@@ -21,12 +21,14 @@ import {
   usePrimarySettingsAvailable,
 } from "../../hooks/useSettings";
 import { cn } from "../../lib/utils";
-import { WorkspacePageContainer, type WorkspacePageWidth } from "../WorkspacePageContainer";
+import type { WorkspacePageWidth } from "../WorkspacePageContainer";
 import { Button } from "../ui/button";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../ui/tooltip";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { useOptionalSettingsScope } from "./SettingsScopeContext";
 import { SettingsScopeSentence } from "./SettingsScopeSentence";
+import { SettingsPageHeading } from "./SettingsBreadcrumb";
+import { useRenderedSettingsPathname } from "./useRenderedSettingsPathname";
 import {
   isProjectScopedSettingKey,
   listProjectOverrides,
@@ -738,17 +740,32 @@ export function SettingResetButton({
   );
 }
 
+/** Actions the settings frame adds to the page's title row, such as General's restore button. */
+export const SettingsFrameActionsContext = createContext<ReactNode>(null);
+
+// The settings design's content column is 640px; wider pages keep their room.
+const SETTINGS_PAGE_WIDTH_CLASS: Record<WorkspacePageWidth, string> = {
+  readable: "max-w-160",
+  wide: "max-w-5xl",
+  expanded: "max-w-6xl",
+};
+
 export function SettingsPageContainer({
   children,
   className,
   width = "readable",
   searchTargetFallbacks,
+  headerActions,
 }: {
   children: ReactNode;
   className?: string;
   width?: WorkspacePageWidth;
   searchTargetFallbacks?: Readonly<Record<string, string | undefined>>;
+  /** Page-wide buttons on the right of the title, such as Providers' Add provider. */
+  headerActions?: ReactNode;
 }) {
+  const pathname = useRenderedSettingsPathname();
+  const frameActions = useContext(SettingsFrameActionsContext);
   const navigate = useNavigate();
   const hash = useLocation({ select: (location) => location.hash });
   const highlightTarget = useLocation({
@@ -775,10 +792,30 @@ export function SettingsPageContainer({
         className="topbar-scroll-fade scrollbar-gutter-both flex-1 overflow-y-auto"
         data-settings-page-scroll
       >
-        <WorkspacePageContainer width={width} className={cn("gap-8", className)}>
-          <SettingsScopeSentence />
-          {children}
-        </WorkspacePageContainer>
+        {/* Top 56px clears the window controls; the column starts 80px in from the nav. */}
+        <div className="px-5 pt-14 pb-12 sm:px-8 lg:ps-20">
+          <div
+            className={cn(
+              "flex w-full flex-col gap-8",
+              SETTINGS_PAGE_WIDTH_CLASS[width],
+              className,
+            )}
+          >
+            <SettingsPageHeading
+              pathname={pathname}
+              actions={
+                headerActions || frameActions ? (
+                  <>
+                    {frameActions}
+                    {headerActions}
+                  </>
+                ) : null
+              }
+            />
+            <SettingsScopeSentence />
+            {children}
+          </div>
+        </div>
       </div>
     </SettingsSearchTargetProvider>
   );
