@@ -659,6 +659,27 @@ export function deriveTimelineEntriesFromVisibleTurnItems(
         : [],
     ),
   );
+  // An agent that sends its plan as a plan has usually also written it as its answer (NusaCode
+  // does, for clients without plans). The card then stands in for that answer instead of repeating it.
+  const planTextsByRunId = new Map<OrchestrationV2TurnItem["runId"], Set<string>>();
+  for (const { item } of input.visibleTurnItems) {
+    if (item.type !== "proposed_plan" || item.runId === null) continue;
+    const texts = planTextsByRunId.get(item.runId) ?? new Set<string>();
+    texts.add(item.markdown.trim());
+    planTextsByRunId.set(item.runId, texts);
+  }
+  const answersShownAsPlans = new Set<OrchestrationV2TurnItem["id"]>();
+  const answerRunIdsShownAsPlans = new Set<OrchestrationV2TurnItem["runId"]>();
+  for (const { item } of input.visibleTurnItems) {
+    if (
+      item.type === "assistant_message" &&
+      !item.streaming &&
+      planTextsByRunId.get(item.runId)?.has(item.text.trim())
+    ) {
+      answersShownAsPlans.add(item.id);
+      answerRunIdsShownAsPlans.add(item.runId);
+    }
+  }
   for (const row of input.visibleTurnItems) {
     const { item } = row;
     if (turnItemIsWorkspacePreparation(item) && !item.deferredWork) continue;
@@ -733,6 +754,7 @@ export function deriveTimelineEntriesFromVisibleTurnItems(
         ...(item.type === "user_message" ? { inputIntent: item.inputIntent } : {}),
       };
       committedMessageIds.add(message.id);
+      if (answersShownAsPlans.has(item.id)) continue;
       entries.push({
         id: message.id,
         kind: "message",
@@ -753,6 +775,7 @@ export function deriveTimelineEntriesFromVisibleTurnItems(
         status: plan?.kind === "proposed_plan" ? plan.status : ("active" as const),
         createdAt,
         updatedAt: DateTime.formatIso(item.updatedAt),
+        ...(answerRunIdsShownAsPlans.has(item.runId) ? { replacesAnswer: true } : {}),
       };
       entries.push({
         id: item.id,
@@ -1080,7 +1103,8 @@ function reuseTimelineEntries(
   ) {
     return null;
   }
-  // Answer rows can replace a message already present in the retained prefix.
+  // Answer rows, and a plan that stands in for the run's answer, can replace a message already
+  // present in the retained prefix.
   if (
     appended &&
     input.visibleTurnItems
@@ -1088,7 +1112,8 @@ function reuseTimelineEntries(
       .some(
         ({ item }) =>
           (item.type === "user_input_request" && item.questionAnswer !== undefined) ||
-          (item.type === "user_message" && item.messageId.startsWith("async-answer:")),
+          (item.type === "user_message" && item.messageId.startsWith("async-answer:")) ||
+          item.type === "proposed_plan",
       )
   )
     return null;
@@ -1109,7 +1134,13 @@ function reuseTimelineEntries(
       replacements.set(previousItem, item);
       continue;
     }
-    if (!canRederiveInPlace(input, previousItem, item)) return null;
+    // A finished plan can stand in for an answer elsewhere in the run.
+    if (
+      !canRederiveInPlace(input, previousItem, item) ||
+      (item.item.type === "proposed_plan" && !item.item.streaming)
+    ) {
+      return null;
+    }
     changedItems.push(item);
   }
   // One batch keeps the attempt/node/plan lookups to a single build.

@@ -4651,6 +4651,9 @@ export default function ChatView(props: ChatViewProps) {
                                 }
                                 onComposerOverlayHeightChange={publishComposerOverlayHeightStable}
                                 onSessionModeReport={reportComposerSessionMode}
+                                planAwaitingApproval={
+                                  proposedPlanActions !== null && !proposedPlanActions.declined
+                                }
                                 permissionsShownInStrip={
                                   showComposerContextStrip && !isServerThread
                                 }

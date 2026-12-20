@@ -7625,7 +7625,12 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
           }
           planState.latest = plan;
           plans.set(update.nativePlanId, planState);
-          const completed = plan.status === "completed" || plan.status === "superseded";
+          // A markdown plan arrives whole, so its row is finished even while the plan itself stays
+          // open for approval; only a checklist runs until its steps are done.
+          const completed =
+            plan.status === "completed" ||
+            plan.status === "superseded" ||
+            plan.kind === "proposed_plan";
           const nodeKind = plan.kind === "todo_list" ? "todo_list" : "plan";
           yield* emitProviderEvent({
             type: "node.updated",

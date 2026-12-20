@@ -99,6 +99,8 @@ export interface ProposedPlan {
   readonly status: OrchestrationV2PlanArtifact["status"];
   readonly createdAt: string;
   readonly updatedAt: string;
+  /** The run's answer said the same, so the card shows in its place, run footer included. */
+  readonly replacesAnswer?: boolean;
 }
 export type TurnDiffFileChange = ThreadCheckpointSummary["files"][number];
 export type TurnDiffSummary = ThreadCheckpointSummary;

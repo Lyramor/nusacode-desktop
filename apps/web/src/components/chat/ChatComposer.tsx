@@ -578,6 +578,8 @@ export interface ChatComposerProps {
   onComposerOverlayHeightChange: (height: number) => void;
   /** The new-thread strip names the permissions, so the controls row hides its chip. */
   permissionsShownInStrip: boolean;
+  /** A plan waits for approval above, so the composer invites changes to it. */
+  planAwaitingApproval?: boolean;
   /** Hears which agent session mode the composer shows, for the hint under it and the plan card. */
   onSessionModeReport?: ComposerSessionModeReport | undefined;
 
@@ -5196,7 +5198,9 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                             ? gt`Choose a project above to start a thread`
                             : showProviderUnavailable
                               ? gt`Enable a provider in Settings to send a message`
-                              : (offeredPromptSuggestion ?? m(DEFAULT_COMPOSER_PLACEHOLDER))
+                              : props.planAwaitingApproval
+                                ? gt`Write changes to this plan, or approve it above.`
+                                : (offeredPromptSuggestion ?? m(DEFAULT_COMPOSER_PLACEHOLDER))
                     }
                     placeholderSuffix={
                       offeredPromptSuggestion !== null ? (
