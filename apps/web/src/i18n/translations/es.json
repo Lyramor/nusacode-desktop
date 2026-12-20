@@ -10260,7 +10260,16 @@
   "0cd7bc65f49511c7": "Plan guardado en el espacio de trabajo",
   "63dd1b5421a581ed": "No se pudo guardar el plan",
   "a5f71ece2dcb7510": "Se produjo un error al guardar.",
-  "aa777039f667dfd0": "Plan",
+  "4101f92b3ad7578c": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " step"],
+        "other": [["count"], " steps"]
+      }
+    ]
+  ],
   "edc383735f7efaa6": "Acciones del plan",
   "b873028b281c2720": "¡Copiado!",
   "493f112918702671": "Copiar al portapapeles",

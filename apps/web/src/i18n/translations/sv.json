@@ -10221,7 +10221,16 @@
   "0cd7bc65f49511c7": "Planen sparades i arbetsytan",
   "63dd1b5421a581ed": "Kunde inte spara planen",
   "a5f71ece2dcb7510": "Ett fel uppstod när den skulle sparas.",
-  "aa777039f667dfd0": "Plan",
+  "4101f92b3ad7578c": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " step"],
+        "other": [["count"], " steps"]
+      }
+    ]
+  ],
   "edc383735f7efaa6": "Planåtgärder",
   "b873028b281c2720": "Kopierat!",
   "493f112918702671": "Kopiera till urklipp",

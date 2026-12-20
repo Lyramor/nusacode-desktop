@@ -10196,7 +10196,16 @@
   "0cd7bc65f49511c7": "Rencana disimpan ke workspace",
   "63dd1b5421a581ed": "Tidak bisa menyimpan rencana",
   "a5f71ece2dcb7510": "Terjadi error saat menyimpan.",
-  "aa777039f667dfd0": "Rencana",
+  "4101f92b3ad7578c": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " langkah"],
+        "other": [["count"], " langkah"]
+      }
+    ]
+  ],
   "edc383735f7efaa6": "Aksi rencana",
   "b873028b281c2720": "Tersalin!",
   "493f112918702671": "Salin ke clipboard",

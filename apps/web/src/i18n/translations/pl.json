@@ -11276,7 +11276,16 @@
   "0cd7bc65f49511c7": "Zapisano plan w obszarze roboczym",
   "63dd1b5421a581ed": "Nie udało się zapisać planu",
   "a5f71ece2dcb7510": "Wystąpił błąd podczas zapisywania.",
-  "aa777039f667dfd0": "Plan",
+  "4101f92b3ad7578c": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " step"],
+        "other": [["count"], " steps"]
+      }
+    ]
+  ],
   "edc383735f7efaa6": "Akcje planu",
   "b873028b281c2720": "Skopiowano!",
   "493f112918702671": "Skopiuj do schowka",
