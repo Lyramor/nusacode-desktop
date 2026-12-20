@@ -249,13 +249,13 @@ export function DraftHeroHeadline({
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-5xl flex-col items-center">
+    <div className="mx-auto flex w-full max-w-5xl flex-col items-start">
       {hasResolvedProject && !isScratchDraft ? (
         <DraftHeroProjectHeading projectName={resolvedProjectTitle ?? gt`Choose a project`}>
           {projectSelector}
         </DraftHeroProjectHeading>
       ) : (
-        <h1 className="w-full text-center font-normal text-2xl text-foreground tracking-tight sm:text-3xl">
+        <h1 className="w-full text-start font-normal text-2xl text-foreground tracking-tight">
           {isScratchDraft ? (
             <T>What should we work on?</T>
           ) : canChooseProject ? (
@@ -268,12 +268,12 @@ export function DraftHeroHeadline({
         </h1>
       )}
       {scratchWorkspaceRoot === null ? null : (
-        <p className="mt-2 flex h-6 w-full items-center justify-center text-sm">
+        <p className="mt-2 flex h-6 w-full items-center justify-start text-sm">
           {isScratchDraft ? projectSelector : orStartWithoutProject}
         </p>
       )}
       {groupName === null || !sendsToGroup ? null : (
-        <p className="mt-2 flex max-w-full items-center justify-center gap-1.5 text-muted-foreground text-sm">
+        <p className="mt-2 flex max-w-full items-center justify-start gap-1.5 text-muted-foreground text-sm">
           <ListTreeIcon aria-hidden className="size-4 shrink-0" />
           <span className="min-w-0 truncate">{gt`In group ${{ name: groupName }}`}</span>
         </p>

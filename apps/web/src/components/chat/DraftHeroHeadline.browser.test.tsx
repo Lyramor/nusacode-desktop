@@ -18,6 +18,7 @@ import {
   PROJECT_ID,
   answerRpc,
   installFakeEnvironment,
+  threadWithHistory,
   type FakeDriver,
 } from "../../../test/fakeEnvironment";
 import { render } from "../../../test/render";
@@ -106,4 +107,34 @@ it("lays a right-to-left project name out right to left in the project tooltip",
     expect(tooltip.element().closest("[data-slot='tooltip-popup']")).not.toBeNull();
   });
   expect(tooltip.element().closest("[dir]")?.getAttribute("dir")).toBe("rtl");
+});
+
+it("lists the project's last opened threads under the composer and opens one", async () => {
+  using _environment = installFakeEnvironment(
+    ["alpha", "beta", "gamma", "delta"].map((name) => threadWithHistory(name, 1)),
+  );
+  __setClientSettingsForTests({
+    ...DEFAULT_CLIENT_SETTINGS,
+    onboardingCompletedAt: "2026-01-01T00:00:00.000Z",
+  });
+
+  const draftId = DraftId.make("draft-recent-threads");
+  useComposerDraftStore
+    .getState()
+    .setProjectDraftThreadId(scopeProjectRef(ENVIRONMENT_ID, PROJECT_ID), draftId);
+
+  const router = getRouter(createMemoryHistory({ initialEntries: [`/draft/${draftId}`] }));
+  await router.load();
+  await using _app = await render(<AppRoot router={router} />, { router: false });
+
+  const recent = page.getByRole("region", { name: "Recently opened" });
+  await expect.element(recent).toBeVisible();
+  // Three at most, so the list never pushes past the bottom of the window.
+  await vi.waitFor(() => expect(recent.getByRole("link").elements()).toHaveLength(3));
+
+  const first = recent.getByRole("link").first();
+  const name = (first.element().textContent ?? "").match(/Thread (alpha|beta|gamma|delta)/)?.[1];
+  expect(name).toBeDefined();
+  await first.click();
+  await vi.waitFor(() => expect(router.state.location.pathname).toBe(`/${ENVIRONMENT_ID}/${name}`));
 });
