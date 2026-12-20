@@ -92,6 +92,7 @@ import { threadCanStartHandoff } from "@t3tools/client-runtime/state/peerLinks";
 import { canMoveThreadWorkspaceAtom } from "../state/threadWorkspace";
 import { MissingWorkspaceWarning } from "./chat/ThreadWorkspaceDialog";
 import { ChatBannerLane } from "./chat/ChatBannerLane";
+import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import {
@@ -179,6 +180,7 @@ import {
   useState,
 } from "react";
 import { BackgroundThreadContext } from "./chat/backgroundThread";
+import { useNusaGateBalanceStore } from "../nusaGateBalanceStore";
 import { WorkspaceMutationIdContext } from "./chat/ChatMarkdownMedia";
 import { useLocation, useNavigate } from "@tanstack/react-router";
 import {
@@ -740,6 +742,16 @@ export default function ChatView(props: ChatViewProps) {
   const activeProviderThread = serverProjection?.providerThreads.find(
     (thread) => thread.id === serverProjection.thread.activeProviderThreadId,
   );
+  const reportedBalance = activeProviderThread?.contextUsage?.balance ?? null;
+  const reportedBalanceAt =
+    reportedBalance === null ? null : DateTime.formatIso(activeProviderThread!.updatedAt);
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- the sidebar shows the NusaGate balance with no thread open, so the newest report is kept app-wide
+  useEffect(() => {
+    if (reportedBalance === null || reportedBalanceAt === null) return;
+    useNusaGateBalanceStore
+      .getState()
+      .record({ balance: reportedBalance, reportedAt: reportedBalanceAt });
+  }, [reportedBalance, reportedBalanceAt]);
   const activeThreadLiveTokenUsage = latestProviderTurnTokenUsage(
     serverProjection ? keptProviderTurns(serverProjection) : [],
     serverProjection,
