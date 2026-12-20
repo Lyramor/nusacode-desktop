@@ -8,8 +8,8 @@ import * as DateTime from "effect/DateTime";
  * with `input = { agent?, prompt }`. There is no separate sub-agent record, so everything
  * here is read back from those items.
  */
-export const SUBAGENT_TOOL_NAME = "task";
-export const DEFAULT_SUBAGENT_NAME = "explorer";
+const SUBAGENT_TOOL_NAME = "task";
+const DEFAULT_SUBAGENT_NAME = "explorer";
 /** Mirrors the engine's MAX_CONCURRENT gate; the engine does not report it. */
 export const SUBAGENT_MAX_CONCURRENT = 4;
 
@@ -53,9 +53,7 @@ function finiteNumber(value: unknown): number | undefined {
   return typeof value === "number" && Number.isFinite(value) ? value : undefined;
 }
 
-export function isSubagentTaskItem(
-  item: ThreadStructureVisibleTurnItem["item"],
-): item is DynamicToolItem {
+function isSubagentTaskItem(item: ThreadStructureVisibleTurnItem["item"]): item is DynamicToolItem {
   return item.type === "dynamic_tool" && item.toolName === SUBAGENT_TOOL_NAME;
 }
 

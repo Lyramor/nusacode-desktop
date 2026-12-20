@@ -4,7 +4,7 @@ import { cn } from "~/lib/utils";
 import { useFormattingLocale } from "~/i18n/I18nProvider";
 import type { SubagentStatus } from "./subagentTasks";
 
-export function useSubagentStatusLabel(): (status: SubagentStatus) => string {
+function useSubagentStatusLabel(): (status: SubagentStatus) => string {
   const gt = useGT();
   const labels: Record<SubagentStatus, string> = {
     running: gt({ context: "sub-agent status" })`Running`,
