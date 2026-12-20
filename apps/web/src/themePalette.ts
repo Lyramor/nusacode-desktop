@@ -463,10 +463,11 @@ function legacyThemeMode(theme: ThemePreference): ThemeAppearance | null {
   return theme === LEGACY_T3_CHAT_DARK_THEME_ID ? "dark" : null;
 }
 
-// index.css paints the light bubble a step darker than the shared palette mobile uses.
+// index.css paints the standard NusaGate palette with the shared values; keep any web-only
+// difference here so contrast solves measure what is actually on screen.
 const STANDARD_WEB_PAINTED_COLORS: Record<ThemeAppearance, Partial<ThemeColors>> = {
-  light: { messageSurface: "#ebebed" },
-  dark: { canvas: "#000000", messageSurface: "#1e1e1e" },
+  light: {},
+  dark: {},
 };
 
 /** The standard theme as index.css paints it, for solves that measure the page. */

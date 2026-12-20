@@ -7,7 +7,6 @@ import {
   invalidateCustomThemes,
   isKnownThemePreference,
   resolveThemeAppearance,
-  T3_CHAT_THEME,
   EMBER_THEME,
   GROVE_THEME,
   IRIS_THEME,
@@ -200,7 +199,7 @@ describe("index.html boot script", () => {
   });
 
   it("keeps every built-in boot splash in sync with the real palettes", () => {
-    for (const theme of [T3_CHAT_THEME, GROVE_THEME, OCEAN_THEME, EMBER_THEME, IRIS_THEME]) {
+    for (const theme of [GROVE_THEME, OCEAN_THEME, EMBER_THEME, IRIS_THEME]) {
       expect(theme.appearance).toBe("light");
       for (const mode of ["light", "dark"] as const) {
         const colors = getThemeColorsForMode(theme, mode);
@@ -220,6 +219,17 @@ describe("index.html boot script", () => {
         expect(boot.backgroundColor).toBe(colors!.chrome);
         expect(boot.metaContent).toBe(colors!.chrome);
       }
+    }
+  });
+
+  it("drops a saved T3 Chat theme back to the standard NusaGate palette", () => {
+    for (const storedTheme of ["t3-chat", "t3-chat-dark"]) {
+      const boot = runBootScript({
+        storage: { [THEME_STORAGE_KEY]: storedTheme },
+        prefersDark: false,
+      });
+      expect(boot.themeId).toBeUndefined();
+      expect(isKnownThemePreference(storedTheme)).toBe(false);
     }
   });
 });

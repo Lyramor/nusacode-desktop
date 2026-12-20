@@ -186,9 +186,29 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
    default stacks are mirrored in `appearanceFonts.ts`. */
 @theme {
   --font-sans:
-    -apple-system, BlinkMacSystemFont, "Inter Variable", "Segoe UI", system-ui, sans-serif;
+    "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --font-mono:
-    ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+    "JetBrains Mono", ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono",
+    monospace;
+}
+
+/* Self-hosted so the Studio look does not depend on what the OS has installed. Both are
+   variable fonts cut down to the weights the design uses (sans 400-700, mono 400-500) and
+   to Latin, Latin Extended and common symbols. OFL texts sit next to the files. */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./assets/fonts/plus-jakarta-sans-latin-wght.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("./assets/fonts/jetbrains-mono-latin-wght.woff2") format("woff2");
 }
 
 @theme inline {
@@ -309,6 +329,32 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   --color-sidebar-row-active: var(--contrast-sidebar-row-active);
   --color-sidebar-row-selected: var(--contrast-sidebar-row-selected);
   --color-sidebar-border: var(--contrast-sidebar-border);
+  /* Studio roles (see the palette notes above the root tokens). */
+  --color-surface-1: var(--card);
+  --color-surface-2: var(--surface-2);
+  --color-tone-1: var(--tone-1);
+  --color-tone-2: var(--tone-2);
+  --color-fg-1: var(--contrast-foreground);
+  --color-fg-2: var(--fg-2);
+  --color-fg-3: var(--fg-3);
+  --color-border-light: var(--border-light);
+  --color-border-strong: var(--border-strong);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-tint: var(--primary-tint);
+  --color-primary-tint-foreground: var(--primary-tint-foreground);
+  --color-primary-text: var(--primary-text);
+  --color-code-bg: var(--code-bg);
+  --color-code-bar: var(--code-bar);
+  --color-code-line: var(--code-line);
+  --color-code-plain: var(--code-plain);
+  --color-code-key: var(--code-key);
+  --color-code-str: var(--code-str);
+  --color-code-num: var(--code-num);
+  --color-code-dim: var(--code-dim);
+  /* One radius system: controls 8, chips 6, cards, popovers and dialogs 12. */
+  --radius-control: var(--radius);
+  --radius-chip: calc(var(--radius) - 2px);
+  --radius-card: calc(var(--radius) + 4px);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -1241,47 +1287,94 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   animation-duration: 0s !important;
 }
 
+/* NusaGate "Studio" palette, the app's default look (no theme picked). The raw --studio-*
+   values mirror PALETTE.md and the design's FigCraft variables; components should not read
+   them directly. Use the semantic tokens below, which every built-in and custom theme
+   repaints. Studio name to app token:
+     bg/base bg-background, bg/muted bg-muted (sidebar: bg-sidebar), surface/1 bg-card or
+     bg-surface-1, surface/2 bg-surface-2, tone/1 bg-tone-1, tone/2 bg-tone-2,
+     fg/1 text-foreground, fg/2 text-fg-2 (or text-muted-foreground), fg/3 text-fg-3,
+     border/base border-border, border/light border-border-light, border/strong
+     border-border-strong, accent/base bg-primary, accent/hover bg-primary-hover,
+     accent/ink text-primary-foreground, accent/tint bg-primary-tint, accent/fg
+     text-primary-tint-foreground, accent/text text-primary-text, danger/* error,
+     error-surface, error-foreground, warn/* warning, warning-surface, warning-foreground,
+     code/* bg-code-bg, bg-code-bar, border-code-line, text-code-plain and friends.
+   Careful: in this app "accent" means the quiet hover surface, not the brand colour. */
 :root {
   color-scheme: light;
+  --studio-bg: #f5f9f7;
+  --studio-bg-muted: #ecf3ef;
+  --studio-surface-1: #fdfefe;
+  --studio-surface-2: #f0f6f3;
+  --studio-tone-1: #ecf3ef;
+  --studio-tone-2: #e0ebe5;
+  --studio-fg-1: #0c241c;
+  --studio-fg-2: #465c53;
+  --studio-fg-3: #5e736a;
+  --studio-border: #dbe7e1;
+  --studio-border-light: #e6efea;
+  --studio-border-strong: #c0d4ca;
+  --studio-accent: #0a5a3d;
+  --studio-accent-hover: #084830;
+  --studio-accent-ink: #f3faf6;
+  --studio-accent-tint: #def0e7;
+  --studio-accent-fg: #084e34;
+  --studio-accent-text: #0c6e4a;
+  --studio-danger: #c82828;
+  --studio-danger-soft: #fde8e8;
+  --studio-danger-fg: #961c1c;
+  --studio-warn: #be6e0a;
+  --studio-warn-soft: #fff6e4;
+  --studio-warn-fg: #8c460c;
+  /* Code windows stay dark in both appearances; the syntax colours are shared. */
+  --code-bg: #081b15;
+  --code-bar: #0c241c;
+  --code-line: #1a362b;
+  --code-plain: #bad4c8;
+  --code-key: #6ee7af;
+  --code-str: #e8f3ee;
+  --code-num: #f0be78;
+  --code-dim: #769688;
+
   --radius: 0.5rem;
-  --background: var(--color-zinc-25);
+  --background: var(--studio-bg);
   --app-chrome-background: var(--background);
   --toolbar-background: var(--app-chrome-background);
   --toolbar-foreground: var(--foreground);
-  --toolbar-border: var(--border);
+  --toolbar-border: var(--border-light);
   --toolbar-control: var(--popover);
   --toolbar-control-foreground: var(--foreground);
   --toolbar-control-hover: var(--accent);
   --surface-raised: color-mix(in srgb, var(--card) 20%, transparent);
-  --foreground: var(--color-zinc-900);
-  --card: var(--color-white);
-  --card-foreground: var(--color-zinc-900);
-  --popover: var(--color-white);
-  --popover-foreground: var(--color-zinc-900);
-  --primary: #1a7a55;
-  --primary-foreground: var(--color-white);
-  --secondary: var(--color-zinc-50);
-  --secondary-foreground: var(--color-zinc-800);
-  --muted: var(--color-zinc-50);
-  --muted-foreground: var(--color-zinc-500);
-  --placeholder: var(--muted-foreground);
-  --secondary-label: var(--muted-foreground);
-  --icon-muted: var(--muted-foreground);
-  /* One step past the accent, so a user turn stands off the near-white canvas. */
-  --message-surface: color-mix(in srgb, var(--color-zinc-200) 55%, var(--color-zinc-100));
+  --foreground: var(--studio-fg-1);
+  --card: var(--studio-surface-1);
+  --card-foreground: var(--studio-fg-1);
+  --popover: var(--studio-surface-1);
+  --popover-foreground: var(--studio-fg-1);
+  --primary: var(--studio-accent);
+  --primary-foreground: var(--studio-accent-ink);
+  --secondary: var(--studio-tone-1);
+  --secondary-foreground: var(--studio-fg-1);
+  --muted: var(--studio-bg-muted);
+  --muted-foreground: var(--studio-fg-2);
+  --placeholder: var(--studio-fg-3);
+  --secondary-label: var(--studio-fg-3);
+  --icon-muted: var(--studio-fg-2);
+  --message-surface: var(--studio-tone-1);
   --message-foreground: var(--foreground);
   --message-action: var(--primary);
   --message-action-foreground: var(--primary-foreground);
-  --message-action-hover: color-mix(in srgb, var(--primary) 90%, var(--background));
-  --accent: var(--color-zinc-100);
-  --accent-foreground: var(--color-zinc-900);
-  --error: var(--color-red-500);
-  --error-foreground: var(--color-red-700);
+  --message-action-hover: var(--studio-accent-hover);
+  --accent: var(--studio-tone-1);
+  --accent-foreground: var(--studio-fg-1);
+  --error: var(--studio-danger);
+  --error-foreground: var(--studio-danger-fg);
   --tool-error-icon: var(--error);
-  --error-surface: color-mix(in srgb, var(--error) 8%, transparent);
+  --error-surface: var(--studio-danger-soft);
   --destructive: var(--error);
-  --border: var(--color-zinc-200);
-  --input: var(--color-zinc-300);
+  --border: var(--studio-border);
+  --input: var(--studio-border-strong);
   --ring: var(--primary);
   --destructive-foreground: var(--error-foreground);
   --info: var(--color-blue-500);
@@ -1295,122 +1388,109 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   --guest-surface: color-mix(in srgb, var(--guest) 14%, var(--message-surface));
   --success: var(--color-emerald-500);
   --success-foreground: var(--color-emerald-700);
-  --warning: var(--color-amber-500);
-  --warning-foreground: var(--color-amber-700);
-  --warning-surface: color-mix(in srgb, var(--warning) 8%, transparent);
+  --warning: var(--studio-warn);
+  --warning-foreground: var(--studio-warn-fg);
+  --warning-surface: var(--studio-warn-soft);
   --update: var(--primary);
-  --update-foreground: var(--primary);
-  /* Keep every sidebar primitive on the same light surface hierarchy, including
-     portaled mobile sheets and settings navigation outside the app sidebar. */
-  --sidebar: var(--color-zinc-50);
+  --update-foreground: var(--studio-accent-text);
+  /* Keep every sidebar primitive on the same surface hierarchy, including portaled mobile
+     sheets and settings navigation outside the app sidebar. */
+  --sidebar: var(--studio-bg-muted);
   --sidebar-foreground: var(--foreground);
   --sidebar-muted-foreground: var(--muted-foreground);
-  --sidebar-control-surface: var(--color-zinc-100);
-  --sidebar-row-hover: var(--color-zinc-25);
-  --sidebar-row-active: var(--color-white);
-  --sidebar-row-selected: var(--color-white);
-  --sidebar-border: var(--border);
+  --sidebar-control-surface: var(--studio-surface-1);
+  --sidebar-row-hover: var(--studio-surface-2);
+  --sidebar-row-active: var(--studio-surface-1);
+  --sidebar-row-selected: var(--studio-surface-1);
+  --sidebar-border: var(--studio-border-light);
   --sidebar-stage-fade: var(--sidebar);
-  --code-background: color-mix(in srgb, var(--card) 90%, var(--background));
+  --code-background: var(--studio-surface-2);
   --code-foreground: var(--foreground);
   --terminal-background: var(--background);
   --terminal-foreground: var(--foreground);
-  --terminal-cursor: rgb(38 56 78);
-  --terminal-selection-background: rgb(37 63 99 / 20%);
+  --terminal-cursor: var(--studio-accent);
+  --terminal-selection-background: color-mix(in srgb, var(--studio-accent) 20%, transparent);
+  /* Studio roles the older token set has no name for. Themes repaint them below. */
+  --surface-2: var(--studio-surface-2);
+  --tone-1: var(--studio-tone-1);
+  --tone-2: var(--studio-tone-2);
+  --fg-2: var(--studio-fg-2);
+  --fg-3: var(--studio-fg-3);
+  --border-light: var(--studio-border-light);
+  --border-strong: var(--studio-border-strong);
+  --primary-hover: var(--message-action-hover);
+  --primary-tint: var(--studio-accent-tint);
+  --primary-tint-foreground: var(--studio-accent-fg);
+  --primary-text: var(--studio-accent-text);
 
   @variant dark {
     color-scheme: dark;
-    /* The canvas is true black, matching the sidebar. Raised surfaces keep the tone they had
-       over neutral-950, so cards, popovers, and the composer still lift. Borders and hover
-       states provide separation without milky gray fills. */
-    --background: #000;
-    --surface-raised: color-mix(in srgb, var(--color-neutral-950) 97%, var(--color-white));
-    --foreground: var(--color-neutral-100);
-    --card: color-mix(in srgb, var(--color-neutral-950) 97%, var(--color-white));
-    --card-foreground: var(--color-neutral-100);
-    --popover: color-mix(in srgb, var(--color-neutral-950) 97%, var(--color-white));
-    --popover-foreground: var(--color-neutral-100);
-    --primary: #4ed899;
-    --primary-foreground: #04140d;
-    --secondary: --alpha(var(--color-white) / 3%);
-    --secondary-foreground: var(--color-neutral-100);
-    --muted: --alpha(var(--color-white) / 3%);
-    --muted-foreground: var(--color-neutral-400);
-    --accent: --alpha(var(--color-white) / 4%);
-    --accent-foreground: var(--color-neutral-100);
-    /* A user turn sits above the composer tone, level with the selected sidebar row. */
-    --message-surface: color-mix(in srgb, var(--color-neutral-950) 92%, var(--color-white));
-    --error: color-mix(in srgb, var(--color-red-500) 90%, var(--color-white));
-    --error-foreground: var(--color-red-400);
-    --tool-error-icon: #fca5a5;
-    --error-surface: color-mix(in srgb, var(--error) 16%, transparent);
-    --border: --alpha(var(--color-white) / 8%);
-    --input: --alpha(var(--color-white) / 11%);
+    --studio-bg: #061510;
+    --studio-bg-muted: #081b15;
+    --studio-surface-1: #0b211a;
+    --studio-surface-2: #102b22;
+    /* PALETTE.md has #0b211a here, which made chips vanish on surface/1. */
+    --studio-tone-1: #102b22;
+    --studio-tone-2: #122e24;
+    --studio-fg-1: #e6f2ec;
+    --studio-fg-2: #a2bcb0;
+    --studio-fg-3: #7c9a8d;
+    --studio-border: #193429;
+    --studio-border-light: #132b22;
+    --studio-border-strong: #284b3c;
+    --studio-accent: #4ed899;
+    --studio-accent-hover: #7ce6b6;
+    --studio-accent-ink: #031e13;
+    --studio-accent-tint: #0f3a2a;
+    --studio-accent-fg: #8eecc0;
+    --studio-accent-text: #5cdea2;
+    --studio-danger: #f87171;
+    --studio-danger-soft: #3a1212;
+    --studio-danger-fg: #fca5a5;
+    --studio-warn: #fbbf24;
+    --studio-warn-soft: #3a280a;
+    --studio-warn-fg: #fcd34d;
+    --code-bg: #04100c;
+    --code-bar: #091c15;
+    --code-line: #163026;
+
     --info-foreground: var(--color-blue-400);
     --read-aloud-block: color-mix(in srgb, var(--info) 22%, transparent);
     --read-aloud-word: color-mix(in srgb, var(--info) 55%, transparent);
     --guest-foreground: var(--color-fuchsia-300);
     --success-foreground: var(--color-emerald-400);
-    --warning-foreground: var(--color-amber-400);
-    --warning-surface: color-mix(in srgb, var(--warning) 16%, transparent);
-    --update-foreground: var(--primary);
-    --sidebar: var(--card);
-    --sidebar-control-surface: var(--muted);
-    --sidebar-row-hover: var(--accent);
-    --sidebar-row-active: var(--accent);
-    --sidebar-row-selected: var(--muted);
-    --sidebar-stage-fade: var(--card);
-    --terminal-cursor: rgb(180 203 255);
-    --terminal-selection-background: rgb(180 203 255 / 25%);
+    --sidebar-row-hover: var(--studio-surface-1);
+    --code-background: var(--code-bg);
+    --terminal-selection-background: color-mix(in srgb, var(--studio-accent) 25%, transparent);
   }
 }
 
-/* Keep both sidebar implementations (default and legacy) on the same quiet
-   zinc hierarchy: zinc-50 navigation, zinc-25 hover, and white selected/raised
-   surfaces. */
+/* Both sidebar implementations (default and legacy) read the same Studio hierarchy:
+   bg/muted navigation, surface/2 hover, surface/1 for the selected row. */
 [data-app-sidebar] {
-  --background: var(--color-zinc-25);
-  --foreground: var(--color-zinc-900);
-  --card: var(--color-white);
-  --card-foreground: var(--color-zinc-900);
-  --accent: var(--color-zinc-100);
-  --accent-foreground: var(--color-zinc-900);
-  --muted: var(--color-zinc-50);
-  --muted-foreground: var(--color-zinc-500);
-  --border: var(--color-zinc-200);
-  --input: var(--color-zinc-300);
-  --sidebar: var(--color-zinc-50);
-  --sidebar-foreground: var(--color-zinc-900);
-  --sidebar-muted-foreground: var(--color-zinc-500);
-  --sidebar-control-surface: var(--color-zinc-100);
-  --sidebar-row-hover: var(--color-zinc-25);
-  --sidebar-row-active: var(--color-white);
-  --sidebar-row-selected: var(--color-white);
-  --sidebar-border: var(--color-zinc-200);
+  --background: var(--studio-bg);
+  --foreground: var(--studio-fg-1);
+  --card: var(--studio-surface-1);
+  --card-foreground: var(--studio-fg-1);
+  --accent: var(--studio-tone-1);
+  --accent-foreground: var(--studio-fg-1);
+  --muted: var(--studio-bg-muted);
+  --muted-foreground: var(--studio-fg-2);
+  --border: var(--studio-border);
+  --input: var(--studio-border-strong);
+  --sidebar: var(--studio-bg-muted);
+  --sidebar-foreground: var(--studio-fg-1);
+  --sidebar-muted-foreground: var(--studio-fg-2);
+  --sidebar-control-surface: var(--studio-surface-1);
+  --sidebar-row-hover: var(--studio-surface-2);
+  --sidebar-row-active: var(--studio-surface-1);
+  --sidebar-row-selected: var(--studio-surface-1);
+  --sidebar-border: var(--studio-border-light);
   --sidebar-stage-fade: var(--sidebar);
+  --secondary-label: var(--studio-fg-3);
 
   @variant dark {
-    --background: #000;
-    --foreground: #f1f3f7;
-    --card: #000;
-    --card-foreground: var(--foreground);
-    --accent: #191a1d;
-    --accent-foreground: #f7f9ff;
-    --muted: #0a0a0a;
-    --muted-foreground: #a3a3a3;
-    --border: rgb(255 255 255 / 8%);
-    --input: rgb(255 255 255 / 18%);
-    --sidebar: var(--card);
-    --sidebar-foreground: var(--foreground);
-    --sidebar-muted-foreground: var(--muted-foreground);
-    --sidebar-control-surface: var(--muted);
-    --sidebar-row-hover: color-mix(in srgb, var(--contrast-foreground) 8%, transparent);
-    --sidebar-row-active: color-mix(in srgb, var(--contrast-foreground) 11%, transparent);
-    --sidebar-row-selected: color-mix(in srgb, var(--contrast-foreground) 7%, transparent);
-    --sidebar-border: var(--border);
-    --sidebar-stage-fade: var(--card);
-    /* Row metadata sits a step below read titles (75% white). */
-    --secondary-label: #8f8f8f;
+    --sidebar-row-hover: var(--studio-surface-1);
   }
 }
 
@@ -1523,6 +1603,18 @@ html[data-theme-id]:not([data-theme-id=""]) {
   --terminal-foreground: var(--app-theme-terminal-foreground);
   --terminal-cursor: var(--app-theme-terminal-cursor);
   --terminal-selection-background: var(--app-theme-terminal-selection-background);
+  /* Theme files predate the Studio roles, so derive them from the closest app roles. */
+  --surface-2: var(--app-theme-surface-raised);
+  --tone-1: var(--app-theme-secondary);
+  --tone-2: color-mix(in oklab, var(--app-theme-secondary), var(--app-theme-text) 6%);
+  --fg-2: var(--app-theme-text-muted);
+  --fg-3: var(--app-theme-placeholder);
+  --border-light: color-mix(in oklab, var(--app-theme-border) 60%, var(--app-theme-canvas));
+  --border-strong: var(--app-theme-input);
+  --primary-hover: var(--app-theme-message-action-hover);
+  --primary-tint: var(--app-theme-update-surface);
+  --primary-tint-foreground: var(--app-theme-update-foreground);
+  --primary-text: var(--app-theme-update-foreground);
 }
 
 /* Theme-token dependency probes are restored synchronously, before paint. Keep
@@ -1941,7 +2033,8 @@ body {
    card) must opt in via the surface-grain utility, or they lose the
    grain's subtle brightening and stand out against the body. */
 :root {
-  --surface-grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  /* Studio grounds are flat, so the grain is off unless a theme turns it back on. */
+  --surface-grain: none;
   --surface-grain-size: 256px 256px;
 }
 
