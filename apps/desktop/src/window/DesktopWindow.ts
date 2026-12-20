@@ -183,8 +183,10 @@ function getIconOption(
   });
 }
 
+// The NusaGate Studio grounds, so the window does not flash pure black or white before the
+// page paints.
 function getInitialWindowBackgroundColor(shouldUseDarkColors: boolean): string {
-  return shouldUseDarkColors ? "#000000" : "#ffffff";
+  return shouldUseDarkColors ? "#061510" : "#f5f9f7";
 }
 
 type DisplayBounds = Pick<Electron.Rectangle, "x" | "y" | "width" | "height">;
