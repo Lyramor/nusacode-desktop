@@ -61,7 +61,7 @@ export function OnboardingShell({
   return (
     <main
       {...workspaceAreaProps("home", 1, gt`Welcome`)}
-      className="relative flex h-dvh min-h-0 overflow-hidden bg-background text-foreground"
+      className="relative flex h-dvh min-h-0 w-full flex-1 overflow-hidden bg-background text-foreground"
     >
       {/* The window moves only where CSS opts in; the strip sits under the traffic lights. */}
       {isElectron ? (

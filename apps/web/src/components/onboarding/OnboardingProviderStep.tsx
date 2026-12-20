@@ -181,7 +181,8 @@ function NusaGateCard({
     setKeyOpen(false);
   };
 
-  const account = provider?.auth.email ?? provider?.auth.label;
+  // The auth label is the provider name ("NusaGate"), so only an email reads as an account.
+  const account = provider?.auth.email;
   let body: ReactNode;
   if (view === "signedIn") {
     body = (
