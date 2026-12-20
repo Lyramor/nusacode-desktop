@@ -1,42 +1,52 @@
 import { useAtomValue } from "@effect/atom-react";
-import { BUNDLED_AGENT_INSTANCE_ID } from "@t3tools/contracts";
+import { BUNDLED_AGENT_INSTANCE_ID, type NusaGatePass } from "@t3tools/contracts";
 import { useNavigate } from "@tanstack/react-router";
 import { T, useGT } from "gt-react";
 import { SettingsIcon, WalletIcon } from "lucide-react";
 import { memo } from "react";
 
+import { type NusaGateAccountStatus, useNusaGateAccount } from "~/hooks/useNusaGateAccount";
 import { useFormattingLocale } from "~/i18n/I18nProvider";
+import { formatAccountDate, formatIdr } from "~/lib/nusaGateAccountFormat";
+import { type NusaGateBalanceSnapshot, NUSAGATE_TOP_UP_URL } from "~/lib/nusaGateBalance";
 import { formatProviderCost } from "~/lib/providerCost";
-import { NUSAGATE_TOP_UP_URL, useNusaGateBalance } from "~/lib/nusaGateBalance";
+import { usePrimaryEnvironmentId } from "~/state/environments";
 import { hasMcpFailuresAtom } from "~/state/presentation";
 import { primaryServerProvidersIgnoringCheckedAtAtom } from "~/state/server";
-import { Button } from "../ui/button";
+import { Badge } from "../ui/badge";
+import { Button, InlineButton } from "../ui/button";
 import { Separator } from "../ui/separator";
 import { SidebarMenuButton, useSidebarMobile } from "../ui/sidebar";
+import { Skeleton } from "../ui/skeleton";
 
 /**
- * The bottom card of the sidebar: the NusaGate balance with a way to top it up, then the
- * signed-in account and Settings. The plan and its renewal date stay out until NusaGate reports
- * them; the balance is the one the agent last sent with a usage update.
+ * The bottom card of the sidebar: the NusaGate balance with a way to top it up, the Pass when
+ * the account has one, then the signed-in account and Settings. NusaGate names no plan, so the
+ * card calls the Pass what it is.
  */
 export const SidebarAccountCard = memo(function SidebarAccountCard() {
   const gt = useGT();
-  const locale = useFormattingLocale();
   const navigate = useNavigate();
   const { isMobile, setOpenMobile } = useSidebarMobile();
-  const latest = useNusaGateBalance();
+  const account = useNusaGateAccount(usePrimaryEnvironmentId());
   const providers = useAtomValue(primaryServerProvidersIgnoringCheckedAtAtom);
   const hasMcpFailures = useAtomValue(hasMcpFailuresAtom);
-  const account = providers.find((provider) => provider.instanceId === BUNDLED_AGENT_INSTANCE_ID);
-  const email = account?.auth.status === "authenticated" ? account.auth.email?.trim() : undefined;
-  const balance =
-    latest === null
-      ? null
-      : formatProviderCost({ amount: latest.amount, currency: latest.currency }, locale);
+  const agent = providers.find((provider) => provider.instanceId === BUNDLED_AGENT_INSTANCE_ID);
+  const email = agent?.auth.status === "authenticated" ? agent.auth.email?.trim() : undefined;
 
-  const openSettings = () => {
+  const closeOnMobile = () => {
     if (isMobile) setOpenMobile(false);
+  };
+  const openSettings = () => {
+    closeOnMobile();
     void navigate({ to: "/settings" });
+  };
+  const openSignIn = () => {
+    closeOnMobile();
+    void navigate({
+      to: "/settings/providers",
+      search: { instanceId: BUNDLED_AGENT_INSTANCE_ID },
+    });
   };
 
   return (
@@ -45,33 +55,12 @@ export const SidebarAccountCard = memo(function SidebarAccountCard() {
       data-testid="sidebar-account-card"
       className="flex flex-col gap-2.5 rounded-xl border border-border bg-card p-3 text-card-foreground"
     >
-      <div className="flex items-start gap-2">
-        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className="text-xs font-medium text-muted-foreground">
-            <T>NusaGate balance</T>
-          </span>
-          {balance === null ? (
-            <span className="text-xs text-muted-foreground">
-              <T>Shows after your first prompt</T>
-            </span>
-          ) : (
-            <span
-              data-testid="sidebar-balance"
-              className="truncate text-lg font-semibold tabular-nums text-foreground"
-            >
-              {balance}
-            </span>
-          )}
-        </div>
-        <Button
-          size="xs"
-          variant="outline"
-          render={<a href={NUSAGATE_TOP_UP_URL} target="_blank" rel="noreferrer noopener" />}
-        >
-          <WalletIcon aria-hidden />
-          <T>Top up</T>
-        </Button>
-      </div>
+      <SidebarBalance
+        status={account.status}
+        balance={account.balance}
+        pass={account.pass}
+        onSignIn={openSignIn}
+      />
       <Separator />
       <SidebarMenuButton onClick={openSettings} aria-label={gt`Settings`}>
         {email ? (
@@ -102,3 +91,74 @@ export const SidebarAccountCard = memo(function SidebarAccountCard() {
     </section>
   );
 });
+
+/** The balance half of the card, driven by props so every state can be shown and tested. */
+export function SidebarBalance({
+  status,
+  balance,
+  pass,
+  onSignIn,
+}: {
+  readonly status: NusaGateAccountStatus;
+  readonly balance: NusaGateBalanceSnapshot | null;
+  readonly pass: NusaGatePass | null;
+  readonly onSignIn: () => void;
+}) {
+  const gt = useGT();
+  const locale = useFormattingLocale();
+  const signedOut = status === "no-key" || status === "rejected";
+  return (
+    <div className="flex flex-col gap-2.5">
+      <div className="flex items-start gap-2">
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <span className="text-xs font-medium text-muted-foreground">
+            <T>NusaGate balance</T>
+          </span>
+          {balance !== null ? (
+            <span
+              data-testid="sidebar-balance"
+              className="truncate text-lg font-semibold tabular-nums text-foreground"
+            >
+              {formatProviderCost(balance, locale)}
+            </span>
+          ) : signedOut ? (
+            <span className="text-xs text-muted-foreground">
+              {status === "rejected" ? (
+                <T>NusaGate refused your key.</T>
+              ) : (
+                <T>Not signed in yet.</T>
+              )}{" "}
+              <InlineButton onClick={onSignIn}>
+                <T>Sign in</T>
+              </InlineButton>
+            </span>
+          ) : status === "loading" ? (
+            <Skeleton aria-label={gt`Loading your balance`} className="mt-1 h-5 w-24" />
+          ) : (
+            <span className="text-xs text-muted-foreground">
+              <T>Could not load your balance</T>
+            </span>
+          )}
+        </div>
+        <Button
+          size="xs"
+          variant="outline"
+          render={<a href={NUSAGATE_TOP_UP_URL} target="_blank" rel="noreferrer noopener" />}
+        >
+          <WalletIcon aria-hidden />
+          <T>Top up</T>
+        </Button>
+      </div>
+      {pass !== null ? (
+        <div className="flex min-w-0 items-center gap-2">
+          <Badge variant="accent" size="pill">
+            {gt({ context: "NusaGate Pass, a monthly quota" })`Pass`}
+          </Badge>
+          <span className="min-w-0 truncate text-xs text-muted-foreground">
+            {gt`${{ amount: formatIdr(pass.remainingIdr, locale) }} left, until ${{ date: formatAccountDate(pass.endsAt, locale) }}`}
+          </span>
+        </div>
+      ) : null}
+    </div>
+  );
+}

@@ -1,4 +1,8 @@
-import type { OrchestrationV2ProviderThread, ProviderCost } from "@t3tools/contracts";
+import type {
+  NusaGateBalanceReading,
+  OrchestrationV2ProviderThread,
+  ProviderCost,
+} from "@t3tools/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Schema from "effect/Schema";
 import { useEffect } from "react";
@@ -14,9 +18,9 @@ export const NUSAGATE_TOP_UP_URL = "https://nusagate.com/dashboard/wallet";
 export const NUSAGATE_DASHBOARD_URL = "https://nusagate.com/dashboard";
 
 /**
- * The NusaGate balance NusaCode last reported, and when. The engine only sends it inside a
- * thread's usage updates (`_meta.nusacode.balance`), so pages outside a thread, like Settings and
- * the sidebar, read the latest one seen here instead of asking NusaGate themselves.
+ * The NusaGate balance last seen, and when: from a thread's usage update
+ * (`_meta.nusacode.balance`) or from the server asking NusaGate. Kept so the sidebar shows a
+ * balance the moment the app opens, before the server answers.
  */
 const NusaGateBalanceSnapshot = Schema.Struct({
   amount: Schema.Number,
@@ -42,7 +46,24 @@ export function nextNusaGateBalance(
   return { amount: balance.amount, currency: balance.currency, observedAt };
 }
 
-function rememberNusaGateBalance(balance: ProviderCost, observedAt: string): void {
+/**
+ * The balance to show: the newer of the one kept here and the one the server just read. Signed
+ * out or with a refused key there is none, whatever an older reading said.
+ */
+export function shownNusaGateBalance(
+  kept: NusaGateBalanceSnapshot | null,
+  reading: NusaGateBalanceReading | null,
+): NusaGateBalanceSnapshot | null {
+  if (reading === null || reading._tag === "unreachable") return kept;
+  if (reading._tag !== "ok") return null;
+  return nextNusaGateBalance(
+    kept,
+    { amount: reading.balanceIdr, currency: "IDR" },
+    reading.fetchedAt,
+  );
+}
+
+export function rememberNusaGateBalance(balance: ProviderCost, observedAt: string): void {
   const current = readLocalStorageValue(STORAGE_KEY, null, StoredBalance);
   const next = nextNusaGateBalance(current, balance, observedAt);
   if (next !== current) writeLocalStorageValue(STORAGE_KEY, next, null, StoredBalance);

@@ -15756,14 +15756,31 @@
   "e747678bca485d48": ["Salin versi ", ["version"]],
   "18040c4f55f3b533": "Versi",
   "fd1d2853467e6195": "Salin versi",
+  "4023b306bfdb6e37": "Memuat saldo kamu",
+  "e3fa35db79e1d79d": "NusaGate Pass",
+  "6be9f8b08b7b25c5": "Pass",
+  "0f9f25efe1c59236": ["Sisa ", ["left"], " dari ", ["total"]],
+  "59a5274d047fbcc3": ["Berlaku sampai ", ["date"]],
+  "f69c70b6b725b33b": [
+    ["count", "plural", { "one": [["count"], " permintaan"], "other": [["count"], " permintaan"] }]
+  ],
+  "efa84b7ec9c35eb4": ["Sejak ", ["date"], ", dari NusaCode di komputer ini"],
+  "3815e5892c9b2859": "Memuat pemakaian kamu",
   "2f2ea701220e5166": ["Diperbarui ", ["time"]],
   "112460bad0510af3": "Keluar dari NusaGate? Thread yang sedang berjalan akan berhenti. Riwayat thread tetap disimpan.",
   "cd825d6cb779c50f": "Gagal keluar. Coba lagi.",
   "29dd6c661562b5c5": "Hubungkan komputer ini untuk melihat akun NusaGate kamu.",
   "d77ab2e2ea88bfc1": "Saldo NusaGate",
-  "e23c12c3b050384a": "NusaCode melaporkan saldo kamu setelah prompt berikutnya.",
+  "c53b7a917c8ce69f": "NusaGate tidak bisa dihubungi, jadi ini saldo terakhir yang tercatat.",
+  "fe7eaf322b48ad50": "Masuk ke NusaGate untuk melihat saldo kamu.",
+  "abb01986e8b6f0ce": "NusaGate menolak key yang tersimpan. Masuk lagi untuk melihat saldo kamu.",
+  "6f0c79f702335a4e": "NusaGate tidak bisa dihubungi. Periksa koneksi kamu lalu coba lagi.",
   "6a99cc9f64fcd4e8": "Isi saldo",
   "8be1cb0243229ac3": "Buka dasbor NusaGate",
+  "ea6327707b176f88": "Pemakaian bulan ini",
+  "c5c79c75a9508fb6": "Belum ada pemakaian. Biaya tiap respons muncul di sini setelah NusaCode menjawab.",
+  "71e0fc1e0891f8c4": "Per hari, 7 hari terakhir",
+  "4e6284b5d2af1352": "Belum ada pemakaian bulan ini.",
   "3d24970273bd8c2c": [
     "Diperbarui ",
     {
@@ -19990,6 +20007,19 @@
   ],
   "14c0cbf099871015": "Dalam",
   "449d7c48b8113f6a": "Hari ini",
+  "1de9032a5496f9c2": "7 hari terakhir",
+  "ce9fc6f6047d41ab": "Bulan ini",
+  "dd6fd231c65d2764": "Per model, bulan ini",
+  "1e6a4b6f41c967b6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " respons tidak punya harga, jadi biayanya tidak dihitung."],
+        "other": [["count"], " respons tidak punya harga, jadi biayanya tidak dihitung."]
+      }
+    ]
+  ],
   "e5ff1b8fe8ba62ee": "Pilihan di setiap menu tunda, diurutkan dari yang paling cepat. Nama hari berarti hari itu yang terdekat setelah hari ini.",
   "afdaed9cb0f89a4b": "Reset opsi tunda ke default",
   "66a753ad66627601": "Sudah lewat untuk hari ini",
@@ -21684,10 +21714,11 @@
   "9648647691fbd9e4": "Ganti shortcut",
   "5d79960ab601b701": "Pilih shortcut",
   "37b3adb5c0ca481b": "Akun NusaGate",
-  "d77ab2e2ea88bfc1": "Saldo NusaGate",
-  "36457f35c7b6e607": "Muncul setelah prompt pertamamu",
-  "6a99cc9f64fcd4e8": "Isi saldo",
+  "f65e5594c4ed8725": ["Sisa ", ["amount"], ", sampai ", ["date"]],
   "8a135e63b19b5636": "Pengaturan",
+  "1b4472584dde0305": "NusaGate menolak key kamu.",
+  "13a5a2ba1b4df9a9": "Belum masuk.",
+  "b97e910da85a0d48": "Saldo belum bisa dimuat",
   "1d012989125add7e": "Beranda NusaCode",
   "aba2fe3ecdb4e1ed": [
     [
