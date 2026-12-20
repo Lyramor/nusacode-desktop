@@ -23141,8 +23141,11 @@
   "a294d1740aa48375": "Naciśnij skrót…",
   "9648647691fbd9e4": "Zmień skrót",
   "5d79960ab601b701": "Wybierz skrót",
-  "2fbd421139ce3c29": "Wstecz",
-  "c4828c33d09ed09c": "Do przodu",
+  "37b3adb5c0ca481b": "NusaGate account",
+  "d77ab2e2ea88bfc1": "NusaGate balance",
+  "36457f35c7b6e607": "Shows after your first prompt",
+  "6a99cc9f64fcd4e8": "Top up",
+  "8a135e63b19b5636": "Settings",
   "1d012989125add7e": "Strona główna NusaCode",
   "aba2fe3ecdb4e1ed": [
     [
@@ -23274,8 +23277,10 @@
   "ec7b0cdfbad3781b": "Ostatnie wyszukiwania",
   "864ca44018ff0359": "Wyczyść historię wyszukiwania",
   "fb3e47fd490abb12": "Wyczyść wyszukiwanie wątków",
+  "bafadaaecbd66923": "Projects",
   "dc86c8aff6df73a3": ["Nowy wątek w bieżącym projekcie: Shift+klik (", ["shortcut"], ")"],
   "632c589328065f7f": "Nowy wątek w bieżącym projekcie: Shift+klik",
+  "e11f091011961317": "Search threads",
   "0470729a34dd357e": [
     "Zajmuje ",
     ["usage"],

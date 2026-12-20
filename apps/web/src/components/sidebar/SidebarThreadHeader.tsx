@@ -1,5 +1,5 @@
 import { useGT } from "gt-react";
-import { SearchIcon, SquarePenIcon, XIcon } from "lucide-react";
+import { PlusIcon, SearchIcon, XIcon } from "lucide-react";
 import {
   type ComponentProps,
   type KeyboardEvent as ReactKeyboardEvent,
@@ -61,8 +61,38 @@ export function SidebarThreadHeader({
     : gt`New thread`;
 
   return (
-    <div className="isolate flex items-center gap-1">
-      <div className="flex h-8 min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-1.5 text-sm font-medium text-sidebar-muted-foreground hover:bg-sidebar-row-hover hover:text-sidebar-foreground focus-within:bg-sidebar-row-hover focus-within:text-sidebar-foreground focus-within:ring-1 focus-within:ring-inset focus-within:ring-ring/70">
+    <div className="isolate flex flex-col gap-2">
+      <SharedTooltipTrigger
+        render={
+          <Button
+            className="w-full justify-start"
+            disabled={newThreadDisabled}
+            onClick={onNewThread}
+            aria-label={gt`New thread`}
+          />
+        }
+        label={
+          showNewThreadInProjectHint ? (
+            <span className="flex flex-col gap-0.5">
+              <span>{newThreadLabel}</span>
+              <span className="text-muted-foreground">
+                {newThreadInProjectShortcutLabel
+                  ? gt`New thread in current project: Shift+click (${{ shortcut: newThreadInProjectShortcutLabel }})`
+                  : gt`New thread in current project: Shift+click`}
+              </span>
+            </span>
+          ) : (
+            newThreadLabel
+          )
+        }
+      >
+        <PlusIcon aria-hidden />
+        <span className="min-w-0 flex-1 truncate text-left">{gt`New thread`}</span>
+        {newThreadShortcutLabel ? (
+          <kbd className="font-sans text-xs font-medium opacity-80">{newThreadShortcutLabel}</kbd>
+        ) : null}
+      </SharedTooltipTrigger>
+      <div className="flex h-8 min-w-0 items-center gap-2 rounded-lg border border-border bg-card px-2.5 text-sm text-sidebar-muted-foreground focus-within:border-ring/70">
         <SearchIcon className="size-4 shrink-0 text-(--sidebar-icon-color)" />
         <SidebarInput
           ref={searchInputRef}
@@ -73,7 +103,7 @@ export function SidebarThreadHeader({
           onChange={(event) => onSearchQueryChange(event.currentTarget.value)}
           onFocus={onSearchFocus}
           onKeyDown={onSearchKeyDown}
-          placeholder={gt({ context: "search field placeholder" })`Search`}
+          placeholder={gt({ context: "search field placeholder" })`Search threads`}
           aria-label={gt`Search threads`}
           role="combobox"
           aria-autocomplete="list"
@@ -102,30 +132,14 @@ export function SidebarThreadHeader({
           </Button>
         ) : null}
       </div>
-      <div className="flex shrink-0 items-center">
-        {hasProjects ? projectScope : null}
-        <SidebarHeaderIconButton
-          label={gt`New thread`}
-          tooltip={
-            showNewThreadInProjectHint ? (
-              <span className="flex flex-col gap-0.5">
-                <span>{newThreadLabel}</span>
-                <span className="text-muted-foreground">
-                  {newThreadInProjectShortcutLabel
-                    ? gt`New thread in current project: Shift+click (${{ shortcut: newThreadInProjectShortcutLabel }})`
-                    : gt`New thread in current project: Shift+click`}
-                </span>
-              </span>
-            ) : (
-              newThreadLabel
-            )
-          }
-          disabled={newThreadDisabled}
-          onClick={onNewThread}
-        >
-          <SquarePenIcon />
-        </SidebarHeaderIconButton>
-      </div>
+      {hasProjects && !isSearching ? (
+        <div className="mt-3 flex h-6 items-center justify-between gap-2 px-2">
+          <span className="text-xs font-medium text-sidebar-muted-foreground">
+            {gt({ context: "sidebar section label" })`Projects`}
+          </span>
+          {projectScope}
+        </div>
+      ) : null}
     </div>
   );
 }

@@ -20161,8 +20161,11 @@
   "a294d1740aa48375": "按下快捷键…",
   "9648647691fbd9e4": "更改快捷键",
   "5d79960ab601b701": "选择快捷键",
-  "2fbd421139ce3c29": "后退",
-  "c4828c33d09ed09c": "前进",
+  "37b3adb5c0ca481b": "NusaGate account",
+  "d77ab2e2ea88bfc1": "NusaGate balance",
+  "36457f35c7b6e607": "Shows after your first prompt",
+  "6a99cc9f64fcd4e8": "Top up",
+  "8a135e63b19b5636": "Settings",
   "1d012989125add7e": "NusaCode 首页",
   "aba2fe3ecdb4e1ed": [
     [
@@ -20238,8 +20241,10 @@
   "ec7b0cdfbad3781b": "最近搜索",
   "864ca44018ff0359": "清除搜索记录",
   "fb3e47fd490abb12": "清除会话搜索",
+  "bafadaaecbd66923": "Projects",
   "dc86c8aff6df73a3": ["在当前项目中新建会话：Shift+点击（", ["shortcut"], "）"],
   "632c589328065f7f": "在当前项目中新建会话：Shift+单击",
+  "e11f091011961317": "Search threads",
   "0470729a34dd357e": [
     "这台机器内存不足，此智能体占用了 ",
     ["usage"],

@@ -20517,8 +20517,11 @@
   "a294d1740aa48375": "단축키 누르기…",
   "9648647691fbd9e4": "단축키 변경",
   "5d79960ab601b701": "단축키 선택",
-  "2fbd421139ce3c29": "뒤로",
-  "c4828c33d09ed09c": "앞으로",
+  "37b3adb5c0ca481b": "NusaGate account",
+  "d77ab2e2ea88bfc1": "NusaGate balance",
+  "36457f35c7b6e607": "Shows after your first prompt",
+  "6a99cc9f64fcd4e8": "Top up",
+  "8a135e63b19b5636": "Settings",
   "1d012989125add7e": "NusaCode 홈",
   "aba2fe3ecdb4e1ed": [
     [
@@ -20594,8 +20597,10 @@
   "ec7b0cdfbad3781b": "최근 검색",
   "864ca44018ff0359": "검색 기록 지우기",
   "fb3e47fd490abb12": "스레드 검색어 지우기",
+  "bafadaaecbd66923": "Projects",
   "dc86c8aff6df73a3": ["현재 프로젝트에서 새 스레드: Shift+클릭(", ["shortcut"], ")"],
   "632c589328065f7f": "현재 프로젝트에서 새 스레드: Shift+클릭",
+  "e11f091011961317": "Search threads",
   "0470729a34dd357e": [
     "이 머신의 메모리가 부족한 동안 ",
     ["usage"],

@@ -21473,8 +21473,11 @@
   "a294d1740aa48375": "Tekan shortcut…",
   "9648647691fbd9e4": "Ganti shortcut",
   "5d79960ab601b701": "Pilih shortcut",
-  "2fbd421139ce3c29": "Kembali",
-  "c4828c33d09ed09c": "Maju",
+  "37b3adb5c0ca481b": "Akun NusaGate",
+  "d77ab2e2ea88bfc1": "Saldo NusaGate",
+  "36457f35c7b6e607": "Muncul setelah prompt pertamamu",
+  "6a99cc9f64fcd4e8": "Isi saldo",
+  "8a135e63b19b5636": "Pengaturan",
   "1d012989125add7e": "Beranda NusaCode",
   "aba2fe3ecdb4e1ed": [
     [
@@ -21560,8 +21563,10 @@
   "ec7b0cdfbad3781b": "Pencarian terbaru",
   "864ca44018ff0359": "Hapus riwayat pencarian",
   "fb3e47fd490abb12": "Hapus pencarian thread",
+  "bafadaaecbd66923": "Proyek",
   "dc86c8aff6df73a3": ["Thread baru di proyek saat ini: Shift+klik (", ["shortcut"], ")"],
   "632c589328065f7f": "Thread baru di proyek saat ini: Shift+klik",
+  "e11f091011961317": "Cari thread",
   "0470729a34dd357e": [
     "Memakai ",
     ["usage"],
