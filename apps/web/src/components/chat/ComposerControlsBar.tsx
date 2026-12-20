@@ -58,6 +58,7 @@ export function ComposerControlsBar(props: {
   effortDisplay: EffortDisplay;
   /** The strip under a new thread names the permissions, so the row does not repeat them. */
   permissionsShownInStrip: boolean;
+  onSessionModeReport: ChatComposerProps["onSessionModeReport"];
   compatibleRuntimeMode: RuntimeMode;
   defaultRuntimeMode: RuntimeMode | undefined;
   compatibleRuntimeModeOptions: ReadonlyArray<RuntimeModeOption>;
@@ -273,6 +274,7 @@ export function ComposerControlsBar(props: {
         <ComposerSessionModeControl
           traits={traitsInput}
           disabled={providerCatalogPending || isSendBusy}
+          onReport={props.onSessionModeReport}
         />
       ) : null}
       {composerModelPicker}

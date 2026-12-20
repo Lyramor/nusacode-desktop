@@ -20,6 +20,7 @@ import {
   normalizePlanMarkdownForExport,
 } from "../../proposedPlan";
 import ChatMarkdown from "../ChatMarkdown";
+import { type ProposedPlanActions, ProposedPlanCardActions } from "./ProposedPlanCardActions";
 import { EllipsisIcon, ListChecksIcon } from "lucide-react";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
@@ -49,6 +50,7 @@ export const ProposedPlanCard = memo(function ProposedPlanCard({
   workspaceRoot,
   findActive = false,
   citationSource,
+  actions,
 }: {
   planMarkdown: string;
   environmentId: EnvironmentId;
@@ -57,6 +59,8 @@ export const ProposedPlanCard = memo(function ProposedPlanCard({
   workspaceRoot: string | undefined;
   findActive?: boolean;
   citationSource?: Omit<ComponentProps<typeof AssistantCitationSource>, "children">;
+  /** Approve, revise and decline; only the latest plan of an idle thread in plan mode has them. */
+  actions?: ProposedPlanActions | undefined;
 }) {
   const gt = useGT();
   const messages = useMessages();
@@ -110,6 +114,8 @@ export const ProposedPlanCard = memo(function ProposedPlanCard({
   const isCollapsed = canCollapse && !expanded;
   // Mount clipped plans during find to count hidden matches without revealing them.
   const showPreview = isCollapsed && !findActive;
+  // A declined plan folds down to its title until the user takes the decline back.
+  const bodyHidden = actions?.declined === true && !findActive;
   const revealRef = findRevealRef(() => setExpanded(true));
   const downloadFilename = buildProposedPlanMarkdownFilename(planMarkdown);
   const saveContents = normalizePlanMarkdownForExport(planMarkdown);
@@ -233,7 +239,7 @@ export const ProposedPlanCard = memo(function ProposedPlanCard({
           </Menu>
         </div>
       </div>
-      <div className="mt-3">
+      <div className={cn("mt-3", bodyHidden && "hidden")}>
         <div
           ref={revealRef}
           // The steps read as rows split by a hairline, like the rest of the plan card.
@@ -291,6 +297,7 @@ export const ProposedPlanCard = memo(function ProposedPlanCard({
           </div>
         ) : null}
       </div>
+      {actions ? <ProposedPlanCardActions actions={actions} /> : null}
 
       <Dialog
         open={isSaveDialogOpen}
