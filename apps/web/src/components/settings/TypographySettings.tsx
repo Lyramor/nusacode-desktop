@@ -11,8 +11,8 @@ import {
   MIN_PROMPT_FONT_SIZE,
   MIN_TERMINAL_FONT_SIZE,
 } from "@t3tools/contracts/settings";
+import { msg, useGT, useMessages } from "gt-react";
 import * as Schema from "effect/Schema";
-import { useGT } from "gt-react";
 import { useLocalStorage } from "../../hooks/useLocalStorage";
 import { useScopedSettings, useUpdateScopedSettings } from "./useScopedSettings";
 import { isMacPlatform } from "../../lib/utils";
@@ -32,6 +32,7 @@ import { CodeFontPreview, PromptFontPreview, TerminalFontPreview } from "./Setti
 import { discoverInstalledFonts, FontFamilyPicker, useFontEnumeration } from "./FontFamilyPicker";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
 import { Switch } from "../ui/switch";
+import { Toggle, ToggleGroup } from "../ui/toggle-group";
 import {
   SettingResetButton,
   SettingsRow,
@@ -371,7 +372,8 @@ export function TypographySection() {
   const showAdvanced =
     advanced || (searchTargetId !== null && isAdvancedTypographyTarget(searchTargetId));
   return (
-    <SettingsSection id="typography" title={gt`Typography`}>
+    <SettingsSection id="typography" title={gt`Text`}>
+      <TextSizeRow />
       {showAdvanced ? <FontSettingsGroup /> : <SimpleFontRows />}
       <WordWrapRow />
       <AdvancedSettings
@@ -381,6 +383,47 @@ export function TypographySection() {
         <FontSmoothingRow />
       </AdvancedSettings>
     </SettingsSection>
+  );
+}
+
+// Quick steps over the interface size; the font rows below still offer every pixel size.
+const TEXT_SIZE_PRESETS = [
+  { size: 14, label: msg({ context: "text size" })`Small` },
+  {
+    size: DEFAULT_UNIFIED_SETTINGS.fontSizeInterface,
+    label: msg({ context: "text size" })`Medium`,
+  },
+  { size: 18, label: msg({ context: "text size" })`Large` },
+] as const;
+
+function TextSizeRow() {
+  const gt = useGT();
+  const m = useMessages();
+  const settings = useScopedSettings();
+  const updateSettings = useUpdateScopedSettings();
+  const selected = TEXT_SIZE_PRESETS.find((preset) => preset.size === settings.fontSizeInterface);
+  return (
+    <SettingsRow
+      title={gt`Text size`}
+      description={gt`Applies to the conversation, sidebar, and side panels.`}
+      control={
+        <ToggleGroup
+          aria-label={gt`Text size`}
+          variant="segmented"
+          value={selected ? [String(selected.size)] : []}
+          onValueChange={(next) => {
+            const preset = TEXT_SIZE_PRESETS.find((option) => String(option.size) === next[0]);
+            if (preset) updateSettings({ fontSizeInterface: preset.size });
+          }}
+        >
+          {TEXT_SIZE_PRESETS.map((preset) => (
+            <Toggle key={preset.size} value={String(preset.size)}>
+              {m(preset.label)}
+            </Toggle>
+          ))}
+        </ToggleGroup>
+      }
+    />
   );
 }
 
