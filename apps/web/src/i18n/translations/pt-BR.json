@@ -22250,6 +22250,31 @@
     ["version"],
     " novamente pelo botão de atualização."
   ],
+  "50afe6811d267db9": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " agent running"],
+        "other": [["count"], " agents running"]
+      }
+    ]
+  ],
+  "3d56b133c01707c8": [["queued"], " queued"],
+  "fbe5ea02f98da1e3": [["failed"], " failed"],
+  "12efd32d4ae9be4c": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " sub-agent"],
+        "other": [["count"], " sub-agents"]
+      }
+    ],
+    " from the main agent. Pick one to see its details."
+  ],
+  "4f73bb754f116319": "Main agent",
+  "ca9601464002b51d": "Sub-agents",
   "9e415f0ae5ad30e1": "Atualização do provedor interrompida",
   "aed147971ae54e39": "Falha ao copiar",
   "6f1987ad33d55517": ["Saturação e brilho de ", ["label"]],
@@ -22358,6 +22383,45 @@
   "d57eef71f53204b9": "Custo",
   "794c799ae95f95cd": "Sem preço",
   "f22f04439026c7a9": "Tokens",
+  "3a8a44f5481ddc85": "Instructions from the main agent",
+  "e04f13145dc71ca0": "Steps",
+  "3fb5ef90870fef09": ["Used ", ["toolCalls"], " tool calls."],
+  "ceec55e75f025fef": [["toolCalls"], " tool calls so far."],
+  "0c74d1bfbb308dbd": "Answer",
+  "0dcd145c23720b05": "Agent map",
+  "dbf646e8c4841f0f": [
+    "At most ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " agents run at once. The rest wait in the queue."
+  ],
+  "22846f707d082550": "Stop all",
+  "9785b32d39657f39": [
+    "Waiting for a free slot, at most ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " at once"
+  ],
+  "31ee0b6ec2828f80": [
+    "Branched from ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "23e85e791f98d1b0": "This sub-agent does not see your conversation. Its answer goes to the main agent.",
+  "2179a0195ad64be8": "Running",
+  "c8323748f14edec0": "Queued",
+  "48dc11c8594c27b5": "Done",
+  "4ecdc056d866e659": "Failed",
+  "4d10740d5f356a24": "Stopped",
+  "573f7731c44651f3": [["minutes"], " min ", ["seconds"], " s"],
+  "b01f90c86d37ae7d": [["seconds"], " s"],
+  "99368ce82c14d34c": [["tokens"], " tokens"],
   "ccc3d1ee721610e0": "Por 1M de tokens",
   "d2ab31a194e6bdba": "Acerto de cache",
   "b8edb943bfbbf168": [["share"], " do custo"],

@@ -381,6 +381,7 @@ import type {
 import { ThreadTimeline } from "./chat/ThreadTimeline";
 import { NativeChildWorkDialog } from "./chat/NativeChildWorkDialog";
 import { ProviderSubagentBar } from "./chat/ProviderSubagentBar";
+import { SubagentActivityBox } from "./subagents/SubagentActivityBox";
 import { getTriggerDisplayModelName } from "./chat/providerIconUtils";
 import { resolveScrollToEndClearance } from "./composerFooterLayout";
 import { ChatHeader } from "./chat/ChatHeader";
@@ -4459,6 +4460,16 @@ export default function ChatView(props: ChatViewProps) {
                     }
                   >
                     <ChildThreadApprovals threadRef={activeThreadRef} />
+                    <SubagentActivityBox
+                      environmentId={environmentId}
+                      rows={serverVisibleTurnItems}
+                      runId={activeRuntime?.activeRunId ?? null}
+                      costProjection={serverProjection}
+                      modelLabel={providerSubagentModelLabel}
+                      models={providerSubagentModels}
+                      canStop={canInterruptRunningThread}
+                      onStop={onInterruptStable}
+                    />
                     <div className="relative">
                       <ComposerSurface.Shell contextRow={showComposerContextStrip}>
                         <ComposerSurface.Host
