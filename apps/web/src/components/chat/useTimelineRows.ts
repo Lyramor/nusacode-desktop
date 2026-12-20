@@ -80,7 +80,7 @@ export interface RunFacts {
 export type RunFactsByRun = ReadonlyMap<RunId, RunFacts>;
 const EMPTY_RUN_FACTS: RunFactsByRun = new Map();
 
-export function deriveRunFacts(
+function deriveRunFacts(
   projection: Pick<ThreadStructure, "providerTurns" | "attempts">,
 ): RunFactsByRun {
   const runIdByAttemptId = new Map(
