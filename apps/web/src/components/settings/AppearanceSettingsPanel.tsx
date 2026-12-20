@@ -157,6 +157,12 @@ export function AppearanceSettingsPanel() {
 
   return (
     <SettingsPageContainer>
+      <header className="space-y-1.5 px-1">
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground">{gt`Appearance`}</h1>
+        <p className="text-sm text-fg-2">
+          {gt`Set the theme, color palette, and text size. Changes show in every window right away.`}
+        </p>
+      </header>
       <SettingsSection id="appearance" title={gt`Colors & themes`} variant="plain" hideTitle>
         <div id={searchableSetting("theme").id}>
           <ThemeLibrary
@@ -174,6 +180,8 @@ export function AppearanceSettingsPanel() {
           />
         </div>
       </SettingsSection>
+
+      <TypographySection />
 
       <SettingsSection id="appearance-interface" title={gt`Interface`}>
         <SettingsRow
@@ -553,8 +561,6 @@ export function AppearanceSettingsPanel() {
           />
         </AdvancedSettings>
       </SettingsSection>
-
-      <TypographySection />
     </SettingsPageContainer>
   );
 }

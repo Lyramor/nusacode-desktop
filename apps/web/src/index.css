@@ -225,6 +225,12 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   --text-4xs--line-height: 1;
   --text-5xs: 0.4375rem;
   --text-5xs--line-height: 1;
+  /* Studio type steps between the stock ones: UI/13 for controls and rows, Title/15 for
+     section and panel titles. */
+  --text-ui: 0.8125rem;
+  --text-ui--line-height: calc(18 / 13);
+  --text-title: 0.9375rem;
+  --text-title--line-height: calc(22 / 15);
   /* Motion. drawer is the decelerating curve for surfaces that slide or pop in
      (composer context, pills). */
   --inset-shadow-control-highlight: 0 1px rgb(255 255 255 / 16%);

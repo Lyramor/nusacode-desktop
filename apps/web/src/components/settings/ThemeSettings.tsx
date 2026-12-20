@@ -1,6 +1,7 @@
 import {
   CheckIcon,
   CopyIcon,
+  MonitorIcon,
   MoonIcon,
   PaintbrushIcon,
   PenLineIcon,
@@ -15,15 +16,17 @@ import { readThemeHalvesRaw } from "../../hooks/useTheme";
 import { cn } from "../../lib/utils";
 import { textDirection } from "../../textDirection";
 import {
+  getStandardThemeColors,
+  getThemeColorsForMode,
   getThemeDefinition,
   singleAppearanceOf,
   getThemeModes,
   removeCustomThemes,
   serializeThemeFile,
   type ThemeAppearance,
+  type ThemeColors,
   type ThemeDefinition,
   type ThemeHalves,
-  T3_CHAT_THEME,
   EMBER_THEME,
   GROVE_THEME,
   IRIS_THEME,
@@ -38,11 +41,11 @@ import {
   AlertDialogPopup,
   AlertDialogTitle,
 } from "../ui/alert-dialog";
+import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { stackedThreadToast, toastManager } from "../ui/toast";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { ThemeImportDialog } from "./ThemeImportDialog";
-import { useSearchableSetting } from "./settingsSearch";
 import { useThemeEditorStore } from "./themeEditorStore";
 import {
   STANDARD_THEME_CARDS,
@@ -54,15 +57,60 @@ import {
   type ThemeMode,
 } from "./ThemePreviewCircles";
 import { ThemeWireframe } from "./ThemeWireframe";
-import { T, useGT, plural, part } from "gt-react";
+import { T, msg, useGT, useMessages, plural, part } from "gt-react";
 
 const MAINTAINER_THEMES: ReadonlyArray<ThemeDefinition> = [
-  T3_CHAT_THEME,
   GROVE_THEME,
   OCEAN_THEME,
   EMBER_THEME,
   IRIS_THEME,
 ];
+
+// Keyed by theme id; "default" is the standard NusaGate palette, which has no theme id.
+const PALETTE_DESCRIPTIONS: Readonly<Record<string, string>> = {
+  default: msg("Forest green on mint white. NusaGate's own palette."),
+  grove: msg("A softer, warmer olive green."),
+  ocean: msg("Sea blue on a blue-gray ground."),
+  ember: msg("Ember orange and earth brown, with warm contrast."),
+  iris: msg("Soft violet with dark indigo ink."),
+};
+
+// Light accent, dark accent, light ground, ink: enough to tell the palettes apart at a glance.
+function paletteSwatches(
+  light: ThemeColors | null,
+  dark: ThemeColors | null,
+): ReadonlyArray<{ role: string; color: string }> {
+  const swatches = [
+    { role: "light-accent", color: light?.accent },
+    { role: "dark-accent", color: dark?.accent },
+    { role: "ground", color: light?.canvas },
+    { role: "ink", color: light?.text },
+  ];
+  return swatches.flatMap(({ role, color }) => (color === undefined ? [] : [{ role, color }]));
+}
+
+function RadioMark({ checked }: { checked: boolean }) {
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        "flex size-4 shrink-0 items-center justify-center rounded-full border transition-colors",
+        checked ? "border-primary" : "border-border-strong",
+      )}
+    >
+      {checked ? <span className="size-2 rounded-full bg-primary" /> : null}
+    </span>
+  );
+}
+
+function AppearanceHeading({ title, description }: { title: string; description: string }) {
+  return (
+    <div className="space-y-1 px-1">
+      <h2 className="text-title font-medium text-foreground">{title}</h2>
+      <p className="text-xs text-fg-2">{description}</p>
+    </div>
+  );
+}
 
 function collectionVariantLabels(themes: ReadonlyArray<ThemeDefinition>): ReadonlyArray<string> {
   if (themes.length === 0) return [];
@@ -564,8 +612,8 @@ export function ThemeLibrary({
   themeHalves: ThemeHalves | null;
   setThemeHalf: (appearance: ThemeAppearance, themeId: string | null) => boolean;
 }) {
-  const setting = useSearchableSetting();
   const gt = useGT();
+  const m = useMessages();
   const openThemeEditor = useThemeEditorStore((store) => store.openThemeEditor);
   const environmentThemes = useEnvironmentThemeDefinitions();
   const [themeRemovalTarget, setThemeRemovalTarget] = useState<{
@@ -703,7 +751,7 @@ export function ThemeLibrary({
 
   const renderWireframe = (mode: ThemeMode) => (
     <ThemeWireframe
-      className="h-[8.75rem]"
+      className="h-28 rounded-none"
       panes={
         mode === "system"
           ? [
@@ -716,9 +764,10 @@ export function ThemeLibrary({
   );
 
   const renderModeTiles = () => (
-    <div aria-label={gt`Appearance mode`} className="grid w-full grid-cols-3 gap-3" role="group">
-      {(["system", "light", "dark"] as const).map((mode) => {
+    <div aria-label={gt`Appearance mode`} className="grid w-full grid-cols-3 gap-4" role="group">
+      {(["light", "dark", "system"] as const).map((mode) => {
         const isActive = appearanceMode === mode;
+        const ModeIcon = mode === "light" ? SunIcon : mode === "dark" ? MoonIcon : MonitorIcon;
         return (
           <button
             aria-label={
@@ -730,25 +779,105 @@ export function ThemeLibrary({
             }
             aria-pressed={isActive}
             className={cn(
-              // The accent ring marks the picked tile; focus is a neutral ring set inside it with a gap.
-              "flex cursor-pointer flex-col items-stretch gap-1.5 rounded-xl border p-2 outline-none transition-colors focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-7 focus-visible:outline-foreground/60",
+              "flex cursor-pointer flex-col items-stretch overflow-hidden rounded-xl border bg-card text-start outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
               isActive
-                ? "border-transparent bg-accent/30 ring-2 ring-inset ring-ring forced-colors:bg-[Highlight]"
-                : "border-border/70 bg-card/60 hover:bg-accent/10",
+                ? "border-primary ring-1 ring-primary"
+                : "border-border hover:border-border-strong",
             )}
             key={mode}
             onClick={() => setMode(mode)}
             type="button"
           >
             {renderWireframe(mode)}
-            <span
-              className={cn(
-                "flex items-center justify-center text-xs font-medium",
-                isActive ? "text-foreground" : "text-muted-foreground",
-              )}
-            >
-              {mode === "system" ? gt`System` : mode === "light" ? gt`Light` : gt`Dark`}
+            <span className="flex h-10 items-center gap-2 border-t border-border-light px-3">
+              <ModeIcon className="size-4 text-fg-2" />
+              <span className="min-w-0 flex-1 truncate text-ui font-medium text-foreground">
+                {mode === "system" ? gt`Follow system` : mode === "light" ? gt`Light` : gt`Dark`}
+              </span>
+              <RadioMark checked={isActive} />
             </span>
+          </button>
+        );
+      })}
+    </div>
+  );
+
+  // The row that reads as picked is the palette painting the appearance on screen now.
+  const activePaletteId = initialAppearance === "light" ? lightOwner : darkOwner;
+  const standardColors = {
+    light: getStandardThemeColors("light"),
+    dark: getStandardThemeColors("dark"),
+  };
+  const paletteOptions: ReadonlyArray<{
+    id: string | null;
+    label: string;
+    description: string;
+    swatches: ReadonlyArray<{ role: string; color: string }>;
+  }> = [
+    {
+      id: null,
+      label: STANDARD_THEME_CARDS[0]!.label,
+      description: m(PALETTE_DESCRIPTIONS.default!),
+      swatches: paletteSwatches(standardColors.light, standardColors.dark),
+    },
+    ...MAINTAINER_THEMES.map((maintainerTheme) => ({
+      id: maintainerTheme.id,
+      label: maintainerTheme.label,
+      description: m(PALETTE_DESCRIPTIONS[maintainerTheme.id] ?? ""),
+      swatches: paletteSwatches(
+        getThemeColorsForMode(maintainerTheme, "light"),
+        getThemeColorsForMode(maintainerTheme, "dark"),
+      ),
+    })),
+  ];
+
+  const renderPaletteList = () => (
+    <div
+      aria-label={gt`Color palette`}
+      className="overflow-hidden rounded-xl border border-border bg-card"
+      role="group"
+    >
+      {paletteOptions.map((option, index) => {
+        const isActive = activePaletteId === option.id;
+        return (
+          <button
+            aria-pressed={isActive}
+            className={cn(
+              "flex w-full cursor-pointer items-center gap-4 px-4 py-2.5 text-start outline-none transition-colors hover:bg-surface-2 focus-visible:bg-surface-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+              index > 0 && "border-t border-border-light",
+            )}
+            data-theme-library-card={option.id ?? STANDARD_THEME_CARDS[0]!.id}
+            key={option.id ?? "standard"}
+            onClick={() =>
+              option.id === null
+                ? persistTheme(appearanceMode === "system" ? "system" : appearanceMode)
+                : persistTheme(option.id)
+            }
+            type="button"
+          >
+            <span aria-hidden className="flex shrink-0 items-center gap-1.5">
+              {option.swatches.map(({ role, color }) => (
+                <span
+                  className="size-3.5 rounded-full ring-1 ring-foreground/10 ring-inset"
+                  key={role}
+                  style={{ backgroundColor: color }}
+                />
+              ))}
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-ui font-medium text-foreground">
+                {option.label}
+              </span>
+              {option.description ? (
+                <span className="block truncate text-xs text-fg-2">{option.description}</span>
+              ) : null}
+            </span>
+            {option.id === null ? (
+              <Badge size="pill" variant="accent">
+                {gt({ context: "the palette the app ships with" })`Default`}
+              </Badge>
+            ) : null}
+            <RadioMark checked={isActive} />
           </button>
         );
       })}
@@ -768,78 +897,40 @@ export function ThemeLibrary({
       }, new Map<string, ThemeDefinition[]>())
       .entries(),
   ];
+  const visibleEnvironmentThemes = environmentThemes.filter(
+    // Saved themes win id resolution; show only their card to avoid duplicate keys.
+    (environmentTheme) => !customThemes.some((theme) => theme.id === environmentTheme.id),
+  );
+  const hasOwnThemes = visibleEnvironmentThemes.length > 0 || customThemeCollections.length > 0;
 
+  // Imported and self-made themes keep their cards, which can split light and dark.
   const renderPairGrid = () => (
     <div
       className="grid w-full gap-2"
       style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 16rem), 1fr))" }}
     >
-      {STANDARD_THEME_CARDS.map((standardTheme) => (
+      {visibleEnvironmentThemes.map((environmentTheme) => (
         <ThemeLibraryCard
-          activeModes={pickedModesFor(null)}
+          activeModes={pickedModesFor(environmentTheme.id)}
           isActive={false}
-          key={standardTheme.id}
+          key={environmentTheme.id}
           onDuplicate={() =>
             openThemeEditor({
               editingThemeId: null,
-              seedThemeId: null,
-              seedName: gt`${{ label: standardTheme.label }} copy`,
+              seedThemeId: environmentTheme.id,
+              seedName: gt`${{ label: environmentTheme.label }} copy`,
               initialAppearance,
             })
           }
-          onUse={() => persistTheme(appearanceMode === "system" ? "system" : appearanceMode)}
-          onUseMode={handlePairPick(null)}
-          theme={standardTheme}
+          onUse={() => {
+            const half = singleAppearanceOf(environmentTheme);
+            if (half === null) persistTheme(environmentTheme.id);
+            else assignHalf(half, environmentTheme.id);
+          }}
+          onUseMode={handlePairPick(environmentTheme.id)}
+          theme={getThemeCardDefinition(environmentTheme)}
         />
       ))}
-      {MAINTAINER_THEMES.map((maintainerTheme) => {
-        const card = getThemeCardDefinition(maintainerTheme);
-        return (
-          <ThemeLibraryCard
-            activeModes={pickedModesFor(maintainerTheme.id)}
-            isActive={false}
-            key={maintainerTheme.id}
-            onDuplicate={() =>
-              openThemeEditor({
-                editingThemeId: null,
-                seedThemeId: maintainerTheme.id,
-                seedName: gt`${{ label: maintainerTheme.label }} copy`,
-                initialAppearance,
-              })
-            }
-            onUse={() => persistTheme(maintainerTheme.id)}
-            onUseMode={handlePairPick(maintainerTheme.id)}
-            theme={card}
-          />
-        );
-      })}
-      {environmentThemes
-        .filter(
-          // Saved themes win id resolution; show only their card to avoid duplicate keys.
-          (environmentTheme) => !customThemes.some((theme) => theme.id === environmentTheme.id),
-        )
-        .map((environmentTheme) => (
-          <ThemeLibraryCard
-            activeModes={pickedModesFor(environmentTheme.id)}
-            isActive={false}
-            key={environmentTheme.id}
-            onDuplicate={() =>
-              openThemeEditor({
-                editingThemeId: null,
-                seedThemeId: environmentTheme.id,
-                seedName: gt`${{ label: environmentTheme.label }} copy`,
-                initialAppearance,
-              })
-            }
-            onUse={() => {
-              const half = singleAppearanceOf(environmentTheme);
-              if (half === null) persistTheme(environmentTheme.id);
-              else assignHalf(half, environmentTheme.id);
-            }}
-            onUseMode={handlePairPick(environmentTheme.id)}
-            theme={getThemeCardDefinition(environmentTheme)}
-          />
-        ))}
       {customThemeCollections.map(([collectionId, themes]) => (
         <CustomThemeCollectionCard
           activeModesFor={pickedModesFor}
@@ -877,14 +968,27 @@ export function ThemeLibrary({
   );
 
   return (
-    <div className="space-y-3">
-      <h3 className="flex min-h-7 items-center px-3 text-base font-semibold text-foreground sm:px-4">
-        {setting("color-scheme").title}
-      </h3>
-      {renderModeTiles()}
-      <div className="flex min-h-8 flex-wrap items-center justify-between gap-3 px-3 pt-5 sm:px-4">
-        <h3 className="text-base font-semibold text-foreground">{setting("theme").title}</h3>
-        <div className="flex flex-wrap items-center justify-end gap-2">
+    <div className="space-y-10">
+      <section className="space-y-4">
+        <AppearanceHeading
+          title={gt`Theme`}
+          description={gt`Follow system matches the light or dark mode on your Mac, Windows, or Linux.`}
+        />
+        {renderModeTiles()}
+      </section>
+      <section className="space-y-4">
+        <AppearanceHeading
+          title={gt`Color palette`}
+          description={gt`Sets the accent and background colors, in light and dark alike.`}
+        />
+        {renderPaletteList()}
+        {hasOwnThemes ? (
+          <div className="space-y-3 pt-2">
+            <h3 className="px-1 text-ui font-medium text-foreground">{gt`Your themes`}</h3>
+            {renderPairGrid()}
+          </div>
+        ) : null}
+        <div className="flex flex-wrap items-center gap-2">
           <Button
             size="xs"
             variant="outline"
@@ -905,8 +1009,7 @@ export function ThemeLibrary({
             <T>Add theme</T>
           </Button>
         </div>
-      </div>
-      {renderPairGrid()}
+      </section>
       <ThemeImportDialog
         onImportedMany={(importedThemes, { updated }) => {
           if (updated) refreshTheme();

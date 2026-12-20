@@ -14,7 +14,7 @@ import type { MessageResolver } from "../i18n/messages";
 const twMerge = extendTailwindMerge({
   extend: {
     theme: {
-      text: ["2xs", "3xs", "4xs", "5xs"],
+      text: ["2xs", "3xs", "4xs", "5xs", "ui", "title"],
       radius: ["control", "chip", "card"],
       shadow: ["popover", "window"],
     },

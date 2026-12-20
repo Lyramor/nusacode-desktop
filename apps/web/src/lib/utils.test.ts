@@ -24,5 +24,6 @@ describe("cn", () => {
     );
     expect(cn("rounded-chip", "rounded-full")).toBe("rounded-full");
     expect(cn("text-muted-foreground", "text-fg-2")).toBe("text-fg-2");
+    expect(cn("text-sm text-foreground", "text-ui")).toBe("text-foreground text-ui");
   });
 });
