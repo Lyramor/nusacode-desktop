@@ -13088,9 +13088,36 @@
   ],
   "b56e9401514cd4dd": "Tidak bisa menyelesaikan penyiapan",
   "33d42c9d59f5feb3": "Pengaturan kamu tidak bisa disimpan. Coba lagi.",
+  "c330c607af7aba49": "Bahasa tidak bisa diganti",
   "271368293f28803c": "Selamat datang",
   "6736fa884520a914": "Proyek · setelah agent pertama kamu siap",
   "20ef7845b99603bb": "Mengimpor…",
+  "ba0a25a9a4a20b52": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Impor ", ["count"], " skill"],
+        "other": ["Impor ", ["count"], " skill"]
+      }
+    ]
+  ],
+  "3d85506cc4ed1037": "Bawa skill kamu",
+  "2aeddf3b304e70e1": "NusaCode menemukan skill dari coding agent lain di komputer ini. Centang yang mau disalin.",
+  "2041bf011082c225": "Skill memberi NusaCode cara kerja yang kamu mau. NusaCode bisa menyalinnya dari coding agent lain di komputer ini.",
+  "5d00d9aa80d62a93": "Koneksi ini tidak bisa mengelola agent, jadi skill tidak bisa diimpor di sini.",
+  "8622ea5d29b34d30": "Gagal mencari skill dari agent lain.",
+  "5123d73032445042": "Hanya menyalin. Tidak ada yang ditimpa, dan API key serta server MCP tidak ikut disalin.",
+  "89d35f96068fbc93": "Batalkan pilihan",
+  "077f0c90824b28b3": "Belum ada skill dari agent lain di komputer ini.",
+  "61616d1ca1fc12d7": [
+    "Kamu tetap bisa lanjut tanpa skill. Skill yang nanti kamu taruh di ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " juga ikut dipakai."
+  ],
   "e15b25bd53fb80a4": [
     [
       "count",
@@ -13108,12 +13135,40 @@
   "b1a86db39df18d54": "Sudah masuk ke NusaGate.",
   "95830e18c34351ef": "Masuk untuk mulai.",
   "46c87d388718625b": "Tempel kunci kamu",
+  "909d9439042f8645": "NusaGate",
+  "964434c9f9d46b72": "Akun OpenAI kamu",
+  "df02c6dbb9c86fce": "Akun Anthropic kamu",
+  "bf4a1cd3da71dc49": "Akun Cursor kamu",
+  "375d378d41f7d2ca": "Provider pilihanmu sendiri",
+  "958ecd03e86446f1": ["Gagal mengaktifkan ", ["provider"]],
+  "4f9128f1dc10fe77": [["provider"], " sudah aktif"],
+  "0f9dda7d3cc05653": "Masuk ke akunnya di Pengaturan > Provider.",
+  "7d8cd3814e22ae54": "Hubungkan ke NusaGate",
+  "e80f88ebcacbb335": "Semua model berjalan lewat NusaGate dan ditagih dalam rupiah dari saldo kamu. Key disimpan di komputer ini.",
+  "52a0dd11e7d79c81": "Lewati dulu",
+  "75757cf89fdcb6ab": "Mulai pakai NusaCode",
+  "9a27cd5ca80e0516": [
+    "Masuk sebagai ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "519021c30950aa74": "NusaCode masih belum bisa masuk dengan kunci ini. Periksa lalu coba lagi.",
   "9fc41571b5f7ae24": "Agent",
   "cd6a24c5e2e263c9": "Memeriksa NusaCode…",
   "1215f416c95d5164": "API key NusaGate",
   "cfebf10d05a066bb": "Simpan kunci",
   "ba83d8b3eed83175": "Dapatkan kunci di nusagate.com",
+  "86fb3bff76f6c5e6": [
+    "Belum punya akun? Daftar di",
+    " ",
+    {
+      "t": "a",
+      "i": 1,
+      "c": "nusagate.com"
+    }
+  ],
   "919ecf535f41658e": "Kunci disimpan di komputer ini, terpisah dari pengaturan kamu.",
   "51522b2c73725e02": [
     "Prompt dibayar dari saldo NusaGate kamu dalam rupiah. Isi saldo kapan saja di",
@@ -13125,8 +13180,26 @@
     },
     "."
   ],
+  "2d0e0520fb3a88f7": "Batal",
+  "05d4666958422662": [
+    "Browser tidak terbuka?",
+    " ",
+    {
+      "t": "InlineButton",
+      "i": 1,
+      "c": [
+        "Buka ",
+        {
+          "i": 2,
+          "v": "v"
+        },
+        " lagi"
+      ]
+    }
+  ],
   "3840c53faea46f11": "NusaCode adalah coding agent yang bekerja di proyek kamu. Kamu hanya membayar yang kamu pakai, dalam rupiah, dari saldo NusaGate kamu.",
   "f6859e1c9307666d": "Masuk dengan NusaGate",
+  "3d4ff48a730e1222": "Tempel API key",
   "79c9acda7b68c762": "Pakai API key",
   "4e7792cd7816dfdd": [
     "Belum punya akun? Buat akun atau isi saldo di",
@@ -13139,6 +13212,28 @@
     "."
   ],
   "3dbeddf1b1b1dcfc": "Koneksi ini tidak bisa mengelola agent.",
+  "757f52f25a61e54a": "Terhubung",
+  "d590497eb315cc34": "Disarankan",
+  "60e17894564ae672": "Provider lain memakai akun dan tagihan mereka sendiri, bukan saldo NusaGate.",
+  "71ac3a2720136ee4": "Aktif",
+  "ea47abbe295bd273": "Bisa diatur nanti di Pengaturan > Provider.",
+  "3ebad564f0e8d1b3": "Skill tidak bisa diimpor",
+  "fa81783163722f35": "Tidak ada yang baru untuk diimpor",
+  "cf97377724afff48": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " skill diimpor"],
+        "other": [["count"], " skill diimpor"]
+      }
+    ]
+  ],
+  "327e020be559f4a7": "Mulai dipakai di sesi berikutnya.",
+  "7fb1e392720e5414": [
+    "Mulai dipakai di sesi berikutnya. Dilewati karena sudah ada atau terlalu besar: ",
+    ["skippedNames"]
+  ],
   "5070baec7d0061a6": [
     "Setujui NusaCode di ",
     {
@@ -13157,6 +13252,11 @@
   ],
   "6078803ad97c5aaa": "Buka halamannya lagi",
   "336c07639649818f": "Browser kamu tidak bisa dibuka. Buka tautan ini sendiri:",
+  "b13dcb154f7209c3": "Mengecek status masuk NusaGate…",
+  "37a3a5226f189958": "Bayar pakai rupiah, sesuai pemakaian",
+  "9aafcadab2cc5ebc": "Puluhan model dalam satu akun",
+  "38c1f0b3999dcaf8": "Key tersimpan di komputer ini",
+  "09caf77168652f5c": "NusaCode masih belum bisa masuk dengan key ini. Cek lagi lalu coba ulang.",
   "7d5509b89344d487": [
     [
       "count",
@@ -18111,6 +18211,7 @@
   "7d01ccd5023dea7a": "Memeriksa kredensial dan memuat model…",
   "1930483bf4818623": "Memeriksa akunmu…",
   "c9918080b3af98f3": "Memeriksa kunci kamu…",
+  "9763d0c1611cf146": "Menunggu kamu menyetujui NusaCode di browser",
   "c1e2527943943ded": "Memeriksa status masuk NusaGate kamu…",
   "6bbf1d085aa8a36d": "NusaCode belum bisa berjalan sekarang.",
   "2da10feda785e931": "Belum masuk",
@@ -19132,6 +19233,21 @@
   "7be755d463d8e89c": "Warna diff",
   "8093a166374c3111": "Animasi panel",
   "4289aa2fe13992f5": "Bahasa",
+  "a0b307585cd80add": "Pilih bahasa",
+  "229377d06ef4ee47": "Bahasa untuk layar NusaCode: menu, pengaturan, dan pesan-pesannya. Agent tetap membalas dalam bahasa yang kamu pakai saat menulis.",
+  "2127e59f53489f28": "Lewati",
+  "2ef78dd63d161104": "Lanjut",
+  "1a612888e8fd605b": "Sesuai sistem",
+  "63ab5a9a117ce20d": "Bisa diganti kapan saja di Pengaturan > Umum.",
+  "2f84488893ca8154": "Bahasa",
+  "00e0b94d1bd06951": "Bahasa tampilan aplikasi",
+  "5e5fdae201362e28": "Skill",
+  "a4252bfc9daecbab": "Impor dan pilih skill",
+  "0b6cd3da6d54e97e": "Provider",
+  "85a9d370f4b02075": "Hubungkan NusaGate",
+  "b8a943b0468f12ef": "Langkah setup",
+  "ae863ef371e6433f": "Semua pilihan ini bisa diubah lagi di Pengaturan.",
+  "5b750c8103638efd": "Kembali",
   "3ac964c639e5b2de": "Format waktu",
   "6a994710fa6038b8": "Notifikasi dalam aplikasi",
   "34e6a30e96e3a25c": "Pengelompokan proyek",
