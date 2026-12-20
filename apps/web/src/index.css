@@ -127,7 +127,8 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
      thread details card when it opens as a popover and the composer suggestion menu. */
   --z-sheet: 46;
   --glass-blur: 12px;
-  --glass-opacity: 80%;
+  /* Matches the settings default (solid); appInit overrides it with the saved value. */
+  --glass-opacity: 100%;
   --glass-saturation: 1.14;
   --desktop-window-right-resize-inset: 0px;
   --workspace-topbar-height: 52px;

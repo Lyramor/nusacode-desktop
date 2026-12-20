@@ -8,7 +8,7 @@ import {
   providerInstanceTabMetrics,
 } from "@t3tools/client-runtime/state/provider-instance-display";
 
-import { ProviderDriverKind } from "@t3tools/contracts";
+import { BUNDLED_AGENT_DISPLAY_NAME, ProviderDriverKind } from "@t3tools/contracts";
 import {
   AnthropicIcon,
   AntigravityIcon,
@@ -20,6 +20,7 @@ import {
 } from "../Icons";
 
 import { cn } from "~/lib/utils";
+import { NusaGateMark } from "../NusaGateMark";
 import { providerClients } from "../settings/providerDriverMeta";
 import { ProviderPackageIcon } from "./ProviderPackageIcon";
 import {
@@ -122,6 +123,13 @@ export const ProviderInstanceIcon = memo(function ProviderInstanceIcon(props: {
   const badgeContent = props.badgeContent ?? "initials";
   const iconClassName = cn(props.size === "compact" && "size-3.5", props.iconClassName);
   const isAcpRegistry = props.driverKind === "acpRegistry";
+  // The bundled NusaCode engine is a local ACP command with no registry id or icon, so it is
+  // told apart by name. It wears NusaGate's mark, without the initials tab (that read as an N).
+  const isBundledAgent =
+    isAcpRegistry &&
+    !props.acpRegistryAgentId &&
+    !props.acpRegistryIconUrl &&
+    props.displayName === BUNDLED_AGENT_DISPLAY_NAME;
   // A custom OpenAI-compatible endpoint has no brand: show its name, marked with the protocol.
   const isCustomEndpoint = props.driverKind === "openaiCompatible";
   const [firstGlyph, ...restGlyphs] = isCustomEndpoint
@@ -140,7 +148,7 @@ export const ProviderInstanceIcon = memo(function ProviderInstanceIcon(props: {
   const corner = placement === "corner";
   const inline = placement === "inline";
   const initialsTab =
-    !isCustomEndpoint && props.showBadge && badgeContent === "initials" ? (
+    !isCustomEndpoint && !isBundledAgent && props.showBadge && badgeContent === "initials" ? (
       <span
         className={cn(
           "pointer-events-none z-30 flex shrink-0 items-center justify-center font-bold leading-none tracking-wide whitespace-nowrap",
@@ -184,7 +192,9 @@ export const ProviderInstanceIcon = memo(function ProviderInstanceIcon(props: {
       style={accentStyle}
       data-provider-accent-color={accentColor}
     >
-      {isAcpRegistry ? (
+      {isBundledAgent ? (
+        <NusaGateMark className={cn("size-5", iconClassName)} />
+      ) : isAcpRegistry ? (
         <AcpRegistryAgentIcon
           className={cn("size-5 rounded-none bg-transparent", iconClassName)}
           fallbackClassName="size-full"
@@ -230,7 +240,7 @@ export const ProviderInstanceIcon = memo(function ProviderInstanceIcon(props: {
         </span>
       )}
       {initialsTab}
-      {!isCustomEndpoint && props.showBadge && badgeContent === "none" ? (
+      {!isCustomEndpoint && !isBundledAgent && props.showBadge && badgeContent === "none" ? (
         <span
           className={cn(
             "pointer-events-none absolute right-0 bottom-0 z-10 flex h-3.5 min-w-3.5 rounded-full border shadow-sm",
