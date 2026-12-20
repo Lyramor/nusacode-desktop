@@ -10923,6 +10923,8 @@
   "afe99176d9110617": "Bifurcar desde esta respuesta",
   "cd0f6649cd53d48f": ["This turn cost at least ", ["cost"], ". Some replies had no price."],
   "f58f31b0fd6d1e07": ["This turn cost ", ["cost"]],
+  "35dbf62f999ffa4a": [["seconds"], " sec"],
+  "8e24e0010899e2b5": [["minutes"], " min ", ["seconds"], " sec"],
   "11fc20f20336b19a": "Responder a esta respuesta",
   "f6958f38dc87c712": "Bifurcar desde esta respuesta",
   "72f8e14b1246d224": "Responder a esta respuesta",

@@ -10867,6 +10867,8 @@
     ". Sebagian balasan tidak punya harga."
   ],
   "f58f31b0fd6d1e07": ["Biaya turn ini ", ["cost"]],
+  "35dbf62f999ffa4a": [["seconds"], " dtk"],
+  "8e24e0010899e2b5": [["minutes"], " mnt ", ["seconds"], " dtk"],
   "11fc20f20336b19a": "Balas balasan ini",
   "f6958f38dc87c712": "Fork dari balasan ini",
   "72f8e14b1246d224": "Balas balasan ini",

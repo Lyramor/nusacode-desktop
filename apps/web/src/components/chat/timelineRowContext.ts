@@ -71,6 +71,11 @@ export interface TimelineRowSharedState {
   runs: ReadonlyArray<HandoffTimelineRun>;
   /** What each run cost, for the reply footer; empty where costs are not shown. */
   runCosts: ReadonlyMap<RunId, ReadonlyArray<ProviderCost>>;
+  /** How long each run took and the model it ran on, for the same footer. */
+  runFacts: ReadonlyMap<
+    RunId,
+    { readonly durationMs: number | null; readonly model: string | null }
+  >;
   activeThreadEnvironmentId: EnvironmentId;
   onRevertToTurnCount: (targetTurnCount: number, messageId: MessageId) => void;
   onUseArtifactTemplate: (template: CodexArtifactTemplate) => void;
