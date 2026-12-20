@@ -146,6 +146,7 @@ import {
   SkillImportScanInput,
   SkillImportScanResult,
 } from "./skillImport.ts";
+import { NusaGateAccountInput, NusaGateAccountResult } from "./nusaGateAccount.ts";
 import {
   AssetAccessError,
   AssetCreateUrlInput,
@@ -572,6 +573,7 @@ export const WS_METHODS = {
   agentSessionsImport: "agentSessions.import",
   skillsScanImports: "skills.scanImports",
   skillsImport: "skills.import",
+  nusaGateAccount: "nusagate.account",
   assetsCreateUrl: "assets.createUrl",
   assetsPersistChatAttachments: "assets.persistChatAttachments",
   attachmentsCreateUploadUrl: "attachments.createUploadUrl",
@@ -1984,6 +1986,12 @@ const WsSkillsImportRpc = Rpc.make(WS_METHODS.skillsImport, {
   error: Schema.Union([SkillImportError, EnvironmentAuthorizationError]),
 });
 
+const WsNusaGateAccountRpc = Rpc.make(WS_METHODS.nusaGateAccount, {
+  payload: NusaGateAccountInput,
+  success: NusaGateAccountResult,
+  error: EnvironmentAuthorizationError,
+});
+
 const WsAssetsCreateUrlRpc = Rpc.make(WS_METHODS.assetsCreateUrl, {
   payload: AssetCreateUrlInput,
   success: AssetCreateUrlResult,
@@ -2988,6 +2996,7 @@ export const WsRpcGroup = RpcGroup.make(
   WsAgentSessionsImportRpc,
   WsSkillsScanImportsRpc,
   WsSkillsImportRpc,
+  WsNusaGateAccountRpc,
   WsAssetsCreateUrlRpc,
   WsAssetsPersistChatAttachmentsRpc,
   WsAttachmentsCreateUploadUrlRpc,

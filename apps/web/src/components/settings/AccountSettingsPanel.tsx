@@ -4,7 +4,10 @@ import {
   BUNDLED_AGENT_API_KEY_ENV,
   BUNDLED_AGENT_INSTANCE_ID,
   type EnvironmentId,
+  type NusaGatePass,
+  type NusaGateUsage,
   type ServerProvider,
+  type ServerProviderModel,
 } from "@t3tools/contracts";
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
 import {
@@ -12,18 +15,25 @@ import {
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
 import { useNavigate } from "@tanstack/react-router";
-import { T, useGT, useMessages, Var } from "gt-react";
-import { ExternalLinkIcon, WalletIcon } from "lucide-react";
+import { part, plural, T, useGT, useMessages, Var } from "gt-react";
+import { ExternalLinkIcon, RefreshCwIcon, WalletIcon } from "lucide-react";
 import { useState } from "react";
 
+import { type NusaGateAccountView, useNusaGateAccount } from "../../hooks/useNusaGateAccount";
 import { useRelativeTimeState } from "../../hooks/useRelativeTimeState";
 import { usePersistEnvironmentProviderInstanceMutation } from "../../hooks/useSettings";
 import { useFormattingLocale } from "../../i18n/I18nProvider";
 import {
+  formatAccountDate,
+  formatIdr,
+  formatMonthStart,
+  formatUsageDay,
+  usageModelLabel,
+} from "../../lib/nusaGateAccountFormat";
+import {
   forgetNusaGateBalance,
   NUSAGATE_DASHBOARD_URL,
   NUSAGATE_TOP_UP_URL,
-  useNusaGateBalance,
 } from "../../lib/nusaGateBalance";
 import { formatProviderCost } from "../../lib/providerCost";
 import { ensureLocalApi } from "../../localApi";
@@ -33,14 +43,16 @@ import { usePrimaryEnvironmentId } from "../../state/environments";
 import { providersIgnoringCheckedAtAtom, serverEnvironment } from "../../state/server";
 import { useEnvironmentScope } from "../../state/session";
 import { useAtomCommand } from "../../state/use-atom-command";
-import { Button } from "../ui/button";
+import { Badge } from "../ui/badge";
+import { Button, InlineButton } from "../ui/button";
+import { Skeleton } from "../ui/skeleton";
 import { SettingsPageContainer, useSettingsSearchTarget } from "./settingsLayout";
 
 const EXTERNAL_LINK = { target: "_blank", rel: "noreferrer noopener" } as const;
 
 /**
- * Settings > Account & balance: the NusaGate wallet NusaCode bills, and the account it is
- * signed in with. Plan and usage history are left out until NusaCode reports them.
+ * Settings > Account & balance: the NusaGate wallet NusaCode bills, the Pass when there is one,
+ * what NusaCode spent lately, and the account it is signed in with.
  */
 export function AccountSettingsPanel() {
   const environmentId = usePrimaryEnvironmentId();
@@ -57,21 +69,64 @@ export function AccountSettingsPanel() {
 }
 
 function AccountSettings({ environmentId }: { readonly environmentId: EnvironmentId }) {
+  const navigate = useNavigate();
   const provider = useAtomValue(providersIgnoringCheckedAtAtom(environmentId)).find(
     (candidate) => candidate.instanceId === BUNDLED_AGENT_INSTANCE_ID,
   );
+  const account = useNusaGateAccount(environmentId);
   return (
     <SettingsPageContainer>
-      <BalanceCard />
+      <AccountOverview
+        account={account}
+        models={provider?.models ?? []}
+        onSignIn={() =>
+          void navigate({
+            to: "/settings/providers",
+            search: { instanceId: BUNDLED_AGENT_INSTANCE_ID },
+          })
+        }
+      />
       <AccountRow environmentId={environmentId} provider={provider} />
     </SettingsPageContainer>
   );
 }
 
-function BalanceCard() {
+/** Balance, Pass and usage, driven by props so every state can be shown and tested. */
+export function AccountOverview({
+  account,
+  models,
+  onSignIn,
+}: {
+  readonly account: NusaGateAccountView;
+  readonly models: ReadonlyArray<Pick<ServerProviderModel, "slug" | "name">>;
+  readonly onSignIn: () => void;
+}) {
+  return (
+    <>
+      <BalanceCard account={account} onSignIn={onSignIn} />
+      {account.pass !== null ? <PassCard pass={account.pass} /> : null}
+      <UsageSection usage={account.usage} models={models} />
+    </>
+  );
+}
+
+function BalanceCard({
+  account,
+  onSignIn,
+}: {
+  readonly account: NusaGateAccountView;
+  readonly onSignIn: () => void;
+}) {
+  const gt = useGT();
   const locale = useFormattingLocale();
-  const balance = useNusaGateBalance();
   const targetRef = useSettingsSearchTarget<HTMLElement>("nusagate-balance");
+  const { status, balance } = account;
+  const retry = (
+    <Button size="sm" variant="outline" disabled={account.refreshing} onClick={account.refresh}>
+      <RefreshCwIcon aria-hidden />
+      <T>Try again</T>
+    </Button>
+  );
   return (
     <section
       id="nusagate-balance"
@@ -84,16 +139,38 @@ function BalanceCard() {
         <h2 id="nusagate-balance-label" className="text-xs font-medium text-muted-foreground">
           <T>NusaGate balance</T>
         </h2>
-        {balance ? (
+        {balance !== null ? (
           <>
             <p className="text-3xl font-bold text-foreground tabular-nums">
               {formatProviderCost(balance, locale)}
             </p>
-            <BalanceAge observedAt={balance.observedAt} />
+            {status === "unreachable" ? (
+              <p className="text-xs font-medium text-muted-foreground">
+                <T>Could not reach NusaGate, so this is the last balance seen.</T>
+              </p>
+            ) : (
+              <BalanceAge observedAt={balance.observedAt} />
+            )}
           </>
+        ) : status === "loading" ? (
+          <Skeleton aria-label={gt`Loading your balance`} className="mt-1 h-9 w-40" />
+        ) : status === "no-key" ? (
+          <p className="text-sm text-muted-foreground">
+            <T>Sign in to NusaGate to see your balance.</T>{" "}
+            <InlineButton onClick={onSignIn}>
+              <T>Sign in</T>
+            </InlineButton>
+          </p>
+        ) : status === "rejected" ? (
+          <p className="text-sm text-muted-foreground">
+            <T>NusaGate refused the saved key. Sign in again to see your balance.</T>{" "}
+            <InlineButton onClick={onSignIn}>
+              <T>Sign in</T>
+            </InlineButton>
+          </p>
         ) : (
           <p className="text-sm text-muted-foreground">
-            <T>NusaCode reports your balance after your next prompt.</T>
+            <T>Could not reach NusaGate. Check your connection and try again.</T>
           </p>
         )}
       </div>
@@ -106,7 +183,153 @@ function BalanceCard() {
           <ExternalLinkIcon aria-hidden />
           <T>Open NusaGate dashboard</T>
         </Button>
+        {status === "unreachable" ? retry : null}
       </div>
+    </section>
+  );
+}
+
+function PassCard({ pass }: { readonly pass: NusaGatePass }) {
+  const gt = useGT();
+  const locale = useFormattingLocale();
+  return (
+    <section
+      aria-label={gt`NusaGate Pass`}
+      className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border bg-card px-5 py-4"
+    >
+      <Badge variant="accent" size="pill">
+        {gt({ context: "NusaGate Pass, a monthly quota" })`Pass`}
+      </Badge>
+      <p className="text-sm font-medium text-foreground tabular-nums">
+        {gt`${{ left: formatIdr(pass.remainingIdr, locale) }} left of ${{ total: formatIdr(pass.totalIdr, locale) }}`}
+      </p>
+      <p className="text-xs text-muted-foreground">
+        {gt`Until ${{ date: formatAccountDate(pass.endsAt, locale) }}`}
+      </p>
+    </section>
+  );
+}
+
+function UsageSection({
+  usage,
+  models,
+}: {
+  readonly usage: NusaGateUsage | null;
+  readonly models: ReadonlyArray<Pick<ServerProviderModel, "slug" | "name">>;
+}) {
+  const gt = useGT();
+  const locale = useFormattingLocale();
+  const today = usage?.days.at(-1)?.date;
+  const requests = (count: number) =>
+    gt`${plural({ count }, { one: part`${{ count }} request`, other: part`${{ count }} requests` })}`;
+  const topDay = Math.max(0, ...(usage?.days.map((day) => day.costIdr) ?? []));
+  const topModel = Math.max(0, ...(usage?.models.map((row) => row.total.costIdr) ?? []));
+  const unpriced = usage?.thisMonth.unpriced ?? 0;
+  return (
+    <section aria-labelledby="nusagate-usage-label" className="flex flex-col gap-3 pt-3">
+      <div className="flex flex-col gap-0.5">
+        <h2 id="nusagate-usage-label" className="text-sm font-medium text-foreground">
+          <T>Usage this month</T>
+        </h2>
+        {today !== undefined && usage?.recorded ? (
+          <p className="text-xs text-muted-foreground">
+            {gt`Since ${{ date: formatMonthStart(today, locale) }}, from NusaCode on this computer`}
+          </p>
+        ) : null}
+      </div>
+      {usage === null ? (
+        <Skeleton aria-label={gt`Loading your usage`} shape="card" className="h-32" />
+      ) : !usage.recorded ? (
+        <p className="rounded-xl border bg-card px-5 py-4 text-sm text-muted-foreground">
+          <T>No usage yet. What each response costs shows up here once NusaCode answers.</T>
+        </p>
+      ) : (
+        <>
+          <dl className="grid grid-cols-3 gap-px overflow-hidden rounded-xl border bg-border">
+            {(
+              [
+                [gt`Today`, usage.today],
+                [gt`Last 7 days`, usage.last7Days],
+                [gt`This month`, usage.thisMonth],
+              ] as const
+            ).map(([label, total]) => (
+              <div key={label} className="flex flex-col gap-0.5 bg-card px-4 py-3">
+                <dt className="text-xs text-muted-foreground">{label}</dt>
+                <dd className="text-base font-semibold text-foreground tabular-nums">
+                  {formatIdr(total.costIdr, locale)}
+                </dd>
+                <dd className="text-xs text-muted-foreground tabular-nums">
+                  {requests(total.requests)}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <div className="flex flex-col gap-2 rounded-xl border bg-card px-4 py-3">
+            <h3 className="text-xs font-medium text-muted-foreground">
+              <T>Per day, last 7 days</T>
+            </h3>
+            <ol className="grid grid-cols-7 gap-2">
+              {usage.days.map((day) => (
+                <li key={day.date} className="flex flex-col items-center gap-1">
+                  <div aria-hidden className="flex h-12 w-full items-end justify-center">
+                    {day.costIdr > 0 ? (
+                      <div
+                        className="w-full max-w-6 rounded-sm bg-primary"
+                        style={{ height: `${Math.max(8, (day.costIdr / topDay) * 100)}%` }}
+                      />
+                    ) : null}
+                  </div>
+                  <span className="text-2xs text-muted-foreground">
+                    {formatUsageDay(day.date, locale)}
+                  </span>
+                  <span className="text-2xs font-medium text-foreground tabular-nums">
+                    {formatIdr(day.costIdr, locale)}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+          {usage.models.length === 0 ? (
+            <p className="text-sm text-muted-foreground">
+              <T>No usage this month yet.</T>
+            </p>
+          ) : (
+            <ul
+              aria-label={gt`By model, this month`}
+              className="flex flex-col divide-y overflow-hidden rounded-xl border bg-card"
+            >
+              {usage.models.map(({ model, total }) => (
+                <li key={model} className="flex items-center gap-4 px-4 py-3 text-sm">
+                  <span className="flex w-44 min-w-0 shrink-0 flex-col">
+                    <span className="truncate text-foreground">
+                      {usageModelLabel(model, models)}
+                    </span>
+                    <span className="text-xs text-muted-foreground tabular-nums">
+                      {requests(total.requests)}
+                    </span>
+                  </span>
+                  <span aria-hidden className="flex min-w-0 flex-1 items-center">
+                    {total.costIdr > 0 ? (
+                      <span
+                        className="h-1.5 rounded-full bg-primary"
+                        style={{ width: `${Math.max(2, (total.costIdr / topModel) * 100)}%` }}
+                      />
+                    ) : null}
+                  </span>
+                  <span className="shrink-0 text-foreground tabular-nums">
+                    {formatIdr(total.costIdr, locale)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {unpriced > 0 ? (
+            <p className="text-xs text-muted-foreground">
+              {gt`${plural({ count: unpriced }, { one: part`${{ count: unpriced }} response had no price, so its cost is not counted.`, other: part`${{ count: unpriced }} responses had no price, so their cost is not counted.` })}`}
+            </p>
+          ) : null}
+        </>
+      )}
     </section>
   );
 }

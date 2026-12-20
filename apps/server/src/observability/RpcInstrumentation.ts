@@ -232,6 +232,7 @@ const RPC_AGGREGATES = {
   [WS_METHODS.agentSessionsImport]: "workspace",
   [WS_METHODS.skillsScanImports]: "provider",
   [WS_METHODS.skillsImport]: "provider",
+  [WS_METHODS.nusaGateAccount]: "provider",
   [WS_METHODS.assetsCreateUrl]: "workspace",
   [WS_METHODS.assetsPersistChatAttachments]: "orchestration",
   [WS_METHODS.attachmentsCreateUploadUrl]: "workspace",

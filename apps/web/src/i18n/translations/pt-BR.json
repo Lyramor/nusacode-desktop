@@ -15878,14 +15878,38 @@
   "e747678bca485d48": ["Copiar versão ", ["version"]],
   "18040c4f55f3b533": "Versão",
   "fd1d2853467e6195": "Copiar versão",
+  "4023b306bfdb6e37": "Loading your balance",
+  "e3fa35db79e1d79d": "NusaGate Pass",
+  "6be9f8b08b7b25c5": "Pass",
+  "0f9f25efe1c59236": [["left"], " left of ", ["total"]],
+  "59a5274d047fbcc3": ["Until ", ["date"]],
+  "f69c70b6b725b33b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " request"],
+        "other": [["count"], " requests"]
+      }
+    ]
+  ],
+  "efa84b7ec9c35eb4": ["Since ", ["date"], ", from NusaCode on this computer"],
+  "3815e5892c9b2859": "Loading your usage",
   "2f2ea701220e5166": ["Updated ", ["time"]],
   "112460bad0510af3": "Sign out of NusaGate? This stops running threads. Thread history is kept.",
   "cd825d6cb779c50f": "Could not sign out. Try again.",
   "29dd6c661562b5c5": "Connect this computer to see your NusaGate account.",
   "d77ab2e2ea88bfc1": "NusaGate balance",
-  "e23c12c3b050384a": "NusaCode reports your balance after your next prompt.",
+  "c53b7a917c8ce69f": "Could not reach NusaGate, so this is the last balance seen.",
+  "fe7eaf322b48ad50": "Sign in to NusaGate to see your balance.",
+  "abb01986e8b6f0ce": "NusaGate refused the saved key. Sign in again to see your balance.",
+  "6f0c79f702335a4e": "Could not reach NusaGate. Check your connection and try again.",
   "6a99cc9f64fcd4e8": "Top up",
   "8be1cb0243229ac3": "Open NusaGate dashboard",
+  "ea6327707b176f88": "Usage this month",
+  "c5c79c75a9508fb6": "No usage yet. What each response costs shows up here once NusaCode answers.",
+  "71e0fc1e0891f8c4": "Per day, last 7 days",
+  "4e6284b5d2af1352": "No usage this month yet.",
   "3d24970273bd8c2c": [
     "Updated ",
     {
@@ -20121,6 +20145,19 @@
   ],
   "14c0cbf099871015": "Em",
   "449d7c48b8113f6a": "Hoje",
+  "1de9032a5496f9c2": "Last 7 days",
+  "ce9fc6f6047d41ab": "This month",
+  "dd6fd231c65d2764": "By model, this month",
+  "1e6a4b6f41c967b6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " response had no price, so its cost is not counted."],
+        "other": [["count"], " responses had no price, so their cost is not counted."]
+      }
+    ]
+  ],
   "e5ff1b8fe8ba62ee": "Opções de todos os menus de adiar, da mais próxima para a mais distante. Dias da semana significam o próximo depois de hoje.",
   "afdaed9cb0f89a4b": "Redefinir as opções de adiamento para o padrão",
   "66a753ad66627601": "Já passou hoje",
@@ -21824,8 +21861,11 @@
   "9648647691fbd9e4": "Alterar atalho",
   "5d79960ab601b701": "Escolher atalho",
   "37b3adb5c0ca481b": "NusaGate account",
-  "36457f35c7b6e607": "Shows after your first prompt",
+  "f65e5594c4ed8725": [["amount"], " left, until ", ["date"]],
   "8a135e63b19b5636": "Settings",
+  "1b4472584dde0305": "NusaGate refused your key.",
+  "13a5a2ba1b4df9a9": "Not signed in yet.",
+  "b97e910da85a0d48": "Could not load your balance",
   "1d012989125add7e": "Início do NusaCode",
   "aba2fe3ecdb4e1ed": [
     [

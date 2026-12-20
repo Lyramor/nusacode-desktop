@@ -217,6 +217,8 @@ export const RPC_REQUIRED_SCOPES = {
   [WS_METHODS.agentSessionsImport]: AuthOrchestrationOperateScope,
   // Lists skill folders in other agents' config, which only someone managing agents needs.
   [WS_METHODS.skillsScanImports]: AuthProvidersManageScope,
+  // Anyone who can read threads already sees the balance in their usage updates.
+  [WS_METHODS.nusaGateAccount]: AuthOrchestrationReadScope,
   [WS_METHODS.assetsCreateUrl]: AuthOrchestrationReadScope,
   [WS_METHODS.assetsPersistChatAttachments]: AuthOrchestrationOperateScope,
   [WS_METHODS.attachmentsCreateUploadUrl]: AuthOrchestrationOperateScope,

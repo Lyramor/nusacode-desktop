@@ -354,6 +354,7 @@ import {
 } from "@t3tools/shared/usageLimits";
 import * as AgentSessionScanner from "./project/AgentSessionScanner.ts";
 import * as SkillImport from "./provider/SkillImport.ts";
+import * as NusaGateAccount from "./provider/NusaGateAccount.ts";
 import * as AgentSessionImporter from "./project/AgentSessionImporter.ts";
 import * as UsageLimitSources from "./usage/UsageLimitSources.ts";
 import { requestUrl } from "./requestUrl.ts";
@@ -3422,6 +3423,7 @@ const layerWsRpc = (
         const agentSessionScanner = yield* AgentSessionScanner.AgentSessionScanner;
         const agentSessionImporter = yield* AgentSessionImporter.AgentSessionImporter;
         const skillImport = yield* SkillImport.SkillImport;
+        const nusaGateAccount = yield* NusaGateAccount.NusaGateAccount;
         const checkpointDiffQuery = yield* CheckpointDiffQuery.CheckpointDiffQuery;
         const nativeChildWork = yield* NativeChildWorkQuery.NativeChildWorkQuery;
         const externalLauncher = yield* ExternalLauncher.ExternalLauncher;
@@ -4727,6 +4729,7 @@ const layerWsRpc = (
             agentSessionImporter.importRecentAgentThreads(input),
           [WS_METHODS.skillsScanImports]: () => skillImport.scan,
           [WS_METHODS.skillsImport]: (input) => skillImport.importSkills(input),
+          [WS_METHODS.nusaGateAccount]: () => nusaGateAccount.read,
           [WS_METHODS.assetsCreateUrl]:
             /* Request instrumentation already owns the span; keep this helper in that context. */
             Effect.fnUntraced(function* (input) {
