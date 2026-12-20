@@ -355,6 +355,8 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   --radius-control: var(--radius);
   --radius-chip: calc(var(--radius) - 2px);
   --radius-card: calc(var(--radius) + 4px);
+  --shadow-popover: var(--studio-shadow-popover);
+  --shadow-window: var(--studio-shadow-window);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -564,25 +566,10 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
 }
 
 @utility dialog-glass {
-  background: color-mix(in srgb, var(--background) var(--glass-opacity), transparent);
+  background: color-mix(in srgb, var(--popover) var(--glass-opacity), transparent);
   @apply glass-backdrop;
-  border-color: color-mix(
-    in srgb,
-    color-mix(in srgb, var(--contrast-foreground) 10%, transparent),
-    var(--foreground) var(--appearance-contrast-border-boost)
-  );
-  box-shadow: 0 24px 64px -24px rgb(0 0 0 / 65%);
-
-  @variant dark {
-    border-color: color-mix(
-      in srgb,
-      color-mix(in srgb, var(--color-white) 8%, transparent),
-      var(--foreground) var(--appearance-contrast-border-boost)
-    );
-    box-shadow:
-      inset 0 1px rgb(255 255 255 / 4%),
-      0 24px 72px -20px rgb(0 0 0 / 90%);
-  }
+  border-color: var(--contrast-border);
+  box-shadow: var(--studio-shadow-window);
 
   @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
     background: var(--popover) !important;
@@ -611,12 +598,7 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   );
   -webkit-backdrop-filter: var(--glass-backdrop-filter, blur(var(--glass-blur)));
   backdrop-filter: var(--glass-backdrop-filter, blur(var(--glass-blur)));
-  border: 1px solid
-    color-mix(
-      in srgb,
-      color-mix(in srgb, var(--contrast-foreground) 10%, transparent),
-      var(--foreground) var(--appearance-contrast-border-boost)
-    );
+  border: 1px solid var(--contrast-border);
 
   @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
     background: var(--dropdown-glass-surface) !important;
@@ -1336,6 +1318,9 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   --code-str: #e8f3ee;
   --code-num: #f0be78;
   --code-dim: #769688;
+  /* The design's Shadow/Popover and Shadow/Window, tinted with the ink instead of black. */
+  --studio-shadow-popover: 0 8px 24px rgb(12 36 28 / 12%), 0 1px 3px rgb(12 36 28 / 6%);
+  --studio-shadow-window: 0 24px 64px rgb(12 36 28 / 16%), 0 2px 6px rgb(12 36 28 / 8%);
 
   --radius: 0.5rem;
   --background: var(--studio-bg);
@@ -1453,6 +1438,8 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
     --code-bg: #04100c;
     --code-bar: #091c15;
     --code-line: #163026;
+    --studio-shadow-popover: 0 12px 32px rgb(0 0 0 / 45%), 0 1px 3px rgb(0 0 0 / 30%);
+    --studio-shadow-window: 0 24px 72px rgb(0 0 0 / 60%), 0 2px 6px rgb(0 0 0 / 30%);
 
     --info-foreground: var(--color-blue-400);
     --read-aloud-block: color-mix(in srgb, var(--info) 22%, transparent);
