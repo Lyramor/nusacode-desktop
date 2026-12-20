@@ -1,11 +1,12 @@
 import { createFileRoute, redirect, useLocation, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { EnvironmentId, ProviderInstanceId } from "@t3tools/contracts";
+import { BUNDLED_AGENT_INSTANCE_ID, EnvironmentId, ProviderInstanceId } from "@t3tools/contracts";
 import * as Schema from "effect/Schema";
 import * as Option from "effect/Option";
 
 import { NoProjectsHero } from "../components/NoProjectsHero";
 import { DesktopSignInStep } from "../components/onboarding/DesktopSignInStep";
+import { NusaCodeOnboarding } from "../components/onboarding/NusaCodeOnboarding";
 import { WelcomePage } from "../components/onboarding/WelcomePage";
 import { useNewThreadHandler } from "../hooks/useHandleNewThread";
 import {
@@ -63,6 +64,26 @@ function WelcomeRouteView() {
   const openNewThread = useNewThreadHandler();
   if (waitingForCatalog) return null;
   if (environmentId === null || !isWelcomeRoute || dismissed) return <NoProjectsHero />;
+  // First-run setup, and Settings reopening it. Project import and another agent's Set up keep
+  // the older Welcome page, which has those parts.
+  if (
+    !reviewProjects &&
+    (setupInstanceId === undefined || setupInstanceId === BUNDLED_AGENT_INSTANCE_ID)
+  ) {
+    return (
+      <DesktopSignInStep enabled={!resumeAgents && setupInstanceId === undefined}>
+        <NusaCodeOnboarding
+          key={environmentId}
+          environmentId={environmentId}
+          initialStep={setupInstanceId === undefined ? "language" : "provider"}
+          onDone={async () => {
+            setDismissed(true);
+            await navigate({ to: "/", replace: true });
+          }}
+        />
+      </DesktopSignInStep>
+    );
+  }
   return (
     // Plain first-run setup only: a shortcut into one part of setup goes straight there.
     <DesktopSignInStep enabled={!reviewProjects && !resumeAgents && setupInstanceId === undefined}>

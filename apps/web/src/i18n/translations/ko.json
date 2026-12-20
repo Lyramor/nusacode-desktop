@@ -12441,9 +12441,36 @@
   ],
   "b56e9401514cd4dd": "설정을 완료할 수 없습니다",
   "33d42c9d59f5feb3": "설정을 저장할 수 없습니다. 다시 시도하세요.",
+  "c330c607af7aba49": "Could not change the language",
   "271368293f28803c": "환영합니다",
   "6736fa884520a914": "프로젝트 · 첫 에이전트가 준비된 후",
   "20ef7845b99603bb": "가져오는 중…",
+  "ba0a25a9a4a20b52": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Import ", ["count"], " skill"],
+        "other": ["Import ", ["count"], " skills"]
+      }
+    ]
+  ],
+  "3d85506cc4ed1037": "Bring your skills",
+  "2aeddf3b304e70e1": "NusaCode found skills from other coding agents on this computer. Check the ones you want to copy over.",
+  "2041bf011082c225": "Skills teach NusaCode how you like to work. NusaCode can copy them from other coding agents on this computer.",
+  "5d00d9aa80d62a93": "This connection cannot manage agents, so skills cannot be imported here.",
+  "8622ea5d29b34d30": "Could not look for skills from other agents.",
+  "5123d73032445042": "Copies only. Nothing is overwritten, and API keys and MCP servers stay behind.",
+  "89d35f96068fbc93": "Clear selection",
+  "077f0c90824b28b3": "No skills from other agents on this computer yet.",
+  "61616d1ca1fc12d7": [
+    "You can go on without them. Skills you put in ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " later are picked up too."
+  ],
   "e15b25bd53fb80a4": [
     [
       "count",
@@ -12460,12 +12487,40 @@
   "b1a86db39df18d54": "Signed in to NusaGate.",
   "95830e18c34351ef": "Sign in to start.",
   "46c87d388718625b": "Paste your key",
+  "909d9439042f8645": "NusaGate",
+  "964434c9f9d46b72": "Your OpenAI account",
+  "df02c6dbb9c86fce": "Your Anthropic account",
+  "bf4a1cd3da71dc49": "Your Cursor account",
+  "375d378d41f7d2ca": "A provider of your choice",
+  "958ecd03e86446f1": ["Could not turn on ", ["provider"]],
+  "4f9128f1dc10fe77": [["provider"], " is on"],
+  "0f9dda7d3cc05653": "Sign in to it in Settings > Providers.",
+  "7d8cd3814e22ae54": "Connect to NusaGate",
+  "e80f88ebcacbb335": "Every model runs through NusaGate and is billed in rupiah from your balance. Your key is kept on this computer.",
+  "52a0dd11e7d79c81": "Skip for now",
+  "75757cf89fdcb6ab": "Start using NusaCode",
+  "9a27cd5ca80e0516": [
+    "Signed in as ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "519021c30950aa74": "NusaCode still cannot sign in with this key. Check it and try again.",
   "9fc41571b5f7ae24": "Agent",
   "cd6a24c5e2e263c9": "Checking NusaCode…",
   "1215f416c95d5164": "NusaGate API key",
   "cfebf10d05a066bb": "Save key",
   "ba83d8b3eed83175": "Get a key on nusagate.com",
+  "86fb3bff76f6c5e6": [
+    "No account yet? Sign up at",
+    " ",
+    {
+      "t": "a",
+      "i": 1,
+      "c": "nusagate.com"
+    }
+  ],
   "919ecf535f41658e": "The key is stored on this computer, apart from your settings.",
   "51522b2c73725e02": [
     "Prompts are paid from your NusaGate balance in rupiah. Top up anytime at",
@@ -12477,8 +12532,26 @@
     },
     "."
   ],
+  "2d0e0520fb3a88f7": "Cancel",
+  "05d4666958422662": [
+    "Browser did not open?",
+    " ",
+    {
+      "t": "InlineButton",
+      "i": 1,
+      "c": [
+        "Open ",
+        {
+          "i": 2,
+          "v": "v"
+        },
+        " again"
+      ]
+    }
+  ],
   "3840c53faea46f11": "NusaCode is a coding agent that works in your projects. You pay only for what you use, in rupiah, from your NusaGate balance.",
   "f6859e1c9307666d": "Sign in with NusaGate",
+  "3d4ff48a730e1222": "Paste an API key",
   "79c9acda7b68c762": "Use an API key",
   "4e7792cd7816dfdd": [
     "No account yet? Create one or top up your balance at",
@@ -12491,6 +12564,28 @@
     "."
   ],
   "3dbeddf1b1b1dcfc": "This connection cannot manage agents.",
+  "757f52f25a61e54a": "Connected",
+  "d590497eb315cc34": "Recommended",
+  "60e17894564ae672": "Other providers use their own accounts and billing, not your NusaGate balance.",
+  "71ac3a2720136ee4": "On",
+  "ea47abbe295bd273": "You can set these up later in Settings > Providers.",
+  "3ebad564f0e8d1b3": "Could not import the skills",
+  "fa81783163722f35": "Nothing new to import",
+  "cf97377724afff48": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Imported ", ["count"], " skill"],
+        "other": ["Imported ", ["count"], " skills"]
+      }
+    ]
+  ],
+  "327e020be559f4a7": "They load from your next session.",
+  "7fb1e392720e5414": [
+    "They load from your next session. Skipped, already there or too large: ",
+    ["skippedNames"]
+  ],
   "5070baec7d0061a6": [
     "Approve NusaCode on ",
     {
@@ -12509,6 +12604,11 @@
   ],
   "6078803ad97c5aaa": "Open the page again",
   "336c07639649818f": "Could not open your browser. Open this link yourself:",
+  "b13dcb154f7209c3": "Checking your NusaGate sign-in…",
+  "37a3a5226f189958": "Pay in rupiah, only for what you use",
+  "9aafcadab2cc5ebc": "Dozens of models with one account",
+  "38c1f0b3999dcaf8": "Your key stays on this computer",
+  "09caf77168652f5c": "NusaCode still cannot sign in with this key. Check it and try again.",
   "7d5509b89344d487": [
     [
       "count",
@@ -17256,6 +17356,7 @@
   "7d01ccd5023dea7a": "자격 증명 확인 및 모델 불러오는 중…",
   "1930483bf4818623": "계정 확인 중…",
   "c9918080b3af98f3": "Checking your key…",
+  "9763d0c1611cf146": "Waiting for you to approve NusaCode in the browser",
   "c1e2527943943ded": "Checking your NusaGate sign-in…",
   "6bbf1d085aa8a36d": "NusaCode cannot start right now.",
   "2da10feda785e931": "Not signed in",
@@ -18277,6 +18378,21 @@
   "7be755d463d8e89c": "변경 사항 색상",
   "8093a166374c3111": "패널 애니메이션",
   "4289aa2fe13992f5": "언어",
+  "a0b307585cd80add": "Choose your language",
+  "229377d06ef4ee47": "The language of NusaCode's screens: menus, settings, and their messages. The agent still replies in whatever language you write in.",
+  "2127e59f53489f28": "Skip",
+  "2ef78dd63d161104": "Continue",
+  "1a612888e8fd605b": "Matches system",
+  "63ab5a9a117ce20d": "You can change this anytime in Settings > General.",
+  "2f84488893ca8154": "Language",
+  "00e0b94d1bd06951": "App display language",
+  "5e5fdae201362e28": "Skills",
+  "a4252bfc9daecbab": "Import and choose skills",
+  "0b6cd3da6d54e97e": "Provider",
+  "85a9d370f4b02075": "Connect NusaGate",
+  "b8a943b0468f12ef": "Setup steps",
+  "ae863ef371e6433f": "You can change all of this later in Settings.",
+  "5b750c8103638efd": "Back",
   "3ac964c639e5b2de": "시간 형식",
   "6a994710fa6038b8": "앱 내 알림",
   "34e6a30e96e3a25c": "프로젝트 그룹화",
