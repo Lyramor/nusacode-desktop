@@ -21448,6 +21448,7 @@
   "794c799ae95f95cd": "가격 없음",
   "f22f04439026c7a9": "토큰",
   "3a8a44f5481ddc85": "Instructions from the main agent",
+  "ee34180b06ffbbf6": "Tools it may use",
   "e04f13145dc71ca0": "Steps",
   "3fb5ef90870fef09": ["Used ", ["toolCalls"], " tool calls."],
   "ceec55e75f025fef": [["toolCalls"], " tool calls so far."],
@@ -21477,6 +21478,7 @@
       "v": "v"
     }
   ],
+  "4c456cfdf89e0192": "None. It can only answer from the instructions.",
   "23e85e791f98d1b0": "This sub-agent does not see your conversation. Its answer goes to the main agent.",
   "2179a0195ad64be8": "Running",
   "c8323748f14edec0": "Queued",

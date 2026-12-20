@@ -29,6 +29,46 @@ describe("compactDynamicToolOutput", () => {
     }
   });
 
+  it("keeps a NusaCode sub-agent's state, model and tools, and drops its text", () => {
+    const queued = {
+      content: [{ type: "text", text: "explorer: waiting for a free slot" }],
+      details: {
+        agent: "explorer",
+        model: "nusagate/deepseek-v4.1-flash",
+        tools: ["read", "ls"],
+        state: "queued",
+      },
+    };
+    expect(compactDynamicToolOutput(queued, "task")).toEqual({
+      subagent: {
+        state: "queued",
+        agent: "explorer",
+        model: "nusagate/deepseek-v4.1-flash",
+        tools: ["read", "ls"],
+      },
+    });
+    const done = {
+      content: [{ type: "text", text: "Private answer" }],
+      details: {
+        agent: "explorer",
+        toolCalls: 3,
+        durationMs: 9000,
+        usage: { input: 10, output: 5 },
+      },
+    };
+    expect(compactDynamicToolOutput(done, "task")).toEqual({
+      subagent: { agent: "explorer", toolCalls: 3, tokens: 15, durationMs: 9000 },
+    });
+    // Other tools keep their output to themselves.
+    expect(compactDynamicToolOutput(queued, "read")).toBeUndefined();
+    expect(
+      compactDynamicToolOutput(
+        { details: { tools: Array.from({ length: 40 }, () => "x") } },
+        "task",
+      ),
+    ).toBeUndefined();
+  });
+
   it("keeps a send_to_user message up to its limit, even in 3-byte characters", () => {
     const longest = "界".repeat(SEND_TO_USER_MAX_LENGTH);
     for (const sentMessage of ["Draft:\n\n> Hi Sam,", longest]) {
