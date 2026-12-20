@@ -487,6 +487,11 @@ export function ProposedPlanTimelineRow({
             : undefined
         }
       />
+      {row.proposedPlan.replacesAnswer && row.proposedPlan.runId ? (
+        <div className="mt-2">
+          <RunFooter runId={row.proposedPlan.runId} />
+        </div>
+      ) : null}
     </div>
   );
 }

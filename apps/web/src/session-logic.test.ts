@@ -885,6 +885,65 @@ describe("V2 session presentation", () => {
     }
   });
 
+  it("lets a plan stand in for the answer that said the same, and keeps other answers", () => {
+    const now = DateTime.makeUnsafe("2026-06-20T00:00:00.000Z");
+    const threadId = ThreadId.make("thread-plan-answer");
+    const runId = RunId.make("run-plan-answer");
+    const planId = PlanId.make("plan-answer");
+    const base = {
+      threadId,
+      runId,
+      nodeId: null,
+      providerThreadId: null,
+      providerTurnId: null,
+      nativeItemRef: null,
+      parentItemId: null,
+      status: "completed" as const,
+      title: null,
+      startedAt: now,
+      completedAt: now,
+      updatedAt: now,
+    };
+    const answer = (id: string, ordinal: number, text: string) =>
+      ({
+        ...base,
+        id: TurnItemId.make(id),
+        ordinal,
+        type: "assistant_message" as const,
+        messageId: MessageId.make(id),
+        text,
+        streaming: false,
+      }) satisfies OrchestrationV2TurnItem;
+    const items: ReadonlyArray<OrchestrationV2TurnItem> = [
+      answer("item-look", 0, "Let me look at the panel first."),
+      answer("item-plan-answer", 1, "Here is the plan.\n\n1. Add the tab\n"),
+      {
+        ...base,
+        id: TurnItemId.make("item-plan"),
+        ordinal: 2,
+        type: "proposed_plan",
+        planId,
+        markdown: "Here is the plan.\n\n1. Add the tab",
+        streaming: false,
+      },
+    ];
+    const entries = deriveTimelineEntriesFromVisibleTurnItems({
+      visibleTurnItems: items.map((item, position) => ({
+        position,
+        visibility: "local",
+        sourceThreadId: threadId,
+        sourceItemId: item.id,
+        item,
+      })),
+      optimisticMessages: [],
+    });
+
+    expect(entries.map((entry) => entry.id)).toEqual(["item-look", "item-plan"]);
+    expect(entries[1]?.kind === "proposed-plan" && entries[1].proposedPlan.replacesAnswer).toBe(
+      true,
+    );
+  });
+
   it("resolves attempt identity through V2 execution nodes", () => {
     const now = DateTime.makeUnsafe("2026-06-20T00:00:00.000Z");
     const threadId = ThreadId.make("thread-attempts");

@@ -2808,6 +2808,14 @@ describe("AcpAdapter", () => {
       assert.equal(planA.length, 2);
       assert.equal(planA[0]?.id, planA[1]?.id);
       assert.equal(planA[1]?.status, "superseded");
+      // A markdown plan arrives whole: its row is done while the plan stays open for approval.
+      assert.equal(planA[0]?.status, "active");
+      const planAItem = acp
+        .eventsOf("turn_item.updated")
+        .map((e) => e.turnItem)
+        .find((i) => i.type === "proposed_plan");
+      assert.equal(planAItem?.status, "completed");
+      assert.isFalse(planAItem?.type === "proposed_plan" && planAItem.streaming);
       assert.isDefined(planB);
       assert.notEqual(planA[0]?.id, planB?.id);
       const planC = plans.find(
