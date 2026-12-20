@@ -54,7 +54,13 @@ function row(item: OrchestrationV2TurnItem): OrchestrationV2ProjectedTurnItem {
 function task(
   ordinal: number,
   status: OrchestrationV2TurnItem["status"],
-  extra: { input?: unknown; outputOmitted?: boolean; toolName?: string; run?: RunId } = {},
+  extra: {
+    input?: unknown;
+    output?: unknown;
+    outputOmitted?: boolean;
+    toolName?: string;
+    run?: RunId;
+  } = {},
 ) {
   return row({
     ...base(ordinal, status, extra.run),
@@ -62,6 +68,7 @@ function task(
     toolName: extra.toolName ?? "task",
     input: extra.input ?? { agent: "explorer", prompt: `Look at package ${ordinal}` },
     ...(extra.outputOmitted ? { outputOmitted: true } : {}),
+    ...(extra.output === undefined ? {} : { output: extra.output, outputOmitted: true }),
   });
 }
 
@@ -121,6 +128,48 @@ describe("deriveSubagentTasks", () => {
     );
   });
 
+  it("uses the state the engine reported over the slot guess", () => {
+    const reported = (state: "queued" | "running") => ({
+      output: { subagent: { state, model: "nusagate/deepseek-v4.1-flash", tools: ["read", "ls"] } },
+    });
+    const rows = [
+      task(1, "running", reported("running")),
+      task(2, "running", reported("queued")),
+      task(3, "running"),
+      task(4, "running"),
+      task(5, "running"),
+      task(6, "running", reported("running")),
+    ];
+    const tasks = deriveSubagentTasks(rows, runId);
+    // A queued report is output too, but it is not proof the child started.
+    expect(tasks.map((entry) => entry.status)).toEqual([
+      "running",
+      "queued",
+      "running",
+      "running",
+      "running",
+      "running",
+    ]);
+    expect(tasks[0]?.report).toEqual({
+      state: "running",
+      model: "nusagate/deepseek-v4.1-flash",
+      tools: ["read", "ls"],
+    });
+    expect(tasks[2]?.report).toEqual({});
+  });
+
+  it("reads live numbers from the wire summary", () => {
+    const [entry] = deriveSubagentTasks(
+      [
+        task(1, "running", {
+          output: { subagent: { state: "running", toolCalls: 3, tokens: 1200 } },
+        }),
+      ],
+      runId,
+    );
+    expect(entry?.report).toMatchObject({ toolCalls: 3, tokens: 1200 });
+  });
+
   it("falls back to the default agent and maps a stop", () => {
     const [entry] = deriveSubagentTasks(
       [task(1, "interrupted", { input: { prompt: "x" } })],
@@ -138,6 +187,7 @@ describe("readSubagentResult", () => {
         details: {
           agent: "explorer",
           model: "nusagate/deepseek-v4.1-flash",
+          tools: ["read", "grep"],
           ok: true,
           toolCalls: 4,
           durationMs: 94_000,
@@ -146,6 +196,7 @@ describe("readSubagentResult", () => {
       }),
     ).toEqual({
       model: "nusagate/deepseek-v4.1-flash",
+      tools: ["read", "grep"],
       tokens: 18_200,
       toolCalls: 4,
       durationMs: 94_000,

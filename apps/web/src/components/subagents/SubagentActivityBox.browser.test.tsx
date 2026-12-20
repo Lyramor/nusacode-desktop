@@ -18,7 +18,7 @@ const runId = RunId.make("run");
 const at = DateTime.makeUnsafe("2026-12-20T10:00:00Z");
 const places = ["apps/web", "apps/server", "packages/contracts", "packages/shared", "apps/desktop"];
 
-function taskRow(ordinal: number, prompt: string, agent = "explorer") {
+function taskRow(ordinal: number, prompt: string, agent = "explorer", output?: unknown) {
   const item = {
     id: TurnItemId.make(`task-${ordinal}`),
     threadId,
@@ -37,6 +37,7 @@ function taskRow(ordinal: number, prompt: string, agent = "explorer") {
     type: "dynamic_tool",
     toolName: "task",
     input: { agent, prompt },
+    ...(output === undefined ? {} : { output, outputOmitted: true }),
   } as const;
   return {
     position: ordinal,
@@ -47,9 +48,18 @@ function taskRow(ordinal: number, prompt: string, agent = "explorer") {
   } satisfies OrchestrationV2ProjectedTurnItem;
 }
 
+// The first call reports its state like current engines; the rest are guessed from the queue
+// order like older ones.
 const rows = [
-  ...places.map((place, index) => taskRow(index + 1, `Cari pemakaian ProviderCost di ${place}`)),
-  taskRow(6, "Periksa tes yang terdampak", "reviewer"),
+  taskRow(1, `Cari pemakaian ProviderCost di ${places[0]}`, "explorer", {
+    subagent: { state: "running", tokens: 18_200 },
+  }),
+  ...places
+    .slice(1)
+    .map((place, index) => taskRow(index + 2, `Cari pemakaian ProviderCost di ${place}`)),
+  taskRow(6, "Periksa tes yang terdampak", "reviewer", {
+    subagent: { state: "queued", model: "nusagate/deepseek-v4.1-flash", tools: ["read", "grep"] },
+  }),
 ];
 
 function box(props: { runId?: RunId | null; onStop?: () => void } = {}) {
@@ -84,6 +94,8 @@ describe("SubagentActivityBox", () => {
       .toBeVisible();
     await expect.element(dialog.getByRole("listitem")).toHaveLength(6);
     await expect.element(dialog.getByText("Antre").first()).toBeVisible();
+    // Numbers follow the regional format, not the UI language.
+    await expect.element(dialog.getByText(/^18[.,]2\s?(?:K|rb) token$/u)).toBeVisible();
 
     await userEvent.click(dialog.getByRole("button", { name: "Hentikan semua" }));
     expect(onStop).toHaveBeenCalledTimes(1);
@@ -91,6 +103,10 @@ describe("SubagentActivityBox", () => {
     await userEvent.click(dialog.getByRole("button", { name: /reviewer/u }));
     await expect.element(dialog.getByText("Instruksi dari agent utama")).toBeVisible();
     await expect.element(dialog.getByText("Periksa tes yang terdampak").first()).toBeVisible();
+    const tools = dialog.getByRole("list", { name: "Tool yang boleh dipakai" });
+    await expect.element(tools.getByText("read")).toBeVisible();
+    await expect.element(tools.getByText("grep")).toBeVisible();
+    await expect.element(dialog.getByText("deepseek-v4.1-flash")).toBeVisible();
     await userEvent.click(dialog.getByRole("button", { name: "Semua agent" }));
     await expect.element(dialog.getByText("Peta agent")).toBeVisible();
   });

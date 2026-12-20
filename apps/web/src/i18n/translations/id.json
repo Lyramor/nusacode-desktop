@@ -22235,6 +22235,7 @@
   "794c799ae95f95cd": "Tanpa harga",
   "f22f04439026c7a9": "Token",
   "3a8a44f5481ddc85": "Instruksi dari agent utama",
+  "ee34180b06ffbbf6": "Tool yang boleh dipakai",
   "e04f13145dc71ca0": "Langkah",
   "3fb5ef90870fef09": ["Memakai ", ["toolCalls"], " panggilan tool."],
   "ceec55e75f025fef": [["toolCalls"], " panggilan tool sejauh ini."],
@@ -22264,6 +22265,7 @@
       "v": "v"
     }
   ],
+  "4c456cfdf89e0192": "Tidak ada. Agent ini hanya bisa menjawab dari instruksinya.",
   "23e85e791f98d1b0": "Sub-agent ini tidak melihat percakapanmu. Jawabannya dikirim ke agent utama.",
   "2179a0195ad64be8": "Berjalan",
   "c8323748f14edec0": "Antre",

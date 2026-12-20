@@ -72,11 +72,9 @@ export function SubagentMapDialog(props: SubagentMapDialogProps) {
 function useSubagentResult(
   environmentId: EnvironmentId,
   task: SubagentTask,
-  live: boolean,
 ): SubagentResultDetails {
-  // The wire strips a tool's output, so the numbers come from the full item. A settled call
-  // is read once; a live one rereads on each engine update while its detail is open.
-  const fetches = live || task.status === "completed" || task.status === "failed";
+  // Live numbers ride on the wire summary; only the answer needs the full item, once settled.
+  const fetches = task.status === "completed" || task.status === "failed";
   const detail = useTurnItemDetail(
     fetches
       ? {
@@ -88,7 +86,8 @@ function useSubagentResult(
       : null,
   );
   const item = detail.data?.item;
-  return item?.type === "dynamic_tool" ? readSubagentResult(item.output) : {};
+  const fetched = item?.type === "dynamic_tool" ? readSubagentResult(item.output) : {};
+  return { ...task.report, ...fetched };
 }
 
 function SubagentMapView(props: SubagentMapDialogProps) {
@@ -130,11 +129,7 @@ function SubagentMapView(props: SubagentMapDialogProps) {
                 key={task.id}
                 className="relative py-1 ps-6 before:absolute before:start-0 before:top-1/2 before:w-6 before:border-t before:border-border after:absolute after:inset-y-0 after:start-0 after:border-s after:border-border first:after:top-1/2 last:after:bottom-1/2"
               >
-                <SubagentCard
-                  task={task}
-                  environmentId={props.environmentId}
-                  onOpen={() => props.onSelect(task.id)}
-                />
+                <SubagentCard task={task} onOpen={() => props.onSelect(task.id)} />
               </li>
             ))}
           </ol>
@@ -158,14 +153,10 @@ function SubagentMapView(props: SubagentMapDialogProps) {
   );
 }
 
-function SubagentCard(props: {
-  readonly task: SubagentTask;
-  readonly environmentId: EnvironmentId;
-  readonly onOpen: () => void;
-}) {
+function SubagentCard(props: { readonly task: SubagentTask; readonly onOpen: () => void }) {
   const { task } = props;
   const format = useSubagentFormatters();
-  const result = useSubagentResult(props.environmentId, task, false);
+  const result = task.report;
   const settledMs =
     task.startedAtMs !== null && task.completedAtMs !== null
       ? task.completedAtMs - task.startedAtMs
@@ -218,7 +209,7 @@ function SubagentDetailView(props: {
   const { task } = props;
   const gt = useGT();
   const format = useSubagentFormatters();
-  const result = useSubagentResult(props.environmentId, task, true);
+  const result = useSubagentResult(props.environmentId, task);
   const settled = task.status === "completed" || task.status === "failed";
   const facts: Array<{ readonly label: string; readonly value: string }> = [];
   if (result.model !== undefined) {
@@ -274,6 +265,29 @@ function SubagentDetailView(props: {
               {task.instruction}
             </p>
           </DetailSection>
+          {result.tools === undefined ? null : (
+            <DetailSection title={gt`Tools it may use`}>
+              {result.tools.length === 0 ? (
+                <p className="text-sm text-muted-foreground">
+                  <T>None. It can only answer from the instructions.</T>
+                </p>
+              ) : (
+                <ul
+                  aria-label={gt`Tools it may use`}
+                  className="m-0 flex list-none flex-wrap gap-1.5 p-0"
+                >
+                  {result.tools.map((tool) => (
+                    <li
+                      key={tool}
+                      className="rounded-md bg-muted px-2 py-0.5 font-mono text-xs text-foreground"
+                    >
+                      {tool}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </DetailSection>
+          )}
           {toolCalls === undefined ? null : (
             <DetailSection title={gt`Steps`}>
               <p className="text-sm text-muted-foreground">
