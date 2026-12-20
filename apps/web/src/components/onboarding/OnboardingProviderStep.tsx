@@ -448,6 +448,7 @@ function Feature({
 
 const CODEX = ProviderDriverKind.make("codex");
 const CLAUDE = ProviderDriverKind.make("claudeAgent");
+// The `cursor` driver is Grok Build now; it keeps its old id.
 const CURSOR = ProviderDriverKind.make("cursor");
 const OPENCODE = ProviderDriverKind.make("opencode");
 
@@ -522,7 +523,7 @@ const HIDDEN_PROVIDERS = [CODEX, CLAUDE, CURSOR, OPENCODE];
 const PROVIDER_NAMES: Partial<Record<ProviderDriverKind, string>> = {
   [CODEX]: "Codex",
   [CLAUDE]: "Claude",
-  [CURSOR]: "Cursor",
+  [CURSOR]: "Grok Build",
   [OPENCODE]: "OpenCode",
 };
 
@@ -542,7 +543,7 @@ export function AddProviderMenu({
   const accounts: Partial<Record<ProviderDriverKind, string>> = {
     [CODEX]: gt`Your OpenAI account`,
     [CLAUDE]: gt`Your Anthropic account`,
-    [CURSOR]: gt`Your Cursor account`,
+    [CURSOR]: gt`Your Grok Build account`,
     [OPENCODE]: gt`A provider of your choice`,
   };
   return (

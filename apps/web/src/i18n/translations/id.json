@@ -13138,7 +13138,7 @@
   "909d9439042f8645": "NusaGate",
   "964434c9f9d46b72": "Akun OpenAI kamu",
   "df02c6dbb9c86fce": "Akun Anthropic kamu",
-  "bf4a1cd3da71dc49": "Akun Cursor kamu",
+  "34e1ebab240ea55c": "Akun Grok Build kamu",
   "375d378d41f7d2ca": "Provider pilihanmu sendiri",
   "958ecd03e86446f1": ["Gagal mengaktifkan ", ["provider"]],
   "4f9128f1dc10fe77": [["provider"], " sudah aktif"],
@@ -13252,7 +13252,7 @@
   ],
   "6078803ad97c5aaa": "Buka halamannya lagi",
   "336c07639649818f": "Browser kamu tidak bisa dibuka. Buka tautan ini sendiri:",
-  "b13dcb154f7209c3": "Mengecek status masuk NusaGate…",
+  "b13dcb154f7209c3": "Memeriksa status masuk NusaGate kamu…",
   "37a3a5226f189958": "Bayar pakai rupiah, sesuai pemakaian",
   "9aafcadab2cc5ebc": "Puluhan model dalam satu akun",
   "38c1f0b3999dcaf8": "Key tersimpan di komputer ini",
@@ -15753,14 +15753,6 @@
       "v": "v"
     },
     " lalu"
-  ],
-  "b13dcb154f7209c3": "Memeriksa status masuk NusaGate kamu…",
-  "9a27cd5ca80e0516": [
-    "Masuk sebagai ",
-    {
-      "i": 1,
-      "v": "v"
-    }
   ],
   "ac00dc3c94a9bf33": "Sudah masuk ke NusaGate",
   "556ab79d9cd249c7": "Belum masuk ke NusaGate",

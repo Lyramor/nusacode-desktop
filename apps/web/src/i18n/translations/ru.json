@@ -14235,7 +14235,7 @@
   "909d9439042f8645": "NusaGate",
   "964434c9f9d46b72": "Your OpenAI account",
   "df02c6dbb9c86fce": "Your Anthropic account",
-  "bf4a1cd3da71dc49": "Your Cursor account",
+  "34e1ebab240ea55c": "Your Grok Build account",
   "375d378d41f7d2ca": "A provider of your choice",
   "958ecd03e86446f1": ["Could not turn on ", ["provider"]],
   "4f9128f1dc10fe77": [["provider"], " is on"],
@@ -16998,14 +16998,6 @@
       "v": "v"
     },
     " ago"
-  ],
-  "b13dcb154f7209c3": "Checking your NusaGate sign-in…",
-  "9a27cd5ca80e0516": [
-    "Signed in as ",
-    {
-      "i": 1,
-      "v": "v"
-    }
   ],
   "ac00dc3c94a9bf33": "Signed in to NusaGate",
   "556ab79d9cd249c7": "Not signed in to NusaGate",
