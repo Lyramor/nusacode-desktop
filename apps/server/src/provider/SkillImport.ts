@@ -1,5 +1,4 @@
 import {
-  BUNDLED_AGENT_INSTANCE_ID,
   SkillImportError,
   type SkillImportCandidate,
   type SkillImportInput,
@@ -15,6 +14,7 @@ import * as Path from "effect/Path";
 import type { PlatformError } from "effect/PlatformError";
 
 import * as Settings from "../serverSettings.ts";
+import { nusaCodeHome } from "./nusaCodeHome.ts";
 
 // Kept in step with the NusaCode CLI's import (pack/extensions/setup.ts), so the desktop and
 // `/setup` find and copy the same skills.
@@ -31,7 +31,6 @@ const MAX_SKILL_DEPTH = 3;
 const MAX_SKILL_BYTES = 5_000_000;
 const MAX_DESCRIPTION_LENGTH = 160;
 const SKILL_NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const HOME_ENV = "NUSACODE_HOME";
 
 interface FoundSkill {
   readonly name: string;
@@ -114,13 +113,7 @@ const make = Effect.gen(function* () {
     const userHome = yield* HostProcess.HomeDirectory;
     const environment = yield* HostProcess.Environment;
     const settings = yield* serverSettings.getSettings.pipe(Effect.orElseSucceed(() => null));
-    const instanceHome = settings?.providerInstances[BUNDLED_AGENT_INSTANCE_ID]?.environment?.find(
-      (variable) => variable.name === HOME_ENV,
-    )?.value;
-    const configured =
-      (typeof instanceHome === "string" ? instanceHome.trim() : "") ||
-      environment[HOME_ENV]?.trim();
-    const nusacodeHome = configured ? path.resolve(configured) : path.join(userHome, ".nusacode");
+    const nusacodeHome = nusaCodeHome(settings, environment, userHome, path);
     return { userHome, skillsDir: path.join(nusacodeHome, "skills") };
   });
 
