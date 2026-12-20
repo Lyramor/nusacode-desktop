@@ -5971,7 +5971,7 @@
   "cae675e4fe1f0bae": ["återställs om ", ["duration"]],
   "57b9b005b24f55c5": "Oformaterad text",
   "d09775b3946ffc98": "Assembly",
-  "2e90146a23faa738": "Fråga vad som helst. @ filer, $ färdigheter, / kommandon",
+  "a1425ac86c78fa97": "Ask NusaCode anything. Type / for commands, @ for files.",
   "33d049d4935616a6": "Snabbmeny",
   "e692e031f82cd6d3": "Redigerare",
   "9cabf6351248fa9d": "Öppna i redigerare",
@@ -9478,6 +9478,7 @@
   "5ccdfad88d67abce": "Trådens sökväg",
   "e250dd3ecc9f364a": ["Öppna överordnad tråd: ", ["title"]],
   "8db02b98d4297404": ["Trådåtgärder för ", ["title"]],
+  "b589f35e5c9fa802": ["Branch ", ["branch"]],
   "6776c8c65bce6d94": [
     "Ny tråd i ",
     {
@@ -9682,6 +9683,10 @@
   "71469d9788f25f92": "Klicka för att behålla hela historiken",
   "5ee0a4ddf93a60c6": "Behåll",
   "5f99025eb98f010d": "Komprimera",
+  "450e4e38f75f3e1c": "Normal",
+  "98e1b93a29ef3266": "Plan",
+  "2ee96dc9f1417918": "Ask",
+  "dbc21f10bed68e75": "Agent mode",
   "10365074973908d6": "Röstinmatningen misslyckades",
   "0c9a4cf1a81a384e": ["Laddar ned modell ", ["percent"], " %"],
   "b40f317a248dc666": "Spelar in",
@@ -9794,6 +9799,8 @@
   "99c183d2407cd36d": "Lägg till ett projekt för att starta",
   "90f531e74be9f1ea": ["Vad ska vi bygga i ", ["project"], "?"],
   "e89f7d6b263386e0": "Vad ska vi bygga?",
+  "dc3ca41a5387318e": "Recently opened",
+  "7fd4269dd4071dff": "Running",
   "2c283e575bd29741": "Media",
   "b03fcaabf3fbb5a4": "Visa skärmbild",
   "f25f86888fdd2484": "Visa tillgänglighets-JSON",
@@ -10214,7 +10221,16 @@
   "0cd7bc65f49511c7": "Planen sparades i arbetsytan",
   "63dd1b5421a581ed": "Kunde inte spara planen",
   "a5f71ece2dcb7510": "Ett fel uppstod när den skulle sparas.",
-  "aa777039f667dfd0": "Plan",
+  "4101f92b3ad7578c": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " step"],
+        "other": [["count"], " steps"]
+      }
+    ]
+  ],
   "edc383735f7efaa6": "Planåtgärder",
   "b873028b281c2720": "Kopierat!",
   "493f112918702671": "Kopiera till urklipp",
@@ -10891,6 +10907,8 @@
   "afe99176d9110617": "Forka från det här svaret",
   "cd0f6649cd53d48f": ["This turn cost at least ", ["cost"], ". Some replies had no price."],
   "f58f31b0fd6d1e07": ["This turn cost ", ["cost"]],
+  "35dbf62f999ffa4a": [["seconds"], " sec"],
+  "8e24e0010899e2b5": [["minutes"], " min ", ["seconds"], " sec"],
   "11fc20f20336b19a": "Svara på det här svaret",
   "f6958f38dc87c712": "Forka från det här svaret",
   "72f8e14b1246d224": "Svara på det här svaret",
@@ -21663,8 +21681,11 @@
   "a294d1740aa48375": "Tryck på kortkommando…",
   "9648647691fbd9e4": "Ändra kortkommando",
   "5d79960ab601b701": "Välj kortkommando",
-  "2fbd421139ce3c29": "Gå tillbaka",
-  "c4828c33d09ed09c": "Gå framåt",
+  "37b3adb5c0ca481b": "NusaGate account",
+  "d77ab2e2ea88bfc1": "NusaGate balance",
+  "36457f35c7b6e607": "Shows after your first prompt",
+  "6a99cc9f64fcd4e8": "Top up",
+  "8a135e63b19b5636": "Settings",
   "1d012989125add7e": "NusaCode start",
   "aba2fe3ecdb4e1ed": [
     [
@@ -21749,8 +21770,10 @@
   "ec7b0cdfbad3781b": "Senaste sökningar",
   "864ca44018ff0359": "Rensa sökhistorik",
   "fb3e47fd490abb12": "Rensa trådsökningen",
+  "bafadaaecbd66923": "Projects",
   "dc86c8aff6df73a3": ["Ny tråd i aktuellt projekt: Shift+klick (", ["shortcut"], ")"],
   "632c589328065f7f": "Ny tråd i aktuellt projekt: Shift+klick",
+  "e11f091011961317": "Search threads",
   "0470729a34dd357e": [
     "Använder ",
     ["usage"],

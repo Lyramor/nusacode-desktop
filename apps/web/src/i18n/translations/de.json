@@ -6066,7 +6066,7 @@
   "cae675e4fe1f0bae": ["wird in ", ["duration"], " zurückgesetzt"],
   "57b9b005b24f55c5": "Nur Text",
   "d09775b3946ffc98": "Assembly",
-  "2e90146a23faa738": "Frag einfach. @ Dateien, $ Skills, / Befehle",
+  "a1425ac86c78fa97": "Ask NusaCode anything. Type / for commands, @ for files.",
   "33d049d4935616a6": "Kontextmenü",
   "e692e031f82cd6d3": "Editor",
   "9cabf6351248fa9d": "Im Editor öffnen",
@@ -9608,6 +9608,7 @@
   "5ccdfad88d67abce": "Thread-Pfad",
   "e250dd3ecc9f364a": ["Übergeordneten Thread öffnen: ", ["title"]],
   "8db02b98d4297404": ["Thread-Aktionen für ", ["title"]],
+  "b589f35e5c9fa802": ["Branch ", ["branch"]],
   "6776c8c65bce6d94": [
     "Neuer Thread in ",
     {
@@ -9812,6 +9813,10 @@
   "71469d9788f25f92": "Klicken, um den vollständigen Verlauf zu behalten",
   "5ee0a4ddf93a60c6": "Behalten",
   "5f99025eb98f010d": "Komprimieren",
+  "450e4e38f75f3e1c": "Normal",
+  "98e1b93a29ef3266": "Plan",
+  "2ee96dc9f1417918": "Ask",
+  "dbc21f10bed68e75": "Agent mode",
   "10365074973908d6": "Spracheingabe fehlgeschlagen",
   "0c9a4cf1a81a384e": ["Modell wird heruntergeladen ", ["percent"], " %"],
   "b40f317a248dc666": "Aufnahme",
@@ -9929,6 +9934,8 @@
   "99c183d2407cd36d": "Füge ein Projekt hinzu, um zu starten",
   "90f531e74be9f1ea": ["Was sollen wir in ", ["project"], " bauen?"],
   "e89f7d6b263386e0": "Was sollen wir bauen?",
+  "dc3ca41a5387318e": "Recently opened",
+  "7fd4269dd4071dff": "Running",
   "2c283e575bd29741": "Medien",
   "b03fcaabf3fbb5a4": "Screenshot anzeigen",
   "f25f86888fdd2484": "Barrierefreiheits-JSON anzeigen",
@@ -10347,7 +10354,16 @@
   "0cd7bc65f49511c7": "Plan im Arbeitsbereich gespeichert",
   "63dd1b5421a581ed": "Plan konnte nicht gespeichert werden",
   "a5f71ece2dcb7510": "Beim Speichern ist ein Fehler aufgetreten.",
-  "aa777039f667dfd0": "Plan",
+  "4101f92b3ad7578c": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " step"],
+        "other": [["count"], " steps"]
+      }
+    ]
+  ],
   "edc383735f7efaa6": "Planaktionen",
   "b873028b281c2720": "Kopiert!",
   "493f112918702671": "In die Zwischenablage kopieren",
@@ -11057,6 +11073,8 @@
   "afe99176d9110617": "Ab dieser Antwort forken",
   "cd0f6649cd53d48f": ["This turn cost at least ", ["cost"], ". Some replies had no price."],
   "f58f31b0fd6d1e07": ["This turn cost ", ["cost"]],
+  "35dbf62f999ffa4a": [["seconds"], " sec"],
+  "8e24e0010899e2b5": [["minutes"], " min ", ["seconds"], " sec"],
   "11fc20f20336b19a": "Auf diese Antwort antworten",
   "f6958f38dc87c712": "Ab dieser Antwort forken",
   "72f8e14b1246d224": "Auf diese Antwort antworten",
@@ -21851,8 +21869,11 @@
   "a294d1740aa48375": "Tastenkürzel drücken…",
   "9648647691fbd9e4": "Tastenkürzel ändern",
   "5d79960ab601b701": "Tastenkürzel wählen",
-  "2fbd421139ce3c29": "Zurück",
-  "c4828c33d09ed09c": "Vorwärts",
+  "37b3adb5c0ca481b": "NusaGate account",
+  "d77ab2e2ea88bfc1": "NusaGate balance",
+  "36457f35c7b6e607": "Shows after your first prompt",
+  "6a99cc9f64fcd4e8": "Top up",
+  "8a135e63b19b5636": "Settings",
   "1d012989125add7e": "T3-Code-Startseite",
   "aba2fe3ecdb4e1ed": [
     [
@@ -21938,8 +21959,10 @@
   "ec7b0cdfbad3781b": "Letzte Suchanfragen",
   "864ca44018ff0359": "Suchverlauf löschen",
   "fb3e47fd490abb12": "Thread-Suche leeren",
+  "bafadaaecbd66923": "Projects",
   "dc86c8aff6df73a3": ["Neuer Thread im aktuellen Projekt: Shift+Klick (", ["shortcut"], ")"],
   "632c589328065f7f": "Neuer Thread im aktuellen Projekt: Shift+Klick",
+  "e11f091011961317": "Search threads",
   "0470729a34dd357e": [
     "Belegt ",
     ["usage"],

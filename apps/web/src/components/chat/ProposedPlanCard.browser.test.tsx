@@ -47,3 +47,18 @@ it("lays out a right-to-left plan title from the right so truncation keeps its o
 
   await expect.element(screen.getByRole("heading", { level: 3 })).toHaveAttribute("dir", "rtl");
 });
+
+it("counts the plan's numbered steps but not the details nested under them", async () => {
+  await using screen = await render(
+    <ProposedPlanCard
+      planMarkdown={
+        "# Sub-agent panel\n\n1. Add the tab\n2. Read the events\n   1. Store them\n3. Draw the tree"
+      }
+      environmentId={EnvironmentId.make("environment-local")}
+      cwd="/workspace"
+      workspaceRoot="/workspace"
+    />,
+  );
+
+  await expect.element(screen.getByText("3 steps", { exact: true })).toBeVisible();
+});

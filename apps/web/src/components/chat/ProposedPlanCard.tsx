@@ -1,6 +1,6 @@
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
 import { proposedPlanTitle, stripDisplayedPlanMarkdown } from "@t3tools/shared/proposedPlanText";
-import { msg, T, useGT, useMessages, Var } from "gt-react";
+import { msg, part as gtPart, plural, T, useGT, useMessages, Var } from "gt-react";
 import { memo, useState, useId, type ComponentProps } from "react";
 import { AssistantCitationSource } from "./AssistantCitationSource";
 import { findRevealRef } from "./markdownFindContext";
@@ -20,13 +20,12 @@ import {
   normalizePlanMarkdownForExport,
 } from "../../proposedPlan";
 import ChatMarkdown from "../ChatMarkdown";
-import { EllipsisIcon } from "lucide-react";
+import { EllipsisIcon, ListChecksIcon } from "lucide-react";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from "../ui/menu";
 import { cn } from "~/lib/utils";
 import { textDirection } from "~/textDirection";
-import { Badge } from "../ui/badge";
 import {
   Dialog,
   DialogDescription,
@@ -101,6 +100,8 @@ export const ProposedPlanCard = memo(function ProposedPlanCard({
     },
   });
   const title = proposedPlanTitle(planMarkdown) ?? gt`Proposed plan`;
+  // Only the top level counts: nested items are details of a step, not steps of their own.
+  const stepCount = planMarkdown.match(/^\d+[.)]\s/gm)?.length ?? 0;
   const canCollapse = planMarkdown.length > 900 || planMarkdown.split(/\r\n?|\n/, 21).length > 20;
   const displayedPlanMarkdown = stripDisplayedPlanMarkdown(planMarkdown);
   const collapsedPreview = canCollapse
@@ -185,11 +186,10 @@ export const ProposedPlanCard = memo(function ProposedPlanCard({
   };
 
   return (
-    <div className="rounded-2xl border border-border/80 bg-card/70 p-4 sm:p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="rounded-xl border border-border bg-card p-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-border border-b pb-3">
         <div className="flex min-w-0 items-center gap-2">
-          <Badge variant="secondary">{gt({ context: "badge, noun" })`Plan`}</Badge>
-          {}
+          <ListChecksIcon aria-hidden className="size-4 shrink-0 text-muted-foreground" />
           <h3
             data-thread-find-text="true"
             className="truncate text-sm font-medium text-foreground"
@@ -198,32 +198,49 @@ export const ProposedPlanCard = memo(function ProposedPlanCard({
             {title}
           </h3>
         </div>
-        <Menu>
-          <MenuTrigger
-            render={<Button aria-label={gt`Plan actions`} size="icon-xs" variant="outline" />}
-          >
-            <EllipsisIcon aria-hidden="true" className="size-4" />
-          </MenuTrigger>
-          <MenuPopup align="end">
-            <MenuItem onClick={handleCopyPlan}>
-              {isCopied ? gt`Copied!` : gt`Copy to clipboard`}
-            </MenuItem>
-            <MenuItem onClick={handleDownload}>
-              <T>Download as markdown</T>
-            </MenuItem>
-            <MenuItem
-              onClick={openSaveDialog}
-              disabled={!canWriteFiles || !workspaceRoot || isSavingToWorkspace}
+        <div className="ms-auto flex items-center gap-2">
+          {stepCount > 0 ? (
+            <span className="text-muted-foreground text-xs tabular-nums">
+              {gt`${plural(
+                { count: stepCount },
+                {
+                  one: gtPart`${{ count: stepCount }} step`,
+                  other: gtPart`${{ count: stepCount }} steps`,
+                },
+              )}`}
+            </span>
+          ) : null}
+          <Menu>
+            <MenuTrigger
+              render={<Button aria-label={gt`Plan actions`} size="icon-xs" variant="outline" />}
             >
-              <T>Save to workspace</T>
-            </MenuItem>
-          </MenuPopup>
-        </Menu>
+              <EllipsisIcon aria-hidden="true" className="size-4" />
+            </MenuTrigger>
+            <MenuPopup align="end">
+              <MenuItem onClick={handleCopyPlan}>
+                {isCopied ? gt`Copied!` : gt`Copy to clipboard`}
+              </MenuItem>
+              <MenuItem onClick={handleDownload}>
+                <T>Download as markdown</T>
+              </MenuItem>
+              <MenuItem
+                onClick={openSaveDialog}
+                disabled={!canWriteFiles || !workspaceRoot || isSavingToWorkspace}
+              >
+                <T>Save to workspace</T>
+              </MenuItem>
+            </MenuPopup>
+          </Menu>
+        </div>
       </div>
-      <div className="mt-4">
+      <div className="mt-3">
         <div
           ref={revealRef}
-          className={cn("relative", isCollapsed && "max-h-104 overflow-hidden")}
+          // The steps read as rows split by a hairline, like the rest of the plan card.
+          className={cn(
+            "relative [&_ol>li+li]:border-border [&_ol>li+li]:border-t [&_ol>li]:py-2",
+            isCollapsed && "max-h-104 overflow-hidden",
+          )}
           data-thread-find-text="true"
           data-thread-find-fold={isCollapsed ? "" : undefined}
         >

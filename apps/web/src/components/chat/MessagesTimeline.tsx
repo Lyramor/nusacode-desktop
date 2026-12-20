@@ -179,6 +179,7 @@ import {
   useIncrementalTimelineRows,
   useStableRows,
   useStableRunCosts,
+  useStableRunFacts,
 } from "./useTimelineRows";
 import type { ThreadStructure } from "@t3tools/client-runtime/state/models";
 import { useClientSettings } from "../../hooks/useSettings";
@@ -885,6 +886,7 @@ const ConversationTimeline = memo(function ConversationTimeline({
   // Run status/timestamps change per stream event; keep them out of shared row context.
   const runs = useStableHandoffRuns(runsProp);
   const runCosts = useStableRunCosts(costProjection);
+  const runFacts = useStableRunFacts(costProjection);
   const minimapItems = deriveTimelineMinimapItems(rows);
   const minimapRowIndices = minimapItems.map((item) => item.rowIndex);
   const restoreRowIndex = restoringThreadPosition
@@ -1530,6 +1532,7 @@ const ConversationTimeline = memo(function ConversationTimeline({
     skills,
     runs,
     runCosts,
+    runFacts,
     activeThreadEnvironmentId,
     onRevertToTurnCount,
     onRunShellCommand,

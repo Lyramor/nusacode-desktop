@@ -6010,7 +6010,7 @@
   "cae675e4fe1f0bae": ["renova em ", ["duration"]],
   "57b9b005b24f55c5": "Texto simples",
   "d09775b3946ffc98": "Assembly",
-  "2e90146a23faa738": "Pergunte qualquer coisa. @ arquivos, $ skills, / comandos",
+  "a1425ac86c78fa97": "Ask NusaCode anything. Type / for commands, @ for files.",
   "33d049d4935616a6": "Menu de contexto",
   "e692e031f82cd6d3": "Editor",
   "9cabf6351248fa9d": "Abrir no editor",
@@ -9562,6 +9562,7 @@
   "5ccdfad88d67abce": "Trilha da thread",
   "e250dd3ecc9f364a": ["Abrir a thread principal: ", ["title"]],
   "8db02b98d4297404": ["Ações da thread ", ["title"]],
+  "b589f35e5c9fa802": ["Branch ", ["branch"]],
   "6776c8c65bce6d94": [
     "Nova thread em ",
     {
@@ -9766,6 +9767,10 @@
   "71469d9788f25f92": "Clique para manter o histórico completo",
   "5ee0a4ddf93a60c6": "Manter",
   "5f99025eb98f010d": "Compactar",
+  "450e4e38f75f3e1c": "Normal",
+  "98e1b93a29ef3266": "Plan",
+  "2ee96dc9f1417918": "Ask",
+  "dbc21f10bed68e75": "Agent mode",
   "10365074973908d6": "Falha na entrada de voz",
   "0c9a4cf1a81a384e": ["Baixando o modelo ", ["percent"], "%"],
   "b40f317a248dc666": "Gravando",
@@ -9878,6 +9883,8 @@
   "99c183d2407cd36d": "Adicione um projeto para começar",
   "90f531e74be9f1ea": ["O que vamos construir em ", ["project"], "?"],
   "e89f7d6b263386e0": "O que vamos construir?",
+  "dc3ca41a5387318e": "Recently opened",
+  "7fd4269dd4071dff": "Running",
   "2c283e575bd29741": "Mídia",
   "b03fcaabf3fbb5a4": "Mostrar captura de tela",
   "f25f86888fdd2484": "Mostrar JSON de acessibilidade",
@@ -10294,7 +10301,16 @@
   "0cd7bc65f49511c7": "Plano salvo no workspace",
   "63dd1b5421a581ed": "Não foi possível salvar o plano",
   "a5f71ece2dcb7510": "Ocorreu um erro ao salvar.",
-  "aa777039f667dfd0": "Plano",
+  "4101f92b3ad7578c": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " step"],
+        "other": [["count"], " steps"]
+      }
+    ]
+  ],
   "edc383735f7efaa6": "Ações do plano",
   "b873028b281c2720": "Copiado!",
   "493f112918702671": "Copiar para a área de transferência",
@@ -10966,6 +10982,8 @@
   "afe99176d9110617": "Criar fork a partir desta resposta",
   "cd0f6649cd53d48f": ["This turn cost at least ", ["cost"], ". Some replies had no price."],
   "f58f31b0fd6d1e07": ["This turn cost ", ["cost"]],
+  "35dbf62f999ffa4a": [["seconds"], " sec"],
+  "8e24e0010899e2b5": [["minutes"], " min ", ["seconds"], " sec"],
   "11fc20f20336b19a": "Responder a esta resposta",
   "f6958f38dc87c712": "Criar fork a partir desta resposta",
   "72f8e14b1246d224": "Responder a esta resposta",
@@ -21795,8 +21813,11 @@
   "a294d1740aa48375": "Pressione o atalho…",
   "9648647691fbd9e4": "Alterar atalho",
   "5d79960ab601b701": "Escolher atalho",
-  "2fbd421139ce3c29": "Voltar",
-  "c4828c33d09ed09c": "Avançar",
+  "37b3adb5c0ca481b": "NusaGate account",
+  "d77ab2e2ea88bfc1": "NusaGate balance",
+  "36457f35c7b6e607": "Shows after your first prompt",
+  "6a99cc9f64fcd4e8": "Top up",
+  "8a135e63b19b5636": "Settings",
   "1d012989125add7e": "Início do NusaCode",
   "aba2fe3ecdb4e1ed": [
     [
@@ -21882,8 +21903,10 @@
   "ec7b0cdfbad3781b": "Pesquisas recentes",
   "864ca44018ff0359": "Limpar histórico de pesquisa",
   "fb3e47fd490abb12": "Limpar pesquisa de threads",
+  "bafadaaecbd66923": "Projects",
   "dc86c8aff6df73a3": ["Nova thread no projeto atual: Shift+clique (", ["shortcut"], ")"],
   "632c589328065f7f": "Nova thread no projeto atual: Shift+clique",
+  "e11f091011961317": "Search threads",
   "0470729a34dd357e": [
     "Usando ",
     ["usage"],

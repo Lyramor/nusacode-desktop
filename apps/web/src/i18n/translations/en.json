@@ -5898,7 +5898,7 @@
   "cae675e4fe1f0bae": ["resets in ", ["duration"]],
   "57b9b005b24f55c5": "Plain text",
   "d09775b3946ffc98": "Assembly",
-  "2e90146a23faa738": "Ask anything. @ files, $ skills, / commands",
+  "a1425ac86c78fa97": "Ask NusaCode anything. Type / for commands, @ for files.",
   "33d049d4935616a6": "Context menu",
   "e692e031f82cd6d3": "Editor",
   "9cabf6351248fa9d": "Open in editor",
@@ -9379,6 +9379,7 @@
   "5ccdfad88d67abce": "Thread breadcrumb",
   "e250dd3ecc9f364a": ["Open parent thread: ", ["title"]],
   "8db02b98d4297404": ["Thread actions for ", ["title"]],
+  "b589f35e5c9fa802": ["Branch ", ["branch"]],
   "6776c8c65bce6d94": [
     "New thread in ",
     {
@@ -9571,6 +9572,10 @@
   "71469d9788f25f92": "Click to keep full history",
   "5ee0a4ddf93a60c6": "Keep",
   "5f99025eb98f010d": "Compact",
+  "450e4e38f75f3e1c": "Normal",
+  "98e1b93a29ef3266": "Plan",
+  "2ee96dc9f1417918": "Ask",
+  "dbc21f10bed68e75": "Agent mode",
   "10365074973908d6": "Voice input failed",
   "0c9a4cf1a81a384e": ["Downloading model ", ["percent"], "%"],
   "b40f317a248dc666": "Recording",
@@ -9683,6 +9688,8 @@
   "99c183d2407cd36d": "Add a project to start",
   "90f531e74be9f1ea": ["What should we build in ", ["project"], "?"],
   "e89f7d6b263386e0": "What should we build?",
+  "dc3ca41a5387318e": "Recently opened",
+  "7fd4269dd4071dff": "Running",
   "2c283e575bd29741": "Media",
   "b03fcaabf3fbb5a4": "Show screenshot",
   "f25f86888fdd2484": "Show accessibility JSON",
@@ -10100,7 +10107,16 @@
   "0cd7bc65f49511c7": "Plan saved to workspace",
   "63dd1b5421a581ed": "Could not save plan",
   "a5f71ece2dcb7510": "An error occurred while saving.",
-  "aa777039f667dfd0": "Plan",
+  "4101f92b3ad7578c": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " step"],
+        "other": [["count"], " steps"]
+      }
+    ]
+  ],
   "edc383735f7efaa6": "Plan actions",
   "b873028b281c2720": "Copied!",
   "493f112918702671": "Copy to clipboard",
@@ -10765,6 +10781,8 @@
   "afe99176d9110617": "Fork from this response",
   "cd0f6649cd53d48f": ["This turn cost at least ", ["cost"], ". Some replies had no price."],
   "f58f31b0fd6d1e07": ["This turn cost ", ["cost"]],
+  "35dbf62f999ffa4a": [["seconds"], " sec"],
+  "8e24e0010899e2b5": [["minutes"], " min ", ["seconds"], " sec"],
   "11fc20f20336b19a": "Reply to this response",
   "f6958f38dc87c712": "Fork from this response",
   "72f8e14b1246d224": "Reply to this response",
@@ -21503,8 +21521,11 @@
   "a294d1740aa48375": "Press shortcut…",
   "9648647691fbd9e4": "Change shortcut",
   "5d79960ab601b701": "Choose shortcut",
-  "2fbd421139ce3c29": "Go back",
-  "c4828c33d09ed09c": "Go forward",
+  "37b3adb5c0ca481b": "NusaGate account",
+  "d77ab2e2ea88bfc1": "NusaGate balance",
+  "36457f35c7b6e607": "Shows after your first prompt",
+  "6a99cc9f64fcd4e8": "Top up",
+  "8a135e63b19b5636": "Settings",
   "1d012989125add7e": "NusaCode home",
   "aba2fe3ecdb4e1ed": [
     [
@@ -21589,8 +21610,10 @@
   "ec7b0cdfbad3781b": "Recent searches",
   "864ca44018ff0359": "Clear search history",
   "fb3e47fd490abb12": "Clear thread search",
+  "bafadaaecbd66923": "Projects",
   "dc86c8aff6df73a3": ["New thread in current project: Shift+click (", ["shortcut"], ")"],
   "632c589328065f7f": "New thread in current project: Shift+click",
+  "e11f091011961317": "Search threads",
   "0470729a34dd357e": [
     "Using ",
     ["usage"],

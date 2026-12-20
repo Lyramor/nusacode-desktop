@@ -346,7 +346,7 @@ it("opens Edit on the first destination prompt and only offers a conversation re
 });
 
 describe("MessagesTimeline work rows", () => {
-  it("shows what each finished turn cost under its reply", async () => {
+  it("shows what each finished turn cost, how long it took and its model under its reply", async () => {
     const runId = RunId.make("priced-run");
     await using screen = await renderTimeline(
       [
@@ -357,13 +357,29 @@ describe("MessagesTimeline work rows", () => {
         costProjection: {
           attempts: [{ id: "attempt-1", runId }],
           providerTurns: [
-            { runAttemptId: "attempt-1", cost: { amount: 6, currency: "IDR" } },
-            { runAttemptId: "attempt-1", cost: { amount: 1, currency: "IDR" } },
+            {
+              runAttemptId: "attempt-1",
+              cost: { amount: 6, currency: "IDR" },
+              startedAt: DateTime.makeUnsafe("2026-12-20T10:00:00.000Z"),
+              completedAt: DateTime.makeUnsafe("2026-12-20T10:00:30.000Z"),
+            },
+            {
+              runAttemptId: "attempt-1",
+              cost: { amount: 1, currency: "IDR" },
+              startedAt: DateTime.makeUnsafe("2026-12-20T10:00:30.000Z"),
+              completedAt: DateTime.makeUnsafe("2026-12-20T10:00:38.000Z"),
+              model: "nusagate/gpt-6-luna",
+            },
           ],
         } as never,
       },
     );
-    await vi.waitFor(() => expect(screen.text().replace(/\s/gu, " ")).toContain("Rp 7"));
+    await vi.waitFor(() => {
+      const text = screen.text().replace(/\s/gu, " ");
+      expect(text).toContain("Rp 7");
+      expect(text).toContain("38 sec");
+      expect(text).toContain("GPT-6-Luna");
+    });
   });
 
   it("stays at the end when a shorter question reveals an unmeasured earlier reply", async () => {

@@ -55,6 +55,7 @@ import {
   ClockIcon,
   FolderGit2Icon,
   GitBranchIcon,
+  LoaderCircleIcon,
   PinIcon,
   PinOffIcon,
   SquarePenIcon,
@@ -1310,7 +1311,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
       !props.isActive &&
       "[&:not(:hover):not(:focus-within)_*:not(.live-activity-focus_*)]:text-secondary-label",
     props.isActive
-      ? "bg-sidebar-row-active text-sidebar-foreground light:ring-1 light:ring-inset light:ring-sidebar-border/70 forced-colors:outline-2 forced-colors:outline-solid forced-colors:-outline-offset-2"
+      ? "bg-sidebar-row-active text-sidebar-foreground ring-1 ring-inset ring-sidebar-border/70 forced-colors:outline-2 forced-colors:outline-solid forced-colors:-outline-offset-2"
       : isSelected || props.sweepAction !== null
         ? "bg-sidebar-row-selected text-sidebar-foreground light:ring-1 light:ring-inset light:ring-sidebar-border/70"
         : hasUnsentDraft
@@ -1909,8 +1910,8 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
           !outline && skipOffscreenClassName,
           sortable?.isDragging && "relative z-20",
           props.followsGroupDrag && "z-20 bg-sidebar",
-          // A dragged row sits at the depth the drop gives it.
-          (props.dragInGroup ?? outline) && "ps-5",
+          // A dragged row sits at the depth the drop gives it; folder rows sit under the chevron.
+          (props.dragInGroup ?? (outline || inFolder)) && "ps-5",
           outline && "relative",
           // A thread dragged on its own can land in another group, so it drops its tint.
           outline &&
@@ -1967,8 +1968,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
                 multiline
                   ? "flex flex-col justify-center px-2.5 py-1.5"
                   : "flex h-9 items-center gap-2.5 px-2.5",
-                // Lines titles up with the folder name, past its chevron and icon.
-                outline ? "ps-3" : inFolder && "ps-9",
+                outline && "ps-3",
               )}
               onClick={handleClick}
               onPointerEnter={intentPrefetch.onPointerEnter}
@@ -2062,8 +2062,20 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
                         topStatus.className,
                       )}
                     >
-                      <TopStatusIcon icon={topStatus.icon} />
-                      {outline ? null : topStatus.label}
+                      {/* Folder rows keep the line for the title: a running thread shows a spinner. */}
+                      {inFolder && !outline && topStatus.icon === "working" ? (
+                        <LoaderCircleIcon
+                          aria-hidden
+                          className="size-3.5 shrink-0 text-primary motion-safe:animate-spin"
+                        />
+                      ) : (
+                        <TopStatusIcon icon={topStatus.icon} />
+                      )}
+                      {outline || inFolder ? (
+                        <span className="sr-only">{topStatus.label}</span>
+                      ) : (
+                        topStatus.label
+                      )}
                     </span>
                   ) : outline ? null : (
                     <span className="text-xs">

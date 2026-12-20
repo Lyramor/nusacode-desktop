@@ -404,6 +404,8 @@ function SidebarControl({ showSidebar }: { readonly showSidebar: boolean }) {
               className={cn(
                 "pointer-events-auto",
                 isSidebarVisible && stageBackdropVariant && "relative top-auto translate-y-0",
+                // An open sidebar carries its own toggle in the brand row.
+                isSidebarVisible && "md:hidden",
               )}
               aria-label={gt`Toggle main sidebar`}
             />
@@ -485,7 +487,7 @@ export function AppSidebarLayout({
       >
         {showSidebar ? (
           <>
-            <SidebarBrandWidthProbe isElectron={isElectron} onWidthChange={setBrandWidth} />
+            <SidebarBrandWidthProbe onWidthChange={setBrandWidth} />
             <Sidebar
               side="left"
               collapsible="offcanvas"

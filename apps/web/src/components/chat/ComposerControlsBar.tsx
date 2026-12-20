@@ -6,6 +6,7 @@ import { useGT, useMessages } from "gt-react";
 import { CircleAlertIcon } from "lucide-react";
 import { CompactComposerControlsMenu } from "./CompactComposerControlsMenu";
 import { ComposerControl } from "./ComposerControl";
+import { ComposerSessionModeControl } from "./ComposerSessionModeControl";
 import {
   ComposerFooterModeControls,
   ComposerModelPicker,
@@ -268,6 +269,12 @@ export function ComposerControlsBar(props: {
     </ComposerControl>
   ) : (
     <>
+      {traitsInput ? (
+        <ComposerSessionModeControl
+          traits={traitsInput}
+          disabled={providerCatalogPending || isSendBusy}
+        />
+      ) : null}
       {composerModelPicker}
 
       <>

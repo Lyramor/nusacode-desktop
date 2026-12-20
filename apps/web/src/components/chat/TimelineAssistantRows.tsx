@@ -12,6 +12,8 @@ import {
   agentDelegateWorktrees,
   agentWorkingDirectories,
 } from "@t3tools/client-runtime/workspace-basename-lookup";
+import { useAtomValue } from "@effect/atom-react";
+import { formatModelSlugName } from "@t3tools/shared/model";
 import { T, useGT, useMessages } from "gt-react";
 import { use, useState } from "react";
 import { type ChatMessage } from "../../types";
@@ -33,6 +35,7 @@ import { useFormattingLocale } from "../../i18n/I18nProvider";
 import { formatProviderCosts } from "../../lib/providerCost";
 import { readEnvironmentThreadsWithFamily, readThreadTurnItems } from "../../state/entities";
 import { useV2ItemSupport } from "../../state/v2ItemSupport";
+import { primaryServerProvidersIgnoringCheckedAtAtom } from "../../state/server";
 import { TimelineRowCtx, TimelineRowActivityCtx, type TimelineRow } from "./timelineRowContext";
 import { MESSAGE_HEADING_LEVEL, MessageAuthorHeading } from "./TimelineRowParts";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
@@ -278,7 +281,7 @@ function AssistantMessageMeta({
 
   return (
     <div className={cn("flex items-center gap-2 text-xs tabular-nums", className)}>
-      {!message.streaming && message.runId ? <RunCost runId={message.runId} /> : null}
+      {!message.streaming && message.runId ? <RunFooter runId={message.runId} /> : null}
       <div
         className={cn(
           "flex items-center gap-2 transition-opacity duration-200",
@@ -323,24 +326,56 @@ function AssistantMessageMeta({
   );
 }
 
-/** What the turn cost, shown even when the other actions wait for hover: it is the point. */
-function RunCost({ runId }: { runId: RunId }) {
-  const costs = use(TimelineRowCtx).runCosts.get(runId);
+/**
+ * What the turn cost, how long it took and the model it ran on, shown even when the other
+ * actions wait for hover: the cost is the point.
+ */
+function RunFooter({ runId }: { runId: RunId }) {
+  const ctx = use(TimelineRowCtx);
+  const costs = ctx.runCosts.get(runId);
+  const facts = ctx.runFacts.get(runId);
+  const providers = useAtomValue(primaryServerProvidersIgnoringCheckedAtAtom);
   const gt = useGT();
   const locale = useFormattingLocale();
-  if (costs === undefined || costs.length === 0) return null;
-  const value = formatProviderCosts(costs, locale);
+  const cost =
+    costs === undefined || costs.length === 0 ? null : formatProviderCosts(costs, locale);
+  const seconds = facts?.durationMs == null ? null : facts.durationMs / 1000;
+  const model = facts?.model ?? null;
+  const modelName =
+    model === null
+      ? null
+      : (providers
+          .flatMap((provider) => provider.models)
+          .find(
+            (entry) =>
+              entry.slug === model ||
+              entry.slug.endsWith(`/${model}`) ||
+              model.endsWith(`/${entry.slug}`),
+          )?.name ?? formatModelSlugName(model).split("/").at(-1)!);
+  if (cost === null && seconds === null && modelName === null) return null;
   return (
-    <SharedTooltipTrigger
-      render={<p className="text-muted-foreground text-xs tabular-nums" />}
-      label={
-        costs.some((cost) => cost.minimum)
-          ? gt`This turn cost at least ${{ cost: value }}. Some replies had no price.`
-          : gt`This turn cost ${{ cost: value }}`
-      }
-    >
-      {value}
-    </SharedTooltipTrigger>
+    <div className="flex items-center gap-3 text-xs text-muted-foreground tabular-nums">
+      {cost !== null && costs !== undefined ? (
+        <SharedTooltipTrigger
+          render={<p />}
+          label={
+            costs.some((entry) => entry.minimum)
+              ? gt`This turn cost at least ${{ cost }}. Some replies had no price.`
+              : gt`This turn cost ${{ cost }}`
+          }
+        >
+          {cost}
+        </SharedTooltipTrigger>
+      ) : null}
+      {seconds !== null ? (
+        <p>
+          {seconds < 60
+            ? gt`${{ seconds: seconds < 10 ? Math.round(seconds * 10) / 10 : Math.round(seconds) }} sec`
+            : gt`${{ minutes: Math.floor(seconds / 60) }} min ${{ seconds: Math.round(seconds % 60) }} sec`}
+        </p>
+      ) : null}
+      {modelName !== null ? <p className="truncate">{modelName}</p> : null}
+    </div>
   );
 }
 

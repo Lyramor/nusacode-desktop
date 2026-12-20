@@ -39,7 +39,8 @@ export function WorkLogBlock({
 export function WorkLogList({ children }: { children: ReactNode }) {
   return (
     <GroupedRows value>
-      <div className="flex min-w-0 flex-col ps-4">{children}</div>
+      {/* Tool activity reads as one soft card under the reply text. */}
+      <div className="flex min-w-0 flex-col rounded-lg bg-muted px-3 py-2">{children}</div>
     </GroupedRows>
   );
 }
