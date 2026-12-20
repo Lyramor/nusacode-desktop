@@ -150,8 +150,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # macOS 26 or newer: native/apple-speech needs the Speech framework's SpeechTranscriber,
+          # which the macos-15 image's Xcode does not have.
           - label: macOS arm64
-            runner: macos-15
+            runner: macos-26
             platform: mac
             target: dmg
             arch: arm64
@@ -159,7 +161,7 @@ jobs:
             resource_key: darwin-arm64
             save_pnpm_store: true
           - label: macOS x64
-            runner: macos-15
+            runner: macos-26
             platform: mac
             target: dmg
             arch: x64
