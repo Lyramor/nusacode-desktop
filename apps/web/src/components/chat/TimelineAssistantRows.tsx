@@ -481,6 +481,11 @@ export function ProposedPlanTimelineRow({
           request: ctx.citationRequest,
           listRef: ctx.listRef,
         }}
+        actions={
+          ctx.proposedPlanActions?.planId === row.proposedPlan.id
+            ? ctx.proposedPlanActions
+            : undefined
+        }
       />
     </div>
   );

@@ -457,6 +457,12 @@ import {
   hasCompactableConversation,
 } from "./ChatView.logic";
 import { useLocalStorage } from "~/hooks/useLocalStorage";
+import { useReportedComposerSessionMode } from "./chat/composerSessionMode";
+import {
+  ComposerSessionModeHint,
+  hasComposerSessionModeHint,
+} from "./chat/ComposerSessionModeControl";
+import { useProposedPlanActions } from "./chat/useProposedPlanActions";
 import { useComposerHandleContext } from "../composerHandleContext";
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { assetEnvironment } from "../state/assets";
@@ -2310,6 +2316,24 @@ export default function ChatView(props: ChatViewProps) {
 
   const { focusComposer: focusComposerStable, scheduleComposerFocus: scheduleComposerFocusStable } =
     useComposerFocus(composerRef);
+  const [composerSessionMode, reportComposerSessionMode] = useReportedComposerSessionMode();
+  // Only a new thread explains the mode under its composer, as the design has it; a running one
+  // keeps the space for the conversation.
+  const sessionModeHintShown =
+    isDraftHeroState &&
+    composerSessionMode !== null &&
+    hasComposerSessionModeHint(composerSessionMode.modeId);
+  const proposedPlanActions = useProposedPlanActions({
+    environmentId,
+    threadId: isServerThread ? activeThreadId : null,
+    threadKey: activeThreadKey,
+    canOperate: canOperateThread,
+    phase,
+    runtimeMode,
+    timelineEntries,
+    sessionMode: composerSessionMode,
+    focusComposer: focusComposerStable,
+  });
   const canInterruptRunningThread =
     canOperateThread && deriveCanInterruptRunningThread(activeThread !== undefined, activeRuntime);
   const onInterrupt = async () => {
@@ -4377,6 +4401,7 @@ export default function ChatView(props: ChatViewProps) {
                   onRevertToTurnCount={onRevertTimelineTurnStable}
                   onUseArtifactTemplate={insertArtifactTemplateStable}
                   onSendAppMessage={sendAppMessageStable}
+                  proposedPlanActions={proposedPlanActions}
                   isRevertingCheckpoint={isRevertingCheckpoint}
                   onImageExpand={onExpandTimelineImageStable}
                   onFileOpen={openFileAttachmentStable}
@@ -4625,6 +4650,7 @@ export default function ChatView(props: ChatViewProps) {
                                   (activeThreadShell ?? activeThread)?.pullRequests
                                 }
                                 onComposerOverlayHeightChange={publishComposerOverlayHeightStable}
+                                onSessionModeReport={reportComposerSessionMode}
                                 permissionsShownInStrip={
                                   showComposerContextStrip && !isServerThread
                                 }
@@ -4756,16 +4782,32 @@ export default function ChatView(props: ChatViewProps) {
                           </div>
                         </div>
                       </ComposerSurface.Shell>
+                      {sessionModeHintShown ? (
+                        // Out of flow too, so switching modes never moves the centered composer.
+                        <div className="absolute inset-x-0 top-full pt-2 [@media(max-height:34rem)]:hidden">
+                          <ComposerSessionModeHint modeId={composerSessionMode.modeId} />
+                        </div>
+                      ) : null}
                       {isDraftHeroState && composerBannerItems.length > 0 ? (
                         // Out of flow, like the headline, so a notice never moves the centered composer.
                         // Short windows keep the notice in flow so it can use the space above.
-                        <div className="absolute inset-x-0 top-full flex flex-col gap-1 pt-4 [@media(max-height:34rem)]:static">
+                        <div
+                          className={cn(
+                            "absolute inset-x-0 top-full flex flex-col gap-1 pt-4 [@media(max-height:34rem)]:static",
+                            sessionModeHintShown && "pt-10 [@media(max-height:34rem)]:pt-4",
+                          )}
+                        >
                           <ComposerBannerStack items={composerBannerItems} detached />
                         </div>
                       ) : null}
                       {isDraftHeroState && composerBannerItems.length === 0 && activeProjectRef ? (
                         // Out of flow too; a short window has no room for it under the composer.
-                        <div className="absolute inset-x-0 top-full pt-8 [@media(max-height:34rem)]:hidden">
+                        <div
+                          className={cn(
+                            "absolute inset-x-0 top-full pt-8 [@media(max-height:34rem)]:hidden",
+                            sessionModeHintShown && "pt-14",
+                          )}
+                        >
                           <DraftRecentThreads projectRef={activeProjectRef} />
                         </div>
                       ) : null}
