@@ -18437,6 +18437,39 @@
   "f3208165e06efd92": "Mover para baixo",
   "b6ad307ba765d6f4": "Editar nome e opções",
   "082c6baa31baf1c7": "Remover modelo personalizado",
+  "f081d481d8b3793f": [
+    "Signed in with an API key · ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " model"],
+        "other": [["count"], " models"]
+      }
+    ]
+  ],
+  "7120f666b8bb59ef": "Signed in with an API key",
+  "918ee376e67a88c3": [
+    "Signed in through the browser · ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " model"],
+        "other": [["count"], " models"]
+      }
+    ]
+  ],
+  "065e3749785c1144": "Signed in through the browser",
+  "65eee3057c9f4e44": "Sign in to pay for models from your NusaGate balance.",
+  "d80fe6dddf1478ad": "NusaCode needs attention. Open the details to see why.",
+  "bb4a44aaf3d78469": "Checking the NusaGate sign-in…",
+  "eee03aa0cfb1813f": "NusaGate settings",
+  "452d5952567609f9": [["provider"], " settings"],
+  "357ace21164fa023": ["Use ", ["provider"]],
+  "7fa90952df5831f0": "Connected",
+  "8cd44a7b711c8f89": "Not signed in",
+  "db68146910aa5b70": "Needs attention",
   "6dd647ab5f06aad0": "Argumentos de inicialização",
   "1133859d617c8eea": "Caminho do CLAUDE_CONFIG_DIR",
   "edc61db5a86061b3": "Compactar automaticamente após",
@@ -18539,7 +18572,8 @@
     ", mas não pode alterar as configurações deles."
   ],
   "9445febcf106dd58": "Esta instância do provedor não está mais disponível neste dispositivo.",
-  "414fa5c5df73621c": "Nenhum provedor configurado.",
+  "2425fbfee95e5315": "Other providers",
+  "9707d063a9fc3479": "Hidden by default. These providers use their own accounts and billing.",
   "caba0d2991f8a230": "Avançado",
   "f3198ade4e95d5ae": "Este intervalo é configurado aqui, e a política compartilhada de atividade em segundo plano decide se as verificações do provedor podem rodar quando o timer dispara. Intervalos personalizados aparecem como Avançado nas configurações de Manutenção.",
   "77332cc497e36943": "Atualiza o status, as versões e os modelos do provedor em segundo plano. Defina como 0 para desativar.",
@@ -21272,6 +21306,10 @@
     ["idleMinutes"],
     " min de inatividade"
   ],
+  "64782bafc9e505e8": "OpenAI's coding agent. Needs a ChatGPT account or an OpenAI API key.",
+  "a0b505759448919b": "Claude Code from Anthropic. Needs a Claude subscription or an API key.",
+  "3f73b81257e6d0f0": "The Grok coding agent. Needs a Grok Build account or an API key.",
+  "c76aa4b3e27ba7e9": "Open source agent. Uses an API key from the provider you choose.",
   "d0e96f3fe761fab8": "Endpoint de API personalizado",
   "8666717172688da8": "Verificando o status do provedor",
   "e855a298a345f695": "Aguardando o servidor informar os detalhes de instalação e autenticação.",

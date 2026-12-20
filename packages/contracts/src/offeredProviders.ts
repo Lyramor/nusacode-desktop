@@ -21,7 +21,10 @@ const OFFERED_PROVIDER_DRIVERS: ReadonlyArray<ProviderDriverKind> = [
 export const isProviderDriverOffered = (driver: ProviderDriverKind): boolean =>
   OFFERED_PROVIDER_DRIVERS.includes(driver);
 
-/** Off hides every "add provider" entry point, ACP Registry search included. */
+/**
+ * Off hides the quick "add provider" entry points (composer, Welcome). Settings > Providers keeps
+ * its Add provider button and the hidden providers' switches, as the deliberate way in.
+ */
 export const PROVIDER_ADDING_OFFERED = false;
 
 /**

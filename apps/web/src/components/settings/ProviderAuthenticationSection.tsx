@@ -22,6 +22,7 @@ import { CopyIcon } from "lucide-react";
 import { writeTextToClipboard } from "../../hooks/useCopyToClipboard";
 import { isWebUrl } from "../../browser/webUrl";
 import { usePersistEnvironmentProviderInstanceMutation } from "../../hooks/useSettings";
+import { forgetNusaGateBalance } from "../../lib/nusaGateBalance";
 import { ensureLocalApi } from "../../localApi";
 import { environmentWithoutApiKey } from "../../onboarding/nusaGateSignIn.logic";
 import { appAtomRegistry } from "../../rpc/atomRegistry";
@@ -369,7 +370,9 @@ export function ProviderAuthenticationSection({
                       if (!confirmed || !(await run(() => logout(target)))) return;
                       // The engine forgets the key it saved; a key in this instance's settings
                       // is the app's to remove, or the agent would stay signed in.
-                      if (instanceId === BUNDLED_AGENT_INSTANCE_ID) await removeBundledApiKey();
+                      if (instanceId !== BUNDLED_AGENT_INSTANCE_ID) return;
+                      forgetNusaGateBalance();
+                      await removeBundledApiKey();
                     });
                 }}
               >

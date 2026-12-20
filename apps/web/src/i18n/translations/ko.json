@@ -17430,6 +17430,39 @@
   "f3208165e06efd92": "아래로 이동",
   "b6ad307ba765d6f4": "이름 및 옵션 편집",
   "082c6baa31baf1c7": "사용자 지정 모델 제거",
+  "f081d481d8b3793f": [
+    "Signed in with an API key · ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " model"],
+        "other": [["count"], " models"]
+      }
+    ]
+  ],
+  "7120f666b8bb59ef": "Signed in with an API key",
+  "918ee376e67a88c3": [
+    "Signed in through the browser · ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " model"],
+        "other": [["count"], " models"]
+      }
+    ]
+  ],
+  "065e3749785c1144": "Signed in through the browser",
+  "65eee3057c9f4e44": "Sign in to pay for models from your NusaGate balance.",
+  "d80fe6dddf1478ad": "NusaCode needs attention. Open the details to see why.",
+  "bb4a44aaf3d78469": "Checking the NusaGate sign-in…",
+  "eee03aa0cfb1813f": "NusaGate settings",
+  "452d5952567609f9": [["provider"], " settings"],
+  "357ace21164fa023": ["Use ", ["provider"]],
+  "7fa90952df5831f0": "Connected",
+  "8cd44a7b711c8f89": "Not signed in",
+  "db68146910aa5b70": "Needs attention",
   "6dd647ab5f06aad0": "실행 인수",
   "1133859d617c8eea": "CLAUDE_CONFIG_DIR 경로",
   "edc61db5a86061b3": "자동 압축 기준",
@@ -17532,7 +17565,8 @@
     "의 제공자를 볼 수 있지만 설정을 변경할 수는 없습니다."
   ],
   "9445febcf106dd58": "이 제공자 인스턴스는 이 기기에서 더 이상 사용할 수 없습니다.",
-  "414fa5c5df73621c": "구성된 제공자가 없습니다.",
+  "2425fbfee95e5315": "Other providers",
+  "9707d063a9fc3479": "Hidden by default. These providers use their own accounts and billing.",
   "caba0d2991f8a230": "고급",
   "f3198ade4e95d5ae": "이 간격은 여기에서 구성하며, 타이머가 실행될 때 제공자 검사를 실행할지는 공통 백그라운드 활동 정책이 결정합니다. 사용자 지정 간격은 유지 관리 설정에 고급으로 표시됩니다.",
   "77332cc497e36943": "백그라운드에서 제공자 상태, 버전, 모델을 새로 고칩니다. 사용하지 않으려면 0으로 설정하세요.",
@@ -20197,6 +20231,10 @@
     ["idleMinutes"],
     "분 후 중지"
   ],
+  "64782bafc9e505e8": "OpenAI's coding agent. Needs a ChatGPT account or an OpenAI API key.",
+  "a0b505759448919b": "Claude Code from Anthropic. Needs a Claude subscription or an API key.",
+  "3f73b81257e6d0f0": "The Grok coding agent. Needs a Grok Build account or an API key.",
+  "c76aa4b3e27ba7e9": "Open source agent. Uses an API key from the provider you choose.",
   "d0e96f3fe761fab8": "사용자 지정 엔드포인트",
   "8666717172688da8": "제공자 상태 확인 중",
   "e855a298a345f695": "서버가 설치 및 인증 정보를 보고하기를 기다리는 중입니다.",

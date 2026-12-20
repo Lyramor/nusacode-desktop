@@ -14,7 +14,9 @@ import {
   type ReactNode,
   useContext,
   useId,
+  useState,
 } from "react";
+import { createPortal } from "react-dom";
 
 import {
   PRIMARY_SETTINGS_UNAVAILABLE_MESSAGE,
@@ -248,14 +250,14 @@ export function SettingsSection({
       {...sectionProps}
       ref={targetRef}
       tabIndex={sectionProps.id ? -1 : sectionProps.tabIndex}
-      className={cn(!hideTitle && "space-y-2.5", className)}
+      className={cn(!hideTitle && "space-y-3", className)}
     >
       {hideTitle ? (
         <h2 className="sr-only">{title}</h2>
       ) : (
         <div
           data-settings-scroll-target
-          className="flex min-h-7 flex-wrap items-start justify-between gap-x-4 gap-y-1 px-3 sm:px-4"
+          className="flex min-h-7 flex-wrap items-start justify-between gap-x-4 gap-y-0.5"
         >
           <div className="flex min-w-0 items-center gap-1">
             <h2 className="flex min-h-7 items-center gap-2 text-base font-semibold text-foreground">
@@ -743,6 +745,17 @@ export function SettingResetButton({
 /** Actions the settings frame adds to the page's title row, such as General's restore button. */
 export const SettingsFrameActionsContext = createContext<ReactNode>(null);
 
+const SettingsHeaderActionsSlotContext = createContext<HTMLElement | null>(null);
+
+/**
+ * Puts page-wide buttons on the right of the page title, from deep inside the page, where the
+ * state they need lives (Providers' Add provider opens a dialog its panel owns).
+ */
+export function SettingsHeaderActions({ children }: { readonly children: ReactNode }) {
+  const slot = useContext(SettingsHeaderActionsSlotContext);
+  return slot ? createPortal(children, slot) : null;
+}
+
 // The settings design's content column is 640px; wider pages keep their room.
 const SETTINGS_PAGE_WIDTH_CLASS: Record<WorkspacePageWidth, string> = {
   readable: "max-w-160",
@@ -755,17 +768,15 @@ export function SettingsPageContainer({
   className,
   width = "readable",
   searchTargetFallbacks,
-  headerActions,
 }: {
   children: ReactNode;
   className?: string;
   width?: WorkspacePageWidth;
   searchTargetFallbacks?: Readonly<Record<string, string | undefined>>;
-  /** Page-wide buttons on the right of the title, such as Providers' Add provider. */
-  headerActions?: ReactNode;
 }) {
   const pathname = useRenderedSettingsPathname();
   const frameActions = useContext(SettingsFrameActionsContext);
+  const [actionsSlot, setActionsSlot] = useState<HTMLElement | null>(null);
   const navigate = useNavigate();
   const hash = useLocation({ select: (location) => location.hash });
   const highlightTarget = useLocation({
@@ -803,17 +814,13 @@ export function SettingsPageContainer({
           >
             <SettingsPageHeading
               pathname={pathname}
-              actions={
-                headerActions || frameActions ? (
-                  <>
-                    {frameActions}
-                    {headerActions}
-                  </>
-                ) : null
-              }
+              actions={frameActions}
+              actionsRef={setActionsSlot}
             />
             <SettingsScopeSentence />
-            {children}
+            <SettingsHeaderActionsSlotContext value={actionsSlot}>
+              {children}
+            </SettingsHeaderActionsSlotContext>
           </div>
         </div>
       </div>

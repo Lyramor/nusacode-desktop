@@ -1,5 +1,5 @@
 import { msg, useMessages } from "gt-react";
-import type { ReactNode } from "react";
+import type { ReactNode, Ref } from "react";
 
 import { SETTINGS_SECTION_LABELS } from "./settingsSearch";
 
@@ -33,9 +33,12 @@ function normalizedSettingsPathname(pathname: string) {
 export function SettingsPageHeading({
   pathname,
   actions,
+  actionsRef,
 }: {
   readonly pathname: string;
   readonly actions?: ReactNode;
+  /** Where a page portals its own actions, after `actions`. */
+  readonly actionsRef?: Ref<HTMLDivElement>;
 }) {
   const m = useMessages();
   const normalizedPathname = normalizedSettingsPathname(pathname);
@@ -48,7 +51,9 @@ export function SettingsPageHeading({
         </h1>
         {description ? <p className="text-sm text-muted-foreground">{m(description)}</p> : null}
       </div>
-      {actions ? <div className="flex shrink-0 items-center gap-2">{actions}</div> : null}
+      <div ref={actionsRef} className="flex shrink-0 items-center gap-2 empty:hidden">
+        {actions}
+      </div>
     </header>
   );
 }
