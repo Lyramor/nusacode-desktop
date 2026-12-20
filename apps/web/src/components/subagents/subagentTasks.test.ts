@@ -14,6 +14,7 @@ import {
   deriveSubagentTasks,
   readSubagentResult,
   summarizeInstruction,
+  subagentModelLabel,
   summarizeSubagents,
 } from "./subagentTasks";
 
@@ -181,5 +182,13 @@ describe("summaries", () => {
     } as unknown as OrchestrationV2TurnItem);
     expect(deriveRunTask([message], runId)).toBe("Telusuri pemakaian ProviderCost");
     expect(deriveRunTask([message], RunId.make("other"))).toBeNull();
+  });
+});
+
+describe("subagentModelLabel", () => {
+  it("names a child model from the provider list, with or without the gateway prefix", () => {
+    const models = [{ slug: "deepseek-v4.1-flash", name: "DeepSeek V4.1 Flash" }];
+    expect(subagentModelLabel("nusagate/deepseek-v4.1-flash", models)).toBe("DeepSeek V4.1 Flash");
+    expect(subagentModelLabel("nusagate/qwen-9", models)).toBe("qwen-9");
   });
 });

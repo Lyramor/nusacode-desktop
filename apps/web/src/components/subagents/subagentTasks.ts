@@ -1,10 +1,5 @@
-import type {
-  OrchestrationV2ProjectedTurnItem,
-  OrchestrationV2TurnItem,
-  RunId,
-  ThreadId,
-  TurnItemId,
-} from "@t3tools/contracts";
+import type { ThreadStructureVisibleTurnItem } from "@t3tools/client-runtime/state/models";
+import type { OrchestrationV2TurnItem, RunId, ThreadId, TurnItemId } from "@t3tools/contracts";
 import * as DateTime from "effect/DateTime";
 
 /**
@@ -58,7 +53,9 @@ function finiteNumber(value: unknown): number | undefined {
   return typeof value === "number" && Number.isFinite(value) ? value : undefined;
 }
 
-export function isSubagentTaskItem(item: OrchestrationV2TurnItem): item is DynamicToolItem {
+export function isSubagentTaskItem(
+  item: ThreadStructureVisibleTurnItem["item"],
+): item is DynamicToolItem {
   return item.type === "dynamic_tool" && item.toolName === SUBAGENT_TOOL_NAME;
 }
 
@@ -82,7 +79,7 @@ function settledStatus(item: DynamicToolItem): SubagentStatus | null {
  * reported progress is running for certain, and so is every call before it.
  */
 export function deriveSubagentTasks(
-  rows: ReadonlyArray<OrchestrationV2ProjectedTurnItem>,
+  rows: ReadonlyArray<ThreadStructureVisibleTurnItem>,
   runId: RunId | null,
 ): ReadonlyArray<SubagentTask> {
   if (runId === null) return [];
@@ -195,7 +192,7 @@ export function readSubagentResult(output: unknown): SubagentResultDetails {
 
 /** The main agent's task for the run: the first line of the user message that started it. */
 export function deriveRunTask(
-  rows: ReadonlyArray<OrchestrationV2ProjectedTurnItem>,
+  rows: ReadonlyArray<ThreadStructureVisibleTurnItem>,
   runId: RunId | null,
 ): string | null {
   if (runId === null) return null;
@@ -205,4 +202,19 @@ export function deriveRunTask(
   if (message?.type !== "user_message") return null;
   const summary = summarizeInstruction(message.text);
   return summary === "" ? null : summary;
+}
+
+/**
+ * The engine names child models by their full id (`nusagate/deepseek-v4.1-flash`), while the
+ * provider's model list may drop the gateway prefix. Unknown ids show without the prefix.
+ */
+export function subagentModelLabel(
+  model: string,
+  models: ReadonlyArray<{ readonly slug: string; readonly name: string }>,
+): string {
+  const bare = model.slice(model.lastIndexOf("/") + 1);
+  const known = models.find(
+    (entry) => entry.slug === model || entry.slug === bare || entry.slug.endsWith(`/${bare}`),
+  );
+  return known?.name ?? bare;
 }
