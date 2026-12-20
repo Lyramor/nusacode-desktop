@@ -140,6 +140,13 @@ import {
   AgentSessionScanError,
 } from "./agentSessions.ts";
 import {
+  SkillImportError,
+  SkillImportInput,
+  SkillImportResult,
+  SkillImportScanInput,
+  SkillImportScanResult,
+} from "./skillImport.ts";
+import {
   AssetAccessError,
   AssetCreateUrlInput,
   AssetCreateUrlResult,
@@ -563,6 +570,8 @@ export const WS_METHODS = {
   filesystemGetMetadata: "filesystem.getMetadata",
   agentSessionsScan: "agentSessions.scan",
   agentSessionsImport: "agentSessions.import",
+  skillsScanImports: "skills.scanImports",
+  skillsImport: "skills.import",
   assetsCreateUrl: "assets.createUrl",
   assetsPersistChatAttachments: "assets.persistChatAttachments",
   attachmentsCreateUploadUrl: "attachments.createUploadUrl",
@@ -1963,6 +1972,18 @@ const WsAgentSessionsImportRpc = Rpc.make(WS_METHODS.agentSessionsImport, {
   ]),
 });
 
+const WsSkillsScanImportsRpc = Rpc.make(WS_METHODS.skillsScanImports, {
+  payload: SkillImportScanInput,
+  success: SkillImportScanResult,
+  error: Schema.Union([SkillImportError, EnvironmentAuthorizationError]),
+});
+
+const WsSkillsImportRpc = Rpc.make(WS_METHODS.skillsImport, {
+  payload: SkillImportInput,
+  success: SkillImportResult,
+  error: Schema.Union([SkillImportError, EnvironmentAuthorizationError]),
+});
+
 const WsAssetsCreateUrlRpc = Rpc.make(WS_METHODS.assetsCreateUrl, {
   payload: AssetCreateUrlInput,
   success: AssetCreateUrlResult,
@@ -2965,6 +2986,8 @@ export const WsRpcGroup = RpcGroup.make(
   WsFilesystemGetMetadataRpc,
   WsAgentSessionsScanRpc,
   WsAgentSessionsImportRpc,
+  WsSkillsScanImportsRpc,
+  WsSkillsImportRpc,
   WsAssetsCreateUrlRpc,
   WsAssetsPersistChatAttachmentsRpc,
   WsAttachmentsCreateUploadUrlRpc,
