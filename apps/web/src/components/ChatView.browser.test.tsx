@@ -325,7 +325,14 @@ it.each(["new", "existing"] as const)(
     using _uploads = acceptAttachmentUploads();
     const editor = page.getByTestId("composer-editor");
     await expect.element(editor).toBeVisible();
-    await expect.element(page.getByText("render", { exact: true }).first()).toBeVisible();
+    // A draft names its project in the header; a thread shows its own title there instead.
+    await expect
+      .element(
+        kind === "new"
+          ? page.getByText("render", { exact: true }).first()
+          : page.getByRole("heading", { name: thread.title }),
+      )
+      .toBeVisible();
 
     await userEvent.click(editor);
     const clipboardData = new DataTransfer();

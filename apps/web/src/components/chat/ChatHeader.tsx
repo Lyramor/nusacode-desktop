@@ -16,7 +16,7 @@ import {
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
 import { T, useGT, Var } from "gt-react";
-import { ChevronDownIcon } from "lucide-react";
+import { ChevronDownIcon, EllipsisIcon, GitBranchIcon } from "lucide-react";
 import {
   memo,
   useEffect,
@@ -28,6 +28,7 @@ import {
 import { flushSync } from "react-dom";
 import { isTrailingDoubleClick } from "../Sidebar.logic";
 import { Badge } from "../ui/badge";
+import { Button } from "../ui/button";
 import { MiddleTruncate } from "../ui/middle-truncate";
 import { toastManager } from "../ui/toast";
 import { useThreadActionMenu } from "~/hooks/useThreadActionMenu";
@@ -63,6 +64,8 @@ interface ChatHeaderProps {
   isServerThread: boolean;
   activeProject: EnvironmentProject | null;
   parentThreadLink: { threadId: ThreadId; title: string } | null;
+  /** The thread's branch, shown as a chip beside the title. */
+  branch?: string | null | undefined;
   onOpenThread: (threadId: ThreadId) => void;
   rightPanelOpen: boolean;
   /** Omitted where the project is a plain label: a thread pop-out starts no threads. */
@@ -89,6 +92,7 @@ export const ChatHeader = memo(function ChatHeader({
   isServerThread,
   activeProject,
   parentThreadLink,
+  branch,
   onOpenThread,
   rightPanelOpen,
   onNewThreadInProject,
@@ -236,6 +240,10 @@ export const ChatHeader = memo(function ChatHeader({
     const rect = event.currentTarget.getBoundingClientRect();
     openMenu({ x: rect.left, y: rect.bottom + 4 }, contextMenuSourceOf(event));
   };
+  const openMenuFromOverflow = (event: ReactMouseEvent<HTMLButtonElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    openMenu({ x: rect.right, y: rect.bottom + 4 }, contextMenuSourceOf(event));
+  };
   // A native menu takes the second click, so only the in-page menu lets a double-click reach here.
   const handleTitleDoubleClick = (event: ReactMouseEvent) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -304,7 +312,8 @@ export const ChatHeader = memo(function ChatHeader({
         ariaLabel={gt`Thread breadcrumb`}
         className="flex-1 overflow-clip [overflow-clip-margin:2px]"
       >
-        {activeProject ? (
+        {/* A thread shows its own title and branch; only a draft names its project. */}
+        {activeProject && !isServerThread ? (
           <>
             <WorkspaceBreadcrumbItem className="shrink">
               {onNewThreadInProject === undefined ? (
@@ -435,6 +444,17 @@ export const ChatHeader = memo(function ChatHeader({
               <WorkspaceBreadcrumbText>{activeThreadTitle}</WorkspaceBreadcrumbText>
             </SharedTooltipTrigger>
           )}
+          {renamingTitle === null && branch ? (
+            <SharedTooltipTrigger
+              render={
+                <span className="ml-2 inline-flex h-6 min-w-0 max-w-56 shrink items-center gap-1.5 rounded-md bg-muted px-2 text-xs font-medium text-muted-foreground" />
+              }
+              label={gt`Branch ${{ branch }}`}
+            >
+              <GitBranchIcon aria-hidden className="size-3.5 shrink-0" />
+              <span className="min-w-0 truncate">{branch}</span>
+            </SharedTooltipTrigger>
+          ) : null}
           {renamingTitle === null && activeThreadLinkOrigin ? (
             <SharedTooltipTrigger
               render={<Badge variant="info" size="sm" />}
@@ -455,6 +475,24 @@ export const ChatHeader = memo(function ChatHeader({
         </WorkspaceBreadcrumbItem>
       </WorkspaceBreadcrumb>
       {isServerThread ? <GuestShareIndicator threadRef={activeThreadRef} /> : null}
+      {isServerThread ? (
+        <SharedTooltipTrigger
+          render={
+            <Button
+              size="icon-sm"
+              variant="ghost-muted"
+              className="[-webkit-app-region:no-drag]"
+              aria-label={gt`More thread actions`}
+              aria-haspopup="menu"
+              onClick={openMenuFromOverflow}
+            />
+          }
+          label={gt`More thread actions`}
+          side="bottom"
+        >
+          <EllipsisIcon aria-hidden />
+        </SharedTooltipTrigger>
+      ) : null}
     </div>
   );
 });
