@@ -18,7 +18,41 @@ NusaCode Desktop puts the NusaCode coding agent in a desktop window for macOS, W
 
 ## Install
 
-Download the file for your system from [Releases](https://github.com/Lyramor/nusacode-desktop/releases):
+### From the terminal
+
+**macOS and Linux**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Lyramor/nusacode-desktop/main/install.sh | sh
+```
+
+**Windows** (PowerShell)
+
+```powershell
+irm https://raw.githubusercontent.com/Lyramor/nusacode-desktop/main/install.ps1 | iex
+```
+
+The script downloads the latest release for your system, checks it against the release's `SHA256SUMS`, and installs it:
+
+- **macOS:** copies `NusaCode.app` into `/Applications`. Quit NusaCode first if it is running.
+- **Linux:** puts the AppImage in `~/.local/share/nusacode-desktop`, adds it to your app menu, and links it as `nusacode-desktop` in `~/.local/bin`.
+- **Windows:** runs the installer silently for your user account and adds NusaCode to the Start menu.
+
+Run the same command again to update. Nothing needs `sudo` or an administrator. To install a specific version instead of the latest:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Lyramor/nusacode-desktop/main/install.sh | NUSACODE_VERSION=0.1.19 sh
+```
+
+```powershell
+$env:NUSACODE_VERSION = "0.1.19"; irm https://raw.githubusercontent.com/Lyramor/nusacode-desktop/main/install.ps1 | iex
+```
+
+A build installed this way opens straight away. The unsigned-app warnings below only apply to files downloaded in a browser.
+
+### Download the installer
+
+Or download the file for your system from [Releases](https://github.com/Lyramor/nusacode-desktop/releases):
 
 | System  | File                                          |
 | ------- | --------------------------------------------- |
@@ -30,7 +64,7 @@ NusaCode Desktop installs next to T3 Code without touching it. It keeps its data
 
 ### The builds are not signed yet
 
-macOS and Windows warn the first time you open an unsigned app.
+macOS and Windows warn the first time you open an unsigned app you downloaded in a browser.
 
 - **macOS:** open the app once, then go to System Settings > Privacy & Security and click **Open Anyway**. Or run this after copying the app to Applications:
 
