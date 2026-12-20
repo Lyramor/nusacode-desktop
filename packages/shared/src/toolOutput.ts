@@ -66,6 +66,66 @@ interface CompactToolOutput {
   checks?: Array<{ rerun: boolean }>;
   sentMessage?: string;
   homeWidgetId?: string;
+  subagent?: SubagentSummary;
+}
+
+/** NusaCode's sub-agent tool. Its updates carry state, model and tools in `details`. */
+const NUSACODE_SUBAGENT_TOOL_NAME = "task";
+const MAX_SUBAGENT_TOOLS = 32;
+const MAX_SUBAGENT_LABEL = 128;
+
+export interface SubagentSummary {
+  state?: "queued" | "running";
+  agent?: string;
+  model?: string;
+  tools?: string[];
+  toolCalls?: number;
+  tokens?: number;
+  durationMs?: number;
+}
+
+function boundedLabel(value: unknown): string | undefined {
+  return typeof value === "string" && value.trim() !== "" && value.length <= MAX_SUBAGENT_LABEL
+    ? value.trim()
+    : undefined;
+}
+
+function wholeNumber(value: unknown): number | undefined {
+  return typeof value === "number" && Number.isSafeInteger(value) && value >= 0 ? value : undefined;
+}
+
+// The wire drops a tool's output, so a sub-agent's live state would otherwise need a fetch.
+function readSubagentSummary(value: unknown): SubagentSummary | undefined {
+  const details = Predicate.isObject(value) ? value.details : undefined;
+  if (!Predicate.isObject(details)) return undefined;
+  const summary: SubagentSummary = {};
+  if (details.state === "queued" || details.state === "running") summary.state = details.state;
+  const agent = boundedLabel(details.agent);
+  if (agent !== undefined) summary.agent = agent;
+  const model = boundedLabel(details.model);
+  if (model !== undefined) summary.model = model;
+  if (
+    Array.isArray(details.tools) &&
+    details.tools.length <= MAX_SUBAGENT_TOOLS &&
+    details.tools.every((tool) => boundedLabel(tool) !== undefined)
+  ) {
+    summary.tools = details.tools.map((tool) => String(tool).trim());
+  }
+  const toolCalls = wholeNumber(details.toolCalls);
+  if (toolCalls !== undefined) summary.toolCalls = toolCalls;
+  const usage = Predicate.isObject(details.usage) ? details.usage : undefined;
+  const tokens =
+    wholeNumber(usage?.total) ??
+    (usage === undefined
+      ? undefined
+      : ["input", "cacheRead", "cacheWrite", "output"].reduce(
+          (sum, key) => sum + (wholeNumber(usage[key]) ?? 0),
+          0,
+        ));
+  if (tokens !== undefined) summary.tokens = tokens;
+  const durationMs = wholeNumber(details.durationMs);
+  if (durationMs !== undefined) summary.durationMs = durationMs;
+  return Object.keys(summary).length === 0 ? undefined : summary;
 }
 
 function readResult(value: unknown, budget: ResultReadBudget, depth = 0): ResultEnvelope {
@@ -165,6 +225,9 @@ export function compactDynamicToolOutput(
   };
   const result = readResult(value, budget);
   const output: CompactToolOutput = result.failed ? { isError: true } : {};
+  const subagent =
+    toolName === NUSACODE_SUBAGENT_TOOL_NAME ? readSubagentSummary(value) : undefined;
+  if (subagent !== undefined) output.subagent = subagent;
   const data = budget.exceeded ? undefined : result.data;
   if (data !== undefined) {
     for (const key of ["threadId", "messageId", "taskId", "scheduledTaskId"] as const) {
