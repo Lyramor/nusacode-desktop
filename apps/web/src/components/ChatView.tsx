@@ -256,6 +256,7 @@ import { BranchToolbar, type BranchToolbarHandle } from "./BranchToolbar";
 import { ComposerContextPermissions } from "./ComposerContextPermissions";
 import { makeWorkspaceFileDropHandlers } from "./chat/workspaceFileDrop";
 import { isEditableFocused } from "../lib/editableFocus";
+import { useRememberNusaGateBalance } from "../lib/nusaGateBalance";
 import { backgroundVoiceInput, hasPresentedActiveVoiceInput } from "../speech/voiceInputSession";
 import { DEFAULT_RESOLVED_KEYBINDINGS, isMacPlatform } from "@t3tools/shared/keybindings";
 import { effectiveShortcutsForCommand, shortcutLabelForCommand } from "../keybindings";
@@ -741,6 +742,7 @@ export default function ChatView(props: ChatViewProps) {
   const activeProviderThread = serverProjection?.providerThreads.find(
     (thread) => thread.id === serverProjection.thread.activeProviderThreadId,
   );
+  useRememberNusaGateBalance(activeProviderThread);
   const activeThreadLiveTokenUsage = latestProviderTurnTokenUsage(
     serverProjection ? keptProviderTurns(serverProjection) : [],
     serverProjection,

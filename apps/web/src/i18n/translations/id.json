@@ -15638,6 +15638,32 @@
   "e747678bca485d48": ["Salin versi ", ["version"]],
   "18040c4f55f3b533": "Versi",
   "fd1d2853467e6195": "Salin versi",
+  "2f2ea701220e5166": ["Diperbarui ", ["time"]],
+  "112460bad0510af3": "Keluar dari NusaGate? Thread yang sedang berjalan akan berhenti. Riwayat thread tetap disimpan.",
+  "cd825d6cb779c50f": "Gagal keluar. Coba lagi.",
+  "29dd6c661562b5c5": "Hubungkan komputer ini untuk melihat akun NusaGate kamu.",
+  "d77ab2e2ea88bfc1": "Saldo NusaGate",
+  "e23c12c3b050384a": "NusaCode melaporkan saldo kamu setelah prompt berikutnya.",
+  "6a99cc9f64fcd4e8": "Isi saldo",
+  "8be1cb0243229ac3": "Buka dasbor NusaGate",
+  "3d24970273bd8c2c": [
+    "Diperbarui ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " lalu"
+  ],
+  "b13dcb154f7209c3": "Memeriksa status masuk NusaGate kamu…",
+  "9a27cd5ca80e0516": [
+    "Masuk sebagai ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "ac00dc3c94a9bf33": "Sudah masuk ke NusaGate",
+  "556ab79d9cd249c7": "Belum masuk ke NusaGate",
   "9b43664a04147b5d": "ACP tidak bisa disiapkan.",
   "c1700d02d01e7577": "Cari di ACP Registry",
   "63d9d513f86087ec": "Cari agent…",
@@ -18289,6 +18315,39 @@
   "f3208165e06efd92": "Pindahkan ke bawah",
   "b6ad307ba765d6f4": "Edit nama dan opsi",
   "082c6baa31baf1c7": "Hapus model kustom",
+  "f081d481d8b3793f": [
+    "Masuk pakai API key · ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " model"],
+        "other": [["count"], " model"]
+      }
+    ]
+  ],
+  "7120f666b8bb59ef": "Masuk pakai API key",
+  "918ee376e67a88c3": [
+    "Masuk lewat browser · ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " model"],
+        "other": [["count"], " model"]
+      }
+    ]
+  ],
+  "065e3749785c1144": "Masuk lewat browser",
+  "65eee3057c9f4e44": "Masuk supaya model dibayar dari saldo NusaGate kamu.",
+  "d80fe6dddf1478ad": "NusaCode perlu dicek. Buka detailnya untuk melihat sebabnya.",
+  "bb4a44aaf3d78469": "Memeriksa status masuk NusaGate…",
+  "eee03aa0cfb1813f": "Pengaturan NusaGate",
+  "452d5952567609f9": ["Pengaturan ", ["provider"]],
+  "357ace21164fa023": ["Pakai ", ["provider"]],
+  "7fa90952df5831f0": "Terhubung",
+  "8cd44a7b711c8f89": "Belum masuk",
+  "db68146910aa5b70": "Perlu dicek",
   "6dd647ab5f06aad0": "Argumen peluncuran",
   "1133859d617c8eea": "Path CLAUDE_CONFIG_DIR",
   "edc61db5a86061b3": "Auto-compact setelah",
@@ -18391,7 +18450,8 @@
     " tapi tidak bisa mengubah pengaturannya."
   ],
   "9445febcf106dd58": "Instance provider ini sudah tidak tersedia di perangkat ini.",
-  "414fa5c5df73621c": "Belum ada provider yang diatur.",
+  "2425fbfee95e5315": "Provider lain",
+  "9707d063a9fc3479": "Disembunyikan secara bawaan. Provider ini memakai akun dan tagihan mereka sendiri.",
   "caba0d2991f8a230": "Lanjutan",
   "f3198ade4e95d5ae": "Interval ini diatur di sini, lalu kebijakan Aktivitas latar belakang bersama yang menentukan apakah probe provider boleh jalan saat timer berbunyi. Interval kustom tampil sebagai Lanjutan di pengaturan Pemeliharaan.",
   "77332cc497e36943": "Refresh status, versi, dan model provider di latar belakang. Isi 0 untuk menonaktifkan.",
@@ -19061,7 +19121,9 @@
   "fd8f43bc63f03412": "Ditimpa oleh",
   "eca8f0f5e82dca02": "Diagnostik",
   "52057c74d550af7f": "Lisensi open source",
-  "473ea76fac6331f3": "Breadcrumb pengaturan",
+  "6484ae12c7e2545c": "Atur tema, palet warna, dan ukuran teks. Perubahan langsung terlihat di semua jendela.",
+  "9b0e06f536a2d1c3": "NusaGate menjalankan semua model lewat satu akun dan satu saldo.",
+  "d71f0de37bfb7d8b": "Saldo NusaGate dipakai untuk semua model. Tagihan dihitung per prompt dalam rupiah.",
   "57943d12141efe5b": "Pratinjau font prompt",
   "854fe94fefc3a156": "Pratinjau font terminal",
   "be28117a8a56a863": "Font antarmuka",
@@ -20752,6 +20814,7 @@
       }
     ]
   ],
+  "2fc5b68ca8f0bd8e": "Kembali ke thread",
   "7acaee18e3a7470e": [["provider"], " perlu login"],
   "30a9a76e5bc07697": ["Gagal memulai di ", ["provider"]],
   "ed16b7112186fcee": "Ditemukan di agent kamu",
@@ -21121,6 +21184,10 @@
     ["idleMinutes"],
     " mnt menganggur"
   ],
+  "64782bafc9e505e8": "Agen coding dari OpenAI. Perlu akun ChatGPT atau API key OpenAI.",
+  "a0b505759448919b": "Claude Code dari Anthropic. Perlu langganan Claude atau API key.",
+  "3f73b81257e6d0f0": "Agen coding Grok. Perlu akun Grok Build atau API key.",
+  "c76aa4b3e27ba7e9": "Agen open source. Pakai API key dari provider pilihan kamu.",
   "d0e96f3fe761fab8": "Endpoint API kustom",
   "8666717172688da8": "Memeriksa status provider",
   "e855a298a345f695": "Menunggu server melaporkan detail instalasi dan autentikasi.",
@@ -21202,6 +21269,7 @@
   "009cca2f3dd7fb4d": "Chat",
   "057b5e3a90013be0": "Diff & pull request",
   "6cc80e231e32f6d3": "Shortcut keyboard",
+  "f24770964b088bb4": "Akun & saldo",
   "c1d65ff684515b18": "Tugas terjadwal",
   "6d094f19f872ffda": "Tool",
   "d539069ef50b4453": "Source control & issue",
@@ -21213,6 +21281,7 @@
   "c9fdb65e43b1029c": "Suara",
   "b9bb3d505fb6423f": "Source control & issue",
   "b5833e5aa46f8faa": "Berbagi & akses",
+  "ad11d675715aad61": "Shortcut",
   "aba29d437ae25c42": "Preferensi",
   "6eefc4a4a2fea182": "Kode",
   "b35682794f0edef1": "Koneksi",
@@ -21351,6 +21420,8 @@
   "6cd876a197a18762": "Kilat tangkapan",
   "5984818f07f6decd": "Animasi tangkapan",
   "7d8c4fc69eb08bd8": "agents cli codex claude cursor grok fx kiro opencode antigravity google sign in sign out install subscription instances authentication api key models configuration binary path config directory codex_home shadow home endpoint arguments environment variables display name accent color custom favorite hidden auto compact native sessions import resume masuk keluar instal langganan autentikasi konfigurasi direktori argumen variabel nama tampilan warna aksen kustom favorit tersembunyi sesi impor lanjutkan",
+  "786b7cacdb62d1b4": "Saldo NusaGate",
+  "daa43e7bd4c6e2bd": "akun dompet isi saldo top up rupiah keluar nusagate dasbor",
   "c7d523a8080278d1": "Provider penggunaan",
   "5adabd515ad931c3": "usage sources CLIProxyAPI CLI proxy hub quota subscription limits management key add remove penggunaan sumber kuota langganan batas kelola kunci tambah hapus",
   "9064800223f7e641": "Generator teks",

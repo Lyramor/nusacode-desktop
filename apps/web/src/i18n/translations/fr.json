@@ -15787,6 +15787,32 @@
   "e747678bca485d48": ["Copier la version ", ["version"]],
   "18040c4f55f3b533": "Version",
   "fd1d2853467e6195": "Copier la version",
+  "2f2ea701220e5166": ["Updated ", ["time"]],
+  "112460bad0510af3": "Sign out of NusaGate? This stops running threads. Thread history is kept.",
+  "cd825d6cb779c50f": "Could not sign out. Try again.",
+  "29dd6c661562b5c5": "Connect this computer to see your NusaGate account.",
+  "d77ab2e2ea88bfc1": "NusaGate balance",
+  "e23c12c3b050384a": "NusaCode reports your balance after your next prompt.",
+  "6a99cc9f64fcd4e8": "Top up",
+  "8be1cb0243229ac3": "Open NusaGate dashboard",
+  "3d24970273bd8c2c": [
+    "Updated ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ago"
+  ],
+  "b13dcb154f7209c3": "Checking your NusaGate sign-in…",
+  "9a27cd5ca80e0516": [
+    "Signed in as ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "ac00dc3c94a9bf33": "Signed in to NusaGate",
+  "556ab79d9cd249c7": "Not signed in to NusaGate",
   "9b43664a04147b5d": "L’ACP n’a pas pu être préparé.",
   "c1700d02d01e7577": "Rechercher dans l’ACP Registry",
   "63d9d513f86087ec": "Rechercher des agents…",
@@ -18468,6 +18494,39 @@
   "f3208165e06efd92": "Descendre",
   "b6ad307ba765d6f4": "Modifier le nom et les options",
   "082c6baa31baf1c7": "Supprimer le modèle personnalisé",
+  "f081d481d8b3793f": [
+    "Signed in with an API key · ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " model"],
+        "other": [["count"], " models"]
+      }
+    ]
+  ],
+  "7120f666b8bb59ef": "Signed in with an API key",
+  "918ee376e67a88c3": [
+    "Signed in through the browser · ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " model"],
+        "other": [["count"], " models"]
+      }
+    ]
+  ],
+  "065e3749785c1144": "Signed in through the browser",
+  "65eee3057c9f4e44": "Sign in to pay for models from your NusaGate balance.",
+  "d80fe6dddf1478ad": "NusaCode needs attention. Open the details to see why.",
+  "bb4a44aaf3d78469": "Checking the NusaGate sign-in…",
+  "eee03aa0cfb1813f": "NusaGate settings",
+  "452d5952567609f9": [["provider"], " settings"],
+  "357ace21164fa023": ["Use ", ["provider"]],
+  "7fa90952df5831f0": "Connected",
+  "8cd44a7b711c8f89": "Not signed in",
+  "db68146910aa5b70": "Needs attention",
   "6dd647ab5f06aad0": "Arguments de lancement",
   "1133859d617c8eea": "Chemin CLAUDE_CONFIG_DIR",
   "edc61db5a86061b3": "Compactage automatique après",
@@ -18574,7 +18633,8 @@
     " mais pas modifier leurs paramètres."
   ],
   "9445febcf106dd58": "Cette instance de fournisseur n’est plus disponible sur cet appareil.",
-  "414fa5c5df73621c": "Aucun fournisseur configuré.",
+  "2425fbfee95e5315": "Other providers",
+  "9707d063a9fc3479": "Hidden by default. These providers use their own accounts and billing.",
   "caba0d2991f8a230": "Avancé",
   "f3198ade4e95d5ae": "Cet intervalle se configure ici, puis la règle commune d’activité en arrière-plan décide si les sondes du fournisseur peuvent s’exécuter quand le minuteur se déclenche. Les intervalles personnalisés apparaissent comme Avancé dans les paramètres de maintenance.",
   "77332cc497e36943": "Actualise en arrière-plan le statut, les versions et les modèles des fournisseurs. Réglez sur 0 pour désactiver.",
@@ -19252,7 +19312,9 @@
   "fd8f43bc63f03412": "Remplacé par",
   "eca8f0f5e82dca02": "Diagnostics",
   "52057c74d550af7f": "Licences open source",
-  "473ea76fac6331f3": "Fil d’Ariane des paramètres",
+  "6484ae12c7e2545c": "Set the theme, color palette, and text size. Changes show up in every window right away.",
+  "9b0e06f536a2d1c3": "NusaGate runs every model through one account and one balance.",
+  "d71f0de37bfb7d8b": "Your NusaGate balance pays for every model. Each prompt is billed in rupiah.",
   "57943d12141efe5b": "Aperçu de la police du prompt",
   "854fe94fefc3a156": "Aperçu de la police du terminal",
   "be28117a8a56a863": "Police de l’interface",
@@ -20970,6 +21032,7 @@
       }
     ]
   ],
+  "2fc5b68ca8f0bd8e": "Back to thread",
   "7acaee18e3a7470e": ["Connexion requise pour ", ["provider"]],
   "30a9a76e5bc07697": ["Échec du démarrage dans ", ["provider"]],
   "ed16b7112186fcee": "Trouvés dans vos agents",
@@ -21345,6 +21408,10 @@
     ["idleMinutes"],
     " min d’inactivité"
   ],
+  "64782bafc9e505e8": "OpenAI's coding agent. Needs a ChatGPT account or an OpenAI API key.",
+  "a0b505759448919b": "Claude Code from Anthropic. Needs a Claude subscription or an API key.",
+  "3f73b81257e6d0f0": "The Grok coding agent. Needs a Grok Build account or an API key.",
+  "c76aa4b3e27ba7e9": "Open source agent. Uses an API key from the provider you choose.",
   "d0e96f3fe761fab8": "API personnalisée",
   "8666717172688da8": "Vérification du statut du fournisseur",
   "e855a298a345f695": "En attente des détails d’installation et d’authentification du serveur.",
@@ -21430,6 +21497,7 @@
   "009cca2f3dd7fb4d": "Discussion",
   "057b5e3a90013be0": "Diffs et pull requests",
   "6cc80e231e32f6d3": "Raccourcis clavier",
+  "f24770964b088bb4": "Account & balance",
   "c1d65ff684515b18": "Tâches planifiées",
   "6d094f19f872ffda": "Outils",
   "d539069ef50b4453": "Gestion de versions et tickets",
@@ -21441,6 +21509,7 @@
   "c9fdb65e43b1029c": "Voix",
   "b9bb3d505fb6423f": "Versions et tickets",
   "b5833e5aa46f8faa": "Partage et accès",
+  "ad11d675715aad61": "Keybindings",
   "aba29d437ae25c42": "Préférences",
   "6eefc4a4a2fea182": "Code",
   "b35682794f0edef1": "Connexions",
@@ -21579,6 +21648,8 @@
   "6cd876a197a18762": "Flash de capture",
   "5984818f07f6decd": "Animations de capture",
   "7d8c4fc69eb08bd8": "agents cli codex claude cursor grok fx kiro opencode antigravity google se connecter se déconnecter installer abonnement instances authentification clé d’api modèles configuration chemin du binaire répertoire de configuration codex_home home fantôme point de terminaison arguments variables d’environnement nom d’affichage couleur d’accent personnalisé favori masqué compactage auto sessions natives importer reprendre",
+  "786b7cacdb62d1b4": "NusaGate balance",
+  "daa43e7bd4c6e2bd": "account wallet top up rupiah sign out nusagate dashboard",
   "c7d523a8080278d1": "Fournisseurs d’utilisation",
   "5adabd515ad931c3": "sources d’utilisation CLIProxyAPI proxy CLI hub quota abonnement limites clé de gestion ajouter supprimer",
   "9064800223f7e641": "Générateurs de texte",

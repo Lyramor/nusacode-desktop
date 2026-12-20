@@ -14,19 +14,23 @@ import {
   type ReactNode,
   useContext,
   useId,
+  useState,
 } from "react";
+import { createPortal } from "react-dom";
 
 import {
   PRIMARY_SETTINGS_UNAVAILABLE_MESSAGE,
   usePrimarySettingsAvailable,
 } from "../../hooks/useSettings";
 import { cn } from "../../lib/utils";
-import { WorkspacePageContainer, type WorkspacePageWidth } from "../WorkspacePageContainer";
+import type { WorkspacePageWidth } from "../WorkspacePageContainer";
 import { Button } from "../ui/button";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../ui/tooltip";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { useOptionalSettingsScope } from "./SettingsScopeContext";
 import { SettingsScopeSentence } from "./SettingsScopeSentence";
+import { SettingsPageHeading } from "./SettingsBreadcrumb";
+import { useRenderedSettingsPathname } from "./useRenderedSettingsPathname";
 import {
   isProjectScopedSettingKey,
   listProjectOverrides,
@@ -246,14 +250,14 @@ export function SettingsSection({
       {...sectionProps}
       ref={targetRef}
       tabIndex={sectionProps.id ? -1 : sectionProps.tabIndex}
-      className={cn(!hideTitle && "space-y-2.5", className)}
+      className={cn(!hideTitle && "space-y-3", className)}
     >
       {hideTitle ? (
         <h2 className="sr-only">{title}</h2>
       ) : (
         <div
           data-settings-scroll-target
-          className="flex min-h-7 flex-wrap items-start justify-between gap-x-4 gap-y-1 px-3 sm:px-4"
+          className="flex min-h-7 flex-wrap items-start justify-between gap-x-4 gap-y-0.5"
         >
           <div className="flex min-w-0 items-center gap-1">
             <h2 className="flex min-h-7 items-center gap-2 text-base font-semibold text-foreground">
@@ -738,6 +742,27 @@ export function SettingResetButton({
   );
 }
 
+/** Actions the settings frame adds to the page's title row, such as General's restore button. */
+export const SettingsFrameActionsContext = createContext<ReactNode>(null);
+
+const SettingsHeaderActionsSlotContext = createContext<HTMLElement | null>(null);
+
+/**
+ * Puts page-wide buttons on the right of the page title, from deep inside the page, where the
+ * state they need lives (Providers' Add provider opens a dialog its panel owns).
+ */
+export function SettingsHeaderActions({ children }: { readonly children: ReactNode }) {
+  const slot = useContext(SettingsHeaderActionsSlotContext);
+  return slot ? createPortal(children, slot) : null;
+}
+
+// The settings design's content column is 640px; wider pages keep their room.
+const SETTINGS_PAGE_WIDTH_CLASS: Record<WorkspacePageWidth, string> = {
+  readable: "max-w-160",
+  wide: "max-w-5xl",
+  expanded: "max-w-6xl",
+};
+
 export function SettingsPageContainer({
   children,
   className,
@@ -749,6 +774,9 @@ export function SettingsPageContainer({
   width?: WorkspacePageWidth;
   searchTargetFallbacks?: Readonly<Record<string, string | undefined>>;
 }) {
+  const pathname = useRenderedSettingsPathname();
+  const frameActions = useContext(SettingsFrameActionsContext);
+  const [actionsSlot, setActionsSlot] = useState<HTMLElement | null>(null);
   const navigate = useNavigate();
   const hash = useLocation({ select: (location) => location.hash });
   const highlightTarget = useLocation({
@@ -775,10 +803,26 @@ export function SettingsPageContainer({
         className="topbar-scroll-fade scrollbar-gutter-both flex-1 overflow-y-auto"
         data-settings-page-scroll
       >
-        <WorkspacePageContainer width={width} className={cn("gap-8", className)}>
-          <SettingsScopeSentence />
-          {children}
-        </WorkspacePageContainer>
+        {/* Top 56px clears the window controls; the column starts 80px in from the nav. */}
+        <div className="px-5 pt-14 pb-12 sm:px-8 lg:ps-20">
+          <div
+            className={cn(
+              "flex w-full flex-col gap-8",
+              SETTINGS_PAGE_WIDTH_CLASS[width],
+              className,
+            )}
+          >
+            <SettingsPageHeading
+              pathname={pathname}
+              actions={frameActions}
+              actionsRef={setActionsSlot}
+            />
+            <SettingsScopeSentence />
+            <SettingsHeaderActionsSlotContext value={actionsSlot}>
+              {children}
+            </SettingsHeaderActionsSlotContext>
+          </div>
+        </div>
       </div>
     </SettingsSearchTargetProvider>
   );

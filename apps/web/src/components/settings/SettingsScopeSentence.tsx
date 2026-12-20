@@ -72,6 +72,8 @@ export const SETTINGS_DEVICE_ONLY_PATHS: ReadonlySet<string> = new Set([
   "/settings/access",
   "/settings/about",
   "/settings/open-source-licenses",
+  // The NusaGate account belongs to this computer's bundled agent.
+  "/settings/account",
 ]);
 
 interface SettingsScopeMenuProps {

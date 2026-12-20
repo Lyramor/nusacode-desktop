@@ -224,8 +224,6 @@ function panel(options?: {
   );
 }
 
-// The section header and the end of the provider list both offer Add provider.
-
 async function setup() {
   await page.viewport(1280, 900);
   state.settings = DEFAULT_UNIFIED_SETTINGS;
@@ -272,7 +270,7 @@ describe("EnvironmentProviderSettings routing", () => {
       },
     };
     await using _screen = await render(panel());
-    await userEvent.click(page.getByRole("switch", { name: "Enable Work" }).first());
+    await userEvent.click(page.getByRole("switch", { name: "Use Work" }).first());
 
     expect(state.mutateProviderInstance).toHaveBeenCalledWith(
       {
@@ -345,10 +343,10 @@ describe("EnvironmentProviderSettings routing", () => {
     ]);
     await using _screen = await render(panel());
     await expect
-      .element(page.getByRole("switch", { name: "Enable Antigravity" }).first())
+      .element(page.getByRole("switch", { name: "Use Antigravity" }).first())
       .toBeVisible();
 
-    expect(page.getByRole("switch", { name: "Enable Antigravity" }).elements()).toHaveLength(1);
+    expect(page.getByRole("switch", { name: "Use Antigravity" }).elements()).toHaveLength(1);
   });
 
   it("lets a signed-out managed Codex account switch to the existing CLI", async () => {
@@ -393,6 +391,66 @@ describe("EnvironmentProviderSettings routing", () => {
           enabled: true,
           config: { enabled: true, setupMode: "existing" },
         },
+      },
+      {},
+    );
+  });
+});
+
+describe("EnvironmentProviderSettings in NusaCode Desktop", () => {
+  it("shows NusaGate on top as connected", async () => {
+    await setup();
+    const nusacode = ProviderInstanceId.make("nusacode");
+    state.settings = {
+      ...DEFAULT_UNIFIED_SETTINGS,
+      providerInstances: {
+        [nusacode]: { driver: ProviderDriverKind.make("acpRegistry"), displayName: "NusaCode" },
+      },
+    };
+    await setProviders([
+      { ...provider(), instanceId: nusacode, driver: ProviderDriverKind.make("acpRegistry") },
+    ]);
+    await using _screen = await render(panel());
+
+    await expect.element(page.getByRole("heading", { name: "NusaGate" })).toBeVisible();
+    await expect.element(page.getByText("Connected")).toBeVisible();
+    await expect.element(page.getByText("Signed in through the browser · 1 model")).toBeVisible();
+    // Signed in, so its editor stays folded until asked for.
+    await expect
+      .element(page.getByRole("button", { name: "NusaGate settings" }))
+      .toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("lists hidden providers off and turns one on and off again without removing it", async () => {
+    await setup();
+    await using _screen = await render(panel());
+    const codex = page.getByRole("switch", { name: "Use Codex" });
+    await expect.element(codex).not.toBeChecked();
+    await expect.element(page.getByRole("switch", { name: "Use OpenCode" })).not.toBeChecked();
+    await userEvent.click(codex);
+
+    expect(state.mutateProviderInstance).toHaveBeenCalledWith(
+      {
+        operation: "upsert",
+        instanceId: codexId,
+        instance: { driver: ProviderDriverKind.make("codex"), enabled: true },
+      },
+      {},
+    );
+
+    state.mutateProviderInstance.mockClear();
+    state.settings = {
+      ...DEFAULT_UNIFIED_SETTINGS,
+      providerInstances: { [codexId]: { driver: ProviderDriverKind.make("codex"), enabled: true } },
+    };
+    await using _rerendered = await render(panel());
+    await userEvent.click(page.getByRole("switch", { name: "Use Codex", checked: true }));
+
+    expect(state.mutateProviderInstance).toHaveBeenCalledWith(
+      {
+        operation: "upsert",
+        instanceId: codexId,
+        instance: { driver: ProviderDriverKind.make("codex"), enabled: false },
       },
       {},
     );

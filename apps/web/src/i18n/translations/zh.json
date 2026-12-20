@@ -14542,6 +14542,32 @@
   "e747678bca485d48": ["复制版本 ", ["version"]],
   "18040c4f55f3b533": "版本",
   "fd1d2853467e6195": "复制版本",
+  "2f2ea701220e5166": ["Updated ", ["time"]],
+  "112460bad0510af3": "Sign out of NusaGate? This stops running threads. Thread history is kept.",
+  "cd825d6cb779c50f": "Could not sign out. Try again.",
+  "29dd6c661562b5c5": "Connect this computer to see your NusaGate account.",
+  "d77ab2e2ea88bfc1": "NusaGate balance",
+  "e23c12c3b050384a": "NusaCode reports your balance after your next prompt.",
+  "6a99cc9f64fcd4e8": "Top up",
+  "8be1cb0243229ac3": "Open NusaGate dashboard",
+  "3d24970273bd8c2c": [
+    "Updated ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ago"
+  ],
+  "b13dcb154f7209c3": "Checking your NusaGate sign-in…",
+  "9a27cd5ca80e0516": [
+    "Signed in as ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "ac00dc3c94a9bf33": "Signed in to NusaGate",
+  "556ab79d9cd249c7": "Not signed in to NusaGate",
   "9b43664a04147b5d": "无法准备 ACP。",
   "c1700d02d01e7577": "搜索 ACP Registry",
   "63d9d513f86087ec": "搜索智能体…",
@@ -17105,6 +17131,39 @@
   "f3208165e06efd92": "下移",
   "b6ad307ba765d6f4": "编辑名称和选项",
   "082c6baa31baf1c7": "移除自定义模型",
+  "f081d481d8b3793f": [
+    "Signed in with an API key · ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " model"],
+        "other": [["count"], " models"]
+      }
+    ]
+  ],
+  "7120f666b8bb59ef": "Signed in with an API key",
+  "918ee376e67a88c3": [
+    "Signed in through the browser · ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " model"],
+        "other": [["count"], " models"]
+      }
+    ]
+  ],
+  "065e3749785c1144": "Signed in through the browser",
+  "65eee3057c9f4e44": "Sign in to pay for models from your NusaGate balance.",
+  "d80fe6dddf1478ad": "NusaCode needs attention. Open the details to see why.",
+  "bb4a44aaf3d78469": "Checking the NusaGate sign-in…",
+  "eee03aa0cfb1813f": "NusaGate settings",
+  "452d5952567609f9": [["provider"], " settings"],
+  "357ace21164fa023": ["Use ", ["provider"]],
+  "7fa90952df5831f0": "Connected",
+  "8cd44a7b711c8f89": "Not signed in",
+  "db68146910aa5b70": "Needs attention",
   "6dd647ab5f06aad0": "启动参数",
   "1133859d617c8eea": "CLAUDE_CONFIG_DIR 路径",
   "edc61db5a86061b3": "自动压缩阈值",
@@ -17203,7 +17262,8 @@
   "70637b2572ccdabd": "权限受限",
   "edfb4e1dda239c75": ["此连接可以查看 ", ["environment"], " 的提供方，但无法更改其设置。"],
   "9445febcf106dd58": "此提供方实例在该设备上已不可用。",
-  "414fa5c5df73621c": "尚未配置提供方。",
+  "2425fbfee95e5315": "Other providers",
+  "9707d063a9fc3479": "Hidden by default. These providers use their own accounts and billing.",
   "caba0d2991f8a230": "高级",
   "f3198ade4e95d5ae": "在此设置间隔；计时结束后，由共享的后台活动策略决定是否检查提供方。自定义间隔在维护设置中显示为“高级”。",
   "77332cc497e36943": "在后台刷新提供方状态、版本和模型。设为 0 可停用。",
@@ -17835,7 +17895,9 @@
   "fd8f43bc63f03412": "被以下项目覆盖",
   "eca8f0f5e82dca02": "诊断",
   "52057c74d550af7f": "开源许可",
-  "473ea76fac6331f3": "设置导航路径",
+  "6484ae12c7e2545c": "Set the theme, color palette, and text size. Changes show up in every window right away.",
+  "9b0e06f536a2d1c3": "NusaGate runs every model through one account and one balance.",
+  "d71f0de37bfb7d8b": "Your NusaGate balance pays for every model. Each prompt is billed in rupiah.",
   "57943d12141efe5b": "提示词字体预览",
   "854fe94fefc3a156": "终端字体预览",
   "be28117a8a56a863": "界面字体",
@@ -19483,6 +19545,7 @@
       }
     ]
   ],
+  "2fc5b68ca8f0bd8e": "Back to thread",
   "7acaee18e3a7470e": ["需要在 ", ["provider"], " 中登录"],
   "30a9a76e5bc07697": ["在 ", ["provider"], " 中启动失败"],
   "ed16b7112186fcee": "在你的智能体中找到",
@@ -19836,6 +19899,10 @@
     ["idleMinutes"],
     " 分钟后停止"
   ],
+  "64782bafc9e505e8": "OpenAI's coding agent. Needs a ChatGPT account or an OpenAI API key.",
+  "a0b505759448919b": "Claude Code from Anthropic. Needs a Claude subscription or an API key.",
+  "3f73b81257e6d0f0": "The Grok coding agent. Needs a Grok Build account or an API key.",
+  "c76aa4b3e27ba7e9": "Open source agent. Uses an API key from the provider you choose.",
   "d0e96f3fe761fab8": "自定义 API 端点",
   "8666717172688da8": "正在检查提供方状态",
   "e855a298a345f695": "正在等待服务器返回安装和认证信息。",
@@ -19917,6 +19984,7 @@
   "009cca2f3dd7fb4d": "聊天",
   "057b5e3a90013be0": "差异与 PR",
   "6cc80e231e32f6d3": "快捷键",
+  "f24770964b088bb4": "Account & balance",
   "c1d65ff684515b18": "定时任务",
   "6d094f19f872ffda": "工具",
   "d539069ef50b4453": "版本控制与 issue",
@@ -19928,6 +19996,7 @@
   "c9fdb65e43b1029c": "语音",
   "b9bb3d505fb6423f": "版本控制与 issue",
   "b5833e5aa46f8faa": "共享与访问",
+  "ad11d675715aad61": "Keybindings",
   "aba29d437ae25c42": "偏好设置",
   "6eefc4a4a2fea182": "代码",
   "b35682794f0edef1": "连接",
@@ -20066,6 +20135,8 @@
   "6cd876a197a18762": "截图闪光",
   "5984818f07f6decd": "截图动画",
   "7d8c4fc69eb08bd8": "智能体 cli codex claude cursor grok fx kiro opencode antigravity google 登录 退出登录 安装 订阅 实例 身份验证 api 密钥 模型 配置 可执行文件 路径 配置目录 codex_home 影子主目录 端点 参数 环境变量 显示名称 强调色 自定义 收藏 隐藏 自动压缩 原生 运行实例 导入 恢复",
+  "786b7cacdb62d1b4": "NusaGate balance",
+  "daa43e7bd4c6e2bd": "account wallet top up rupiah sign out nusagate dashboard",
   "c7d523a8080278d1": "用量数据提供方",
   "5adabd515ad931c3": "用量来源 CLIProxyAPI CLI 代理 hub 配额 订阅 限制 管理 密钥 添加 移除",
   "9064800223f7e641": "文本生成器",

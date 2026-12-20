@@ -19,7 +19,11 @@ import {
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
 import {
+  BUNDLED_AGENT_API_KEY_ENV,
+  BUNDLED_AGENT_INSTANCE_ID,
   defaultInstanceIdForDriver,
+  disallowedProviderMessage,
+  isManagedDriverAllowed,
   type EnvironmentId,
   type AcpRegistryUrlAuthAction,
   PROVIDER_ADDING_OFFERED,
@@ -125,11 +129,20 @@ import {
 import {
   PolicyTooltip,
   SettingResetButton,
+  SettingsHeaderActions,
   SettingsPageContainer,
   SettingsRow,
+  SettingsSearchTarget,
   SettingsSection,
   useSettingsSearchTargetId,
 } from "./settingsLayout";
+import { NusaGateProviderCard, OtherProviderRow } from "./ProviderSettingsCards";
+import {
+  HIDDEN_PROVIDERS,
+  isHiddenProviderOn,
+  providerMonogram,
+  toggledHiddenProviderInstance,
+} from "./hiddenProviders.logic";
 import {
   buildProviderEnvironmentOptions,
   buildProviderInstanceOverridePatch,
@@ -586,10 +599,10 @@ export function EnvironmentProviderSettings({
   const settings = useEnvironmentSettings(environmentId);
   const managedPolicy = useManagedPolicy(environmentId);
   // A policy that allows no provider leaves nothing to add.
+  // Settings is the one place this build offers adding a provider, PROVIDER_ADDING_OFFERED or not:
+  // it is where someone goes on purpose, next to the hidden providers' own switches.
   const canAddProvider =
-    PROVIDER_ADDING_OFFERED &&
-    !readOnly &&
-    managedPolicy?.limits?.providers?.allowedDrivers?.length !== 0;
+    !readOnly && managedPolicy?.limits?.providers?.allowedDrivers?.length !== 0;
   const canWriteSettings = useEnvironmentScope(environmentId, AuthSettingsWriteScope);
   const canManageProviders = useEnvironmentScope(environmentId, AuthProvidersManageScope);
   const canRefreshProviders = useEnvironmentScope(environmentId, AuthOrchestrationReadScope);
@@ -618,9 +631,10 @@ export function EnvironmentProviderSettings({
   });
   const [isRefreshingProviders, setIsRefreshingProviders] = useState(false);
   const [isAddInstanceDialogOpen, setIsAddInstanceDialogOpen] = useState(false);
-  const [selectedInstanceId, setSelectedInstanceId] = useState<ProviderInstanceId | null>(
-    targetInstanceId ?? null,
-  );
+  // Which instance editors are open, as the user left them; unset ones use the default below.
+  const [expandedOverrides, setExpandedOverrides] = useState<
+    ReadonlyMap<ProviderInstanceId, boolean>
+  >(() => new Map());
   const [updatingProviderInstanceIds, setUpdatingProviderInstanceIds] = useState<
     ReadonlySet<ProviderInstanceId>
   >(() => new Set());
@@ -824,13 +838,45 @@ export function EnvironmentProviderSettings({
     }
   }
 
+  // NusaGate on top, then the hidden providers in their usual order, then anything else the user
+  // added. Hidden providers are listed even with no instance, since their switch creates it.
+  const bundledRow = rows.find((row) => row.instanceId === BUNDLED_AGENT_INSTANCE_ID);
+  const otherRows = [
+    ...HIDDEN_PROVIDERS.map((hidden) => {
+      const explicitInstance = settings.providerInstances?.[hidden.instanceId];
+      const ownsSlot = explicitInstance === undefined || explicitInstance.driver === hidden.driver;
+      const row: InstanceRow = {
+        instanceId: hidden.instanceId,
+        explicitInstance: ownsSlot ? explicitInstance : undefined,
+        driver: hidden.driver,
+        isDefault: true,
+        isDirty: ownsSlot && explicitInstance !== undefined,
+      };
+      return { row, hidden };
+    }),
+    ...rows
+      .filter(
+        (row) =>
+          row.instanceId !== BUNDLED_AGENT_INSTANCE_ID &&
+          !HIDDEN_PROVIDERS.some((hidden) => hidden.instanceId === row.instanceId) &&
+          // The forced Codex and Claude slots of the old list, never written down.
+          (row.explicitInstance !== undefined || !row.isDefault),
+      )
+      .map((row) => ({ row, hidden: undefined })),
+  ];
   const targetInstanceMissing =
     targetInstanceId !== undefined &&
-    selectedInstanceId === targetInstanceId &&
-    !rows.some((row) => row.instanceId === targetInstanceId);
-  const selectedRow =
-    rows.find((row) => row.instanceId === selectedInstanceId) ??
-    (targetInstanceMissing ? null : (rows[0] ?? null));
+    targetInstanceId !== BUNDLED_AGENT_INSTANCE_ID &&
+    !otherRows.some(({ row }) => row.instanceId === targetInstanceId);
+  const bundledSignedIn =
+    serverProviders.find((provider) => provider.instanceId === BUNDLED_AGENT_INSTANCE_ID)?.auth
+      .status !== "unauthenticated";
+  const isExpanded = (instanceId: ProviderInstanceId) =>
+    expandedOverrides.get(instanceId) ??
+    (instanceId === targetInstanceId ||
+      (instanceId === BUNDLED_AGENT_INSTANCE_ID && !bundledSignedIn));
+  const setExpanded = (instanceId: ProviderInstanceId, expanded: boolean) =>
+    setExpandedOverrides((previous) => new Map(previous).set(instanceId, expanded));
 
   const persistInstance = async (
     instanceId: ProviderInstanceId,
@@ -996,7 +1042,7 @@ export function EnvironmentProviderSettings({
     writeProjectOverride,
     updateModelPreferences: stableUpdateModelPreferences,
     toggleModelFavorite: stableToggleModelFavorite,
-    selectInstance: setSelectedInstanceId,
+    selectInstance: (instanceId) => setExpanded(instanceId, true),
   };
   // resolveModelPreferences falls back to a fresh `[]`; keep it stable for the rows.
   const favorites = settings.favorites.length > 0 ? settings.favorites : NO_FAVORITES;
@@ -1016,7 +1062,7 @@ export function EnvironmentProviderSettings({
         isDefault={row.isDefault}
         isDirty={row.isDirty === true}
         mode={mode}
-        selected={mode === "list" && selectedRow?.instanceId === row.instanceId}
+        selected={false}
         readOnly={readOnly}
         canWriteSettings={canWriteSettings}
         liveProvider={serverProviders.find((candidate) => candidate.instanceId === row.instanceId)}
@@ -1047,30 +1093,50 @@ export function EnvironmentProviderSettings({
 
   return (
     <>
+      {canAddProvider ? (
+        <SettingsHeaderActions>
+          <Button variant="outline" onClick={() => setIsAddInstanceDialogOpen(true)}>
+            <PlusIcon />
+            <T>Add provider</T>
+          </Button>
+        </SettingsHeaderActions>
+      ) : null}
+      {deviceTabs ? (
+        <div className="flex min-h-11 min-w-0 items-center gap-2">{deviceTabs}</div>
+      ) : null}
+      {readOnly ? (
+        <SettingsGroup divided={false} className="overflow-hidden">
+          <SettingsRow
+            title={gt`Limited permissions`}
+            description={gt`This session can view ${{ environment: environmentLabel }}'s providers but can't change their settings.`}
+          />
+        </SettingsGroup>
+      ) : null}
+      {targetInstanceMissing ? (
+        <p className="text-sm text-muted-foreground">
+          {gt`This provider instance is no longer available on this device.`}
+        </p>
+      ) : null}
+
+      <SettingsSearchTarget id={searchableSetting("providers").id}>
+        <NusaGateProviderCard
+          provider={serverProviders.find(
+            (candidate) => candidate.instanceId === BUNDLED_AGENT_INSTANCE_ID,
+          )}
+          apiKeySaved={
+            bundledRow?.explicitInstance?.environment?.some(
+              (variable) => variable.name === BUNDLED_AGENT_API_KEY_ENV,
+            ) === true
+          }
+          expanded={isExpanded(BUNDLED_AGENT_INSTANCE_ID)}
+          onExpandedChange={(expanded) => setExpanded(BUNDLED_AGENT_INSTANCE_ID, expanded)}
+          details={bundledRow ? renderProviderInstance(bundledRow, "editor") : null}
+        />
+      </SettingsSearchTarget>
+
       <SettingsSection
-        {...searchableSetting("providers")}
-        variant="plain"
-        titleAction={
-          canAddProvider ? (
-            <SharedTooltipTrigger
-              render={
-                <Button
-                  size="icon-xs"
-                  variant="ghost-muted"
-                  onClick={() => setIsAddInstanceDialogOpen(true)}
-                  aria-label={gt`Add provider`}
-                >
-                  <PlusIcon />
-                </Button>
-              }
-              label={
-                <>
-                  <T>Add provider</T>
-                </>
-              }
-            />
-          ) : null
-        }
+        title={gt`Other providers`}
+        description={gt`Hidden by default. These providers use their own accounts and billing.`}
         headerAction={
           // The ghost button's padding would inset its label, so pull the text to the card edge.
           <div className="-me-2 flex min-w-0 items-center gap-2">
@@ -1106,63 +1172,51 @@ export function EnvironmentProviderSettings({
           </div>
         }
       >
-        {deviceTabs ? (
-          <div className="flex min-h-11 min-w-0 items-center gap-2 px-3 sm:px-4">{deviceTabs}</div>
-        ) : null}
-        {readOnly ? (
-          <SettingsGroup divided={false} className="overflow-hidden">
-            <SettingsRow
-              title={gt`Limited permissions`}
-              description={gt`This session can view ${{ environment: environmentLabel }}'s providers but can't change their settings.`}
+        {otherRows.map(({ row, hidden }) => {
+          const on = isHiddenProviderOn(row.explicitInstance);
+          const driverLabel = providerClients.get(row.driver)?.label ?? String(row.driver);
+          const name =
+            row.explicitInstance?.displayName?.trim() ||
+            (row.isDefault ? driverLabel : String(row.instanceId));
+          return (
+            <OtherProviderRow
+              key={row.instanceId}
+              name={name}
+              monogram={hidden?.monogram ?? providerMonogram(name)}
+              description={
+                hidden ? resolveNow(hidden.description) : name === driverLabel ? null : driverLabel
+              }
+              on={on}
+              disabled={readOnly || !canWriteSettings}
+              managedReason={
+                isManagedDriverAllowed(managedPolicy, row.driver)
+                  ? undefined
+                  : disallowedProviderMessage(managedPolicy?.organization, driverLabel)
+              }
+              onToggle={(next) => {
+                const instance = toggledHiddenProviderInstance(
+                  row.driver,
+                  row.explicitInstance,
+                  next,
+                );
+                if (next) {
+                  // Opened right away, since a provider that was just turned on still needs a sign-in.
+                  setExpanded(row.instanceId, true);
+                  void actions.enableInstance(row.instanceId, instance);
+                } else {
+                  void actions.updateInstance(
+                    row.instanceId,
+                    row.explicitInstance ?? { driver: row.driver },
+                    instance,
+                  );
+                }
+              }}
+              expanded={isExpanded(row.instanceId)}
+              onExpandedChange={(expanded) => setExpanded(row.instanceId, expanded)}
+              details={renderProviderInstance(row, "editor")}
             />
-          </SettingsGroup>
-        ) : null}
-        <SettingsGroup
-          divided={false}
-          className={cn(
-            providerCardHeightClassName,
-            "overflow-hidden @min-[48rem]/providers:grid @min-[48rem]/providers:grid-cols-[17rem_minmax(0,1fr)]",
-          )}
-        >
-          <div className="border-b border-border/60 bg-muted/10 @min-[48rem]/providers:flex @min-[48rem]/providers:min-h-0 @min-[48rem]/providers:flex-col @min-[48rem]/providers:border-r @min-[48rem]/providers:border-b-0">
-            <ScrollArea
-              scrollFade
-              chainVerticalScroll
-              className="@min-[48rem]/providers:min-h-0 @min-[48rem]/providers:flex-1"
-            >
-              <div className="divide-y divide-border/50">
-                {rows.map((row) => renderProviderInstance(row, "list"))}
-                {canAddProvider ? (
-                  <button
-                    type="button"
-                    className="flex w-full cursor-pointer items-center gap-3 px-3 py-3 text-left text-sm text-muted-foreground transition-colors outline-none hover:bg-muted/25 hover:text-foreground focus-visible:bg-muted/25 focus-visible:text-foreground sm:px-4"
-                    onClick={() => setIsAddInstanceDialogOpen(true)}
-                  >
-                    <PlusIcon className="size-4 shrink-0" />
-                    <T>Add provider</T>
-                  </button>
-                ) : null}
-              </div>
-            </ScrollArea>
-          </div>
-
-          <div data-provider-detail className="min-w-0 @min-[48rem]/providers:min-h-0">
-            {selectedRow ? (
-              <ScrollArea scrollFade chainVerticalScroll className="@min-[48rem]/providers:h-full">
-                {/* Flat sections run dividers edge to edge and inset text like the list beside them. */}
-                <div className="space-y-6 py-4">
-                  {renderProviderInstance(selectedRow, "editor")}
-                </div>
-              </ScrollArea>
-            ) : (
-              <div className="p-6 text-sm text-muted-foreground">
-                {targetInstanceMissing
-                  ? gt`This provider instance is no longer available on this device.`
-                  : gt`No providers configured.`}
-              </div>
-            )}
-          </div>
-        </SettingsGroup>
+          );
+        })}
       </SettingsSection>
 
       <UsageProviderSettings
@@ -1279,7 +1333,7 @@ export function EnvironmentProviderSettings({
           environmentId={environmentId}
           environmentLabel={environmentLabel}
           onOpenChange={setIsAddInstanceDialogOpen}
-          onCreated={setSelectedInstanceId}
+          onCreated={(instanceId) => setExpanded(instanceId, true)}
         />
       ) : null}
     </>

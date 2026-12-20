@@ -14891,6 +14891,32 @@
   "e747678bca485d48": ["バージョン ", ["version"], " をコピー"],
   "18040c4f55f3b533": "バージョン",
   "fd1d2853467e6195": "バージョンをコピー",
+  "2f2ea701220e5166": ["Updated ", ["time"]],
+  "112460bad0510af3": "Sign out of NusaGate? This stops running threads. Thread history is kept.",
+  "cd825d6cb779c50f": "Could not sign out. Try again.",
+  "29dd6c661562b5c5": "Connect this computer to see your NusaGate account.",
+  "d77ab2e2ea88bfc1": "NusaGate balance",
+  "e23c12c3b050384a": "NusaCode reports your balance after your next prompt.",
+  "6a99cc9f64fcd4e8": "Top up",
+  "8be1cb0243229ac3": "Open NusaGate dashboard",
+  "3d24970273bd8c2c": [
+    "Updated ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ago"
+  ],
+  "b13dcb154f7209c3": "Checking your NusaGate sign-in…",
+  "9a27cd5ca80e0516": [
+    "Signed in as ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "ac00dc3c94a9bf33": "Signed in to NusaGate",
+  "556ab79d9cd249c7": "Not signed in to NusaGate",
   "9b43664a04147b5d": "ACP を準備できませんでした。",
   "c1700d02d01e7577": "ACP Registry を検索",
   "63d9d513f86087ec": "エージェントを検索…",
@@ -17509,6 +17535,39 @@
   "f3208165e06efd92": "下へ移動",
   "b6ad307ba765d6f4": "名前とオプションを編集",
   "082c6baa31baf1c7": "カスタムモデルを削除",
+  "f081d481d8b3793f": [
+    "Signed in with an API key · ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " model"],
+        "other": [["count"], " models"]
+      }
+    ]
+  ],
+  "7120f666b8bb59ef": "Signed in with an API key",
+  "918ee376e67a88c3": [
+    "Signed in through the browser · ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " model"],
+        "other": [["count"], " models"]
+      }
+    ]
+  ],
+  "065e3749785c1144": "Signed in through the browser",
+  "65eee3057c9f4e44": "Sign in to pay for models from your NusaGate balance.",
+  "d80fe6dddf1478ad": "NusaCode needs attention. Open the details to see why.",
+  "bb4a44aaf3d78469": "Checking the NusaGate sign-in…",
+  "eee03aa0cfb1813f": "NusaGate settings",
+  "452d5952567609f9": [["provider"], " settings"],
+  "357ace21164fa023": ["Use ", ["provider"]],
+  "7fa90952df5831f0": "Connected",
+  "8cd44a7b711c8f89": "Not signed in",
+  "db68146910aa5b70": "Needs attention",
   "6dd647ab5f06aad0": "起動引数",
   "1133859d617c8eea": "CLAUDE_CONFIG_DIR のパス",
   "edc61db5a86061b3": "自動圧縮のしきい値",
@@ -17611,7 +17670,8 @@
     " のプロバイダーを表示できますが、設定は変更できません。"
   ],
   "9445febcf106dd58": "このプロバイダーのインスタンスは、このデバイスでは利用できなくなりました。",
-  "414fa5c5df73621c": "プロバイダーが設定されていません。",
+  "2425fbfee95e5315": "Other providers",
+  "9707d063a9fc3479": "Hidden by default. These providers use their own accounts and billing.",
   "caba0d2991f8a230": "詳細設定",
   "f3198ade4e95d5ae": "この間隔はここで設定し、タイマーが作動したときにプロバイダーの確認を実行してよいかは、共通の「バックグラウンドアクティビティ」ポリシーが決めます。カスタムの間隔は、メンテナンス設定で「詳細」として表示されます。",
   "77332cc497e36943": "プロバイダーのステータス、バージョン、モデルをバックグラウンドで更新します。0 にすると無効になります。",
@@ -18258,7 +18318,9 @@
   "fd8f43bc63f03412": "上書き元",
   "eca8f0f5e82dca02": "診断",
   "52057c74d550af7f": "オープンソースライセンス",
-  "473ea76fac6331f3": "設定のパンくずリスト",
+  "6484ae12c7e2545c": "Set the theme, color palette, and text size. Changes show up in every window right away.",
+  "9b0e06f536a2d1c3": "NusaGate runs every model through one account and one balance.",
+  "d71f0de37bfb7d8b": "Your NusaGate balance pays for every model. Each prompt is billed in rupiah.",
   "57943d12141efe5b": "プロンプトのフォントのプレビュー",
   "854fe94fefc3a156": "ターミナルのフォントのプレビュー",
   "be28117a8a56a863": "インターフェイスのフォント",
@@ -19942,6 +20004,7 @@
       }
     ]
   ],
+  "2fc5b68ca8f0bd8e": "Back to thread",
   "7acaee18e3a7470e": [["provider"], " でサインインが必要です"],
   "30a9a76e5bc07697": [["provider"], " で起動できませんでした"],
   "ed16b7112186fcee": "エージェントで見つかったサーバー",
@@ -20320,6 +20383,10 @@
     ["idleMinutes"],
     " 分で停止"
   ],
+  "64782bafc9e505e8": "OpenAI's coding agent. Needs a ChatGPT account or an OpenAI API key.",
+  "a0b505759448919b": "Claude Code from Anthropic. Needs a Claude subscription or an API key.",
+  "3f73b81257e6d0f0": "The Grok coding agent. Needs a Grok Build account or an API key.",
+  "c76aa4b3e27ba7e9": "Open source agent. Uses an API key from the provider you choose.",
   "d0e96f3fe761fab8": "カスタム API エンドポイント",
   "8666717172688da8": "プロバイダーのステータスを確認しています",
   "e855a298a345f695": "サーバーからインストールと認証の詳細が報告されるのを待っています。",
@@ -20401,6 +20468,7 @@
   "009cca2f3dd7fb4d": "チャット",
   "057b5e3a90013be0": "差分とプルリクエスト",
   "6cc80e231e32f6d3": "キーボードショートカット",
+  "f24770964b088bb4": "Account & balance",
   "c1d65ff684515b18": "スケジュールタスク",
   "6d094f19f872ffda": "ツール",
   "d539069ef50b4453": "ソース管理と Issue",
@@ -20412,6 +20480,7 @@
   "c9fdb65e43b1029c": "音声",
   "b9bb3d505fb6423f": "ソース管理と Issue",
   "b5833e5aa46f8faa": "共有とアクセス",
+  "ad11d675715aad61": "Keybindings",
   "aba29d437ae25c42": "環境設定",
   "6eefc4a4a2fea182": "コード",
   "b35682794f0edef1": "接続",
@@ -20550,6 +20619,8 @@
   "6cd876a197a18762": "キャプチャの点滅",
   "5984818f07f6decd": "キャプチャのアニメーション",
   "7d8c4fc69eb08bd8": "エージェント CLI Codex Claude Cursor Grok fx Kiro OpenCode Antigravity Google サインイン サインアウト インストール サブスクリプション インスタンス 認証 API キー モデル 構成 バイナリ パス 構成ディレクトリ CODEX_HOME シャドウホーム エンドポイント 引数 環境変数 表示名 アクセントカラー カスタム お気に入り 非表示 自動圧縮 ネイティブセッション インポート 再開 agents",
+  "786b7cacdb62d1b4": "NusaGate balance",
+  "daa43e7bd4c6e2bd": "account wallet top up rupiah sign out nusagate dashboard",
   "c7d523a8080278d1": "使用量のプロバイダー",
   "5adabd515ad931c3": "使用量 ソース CLIProxyAPI CLI プロキシ ハブ クォータ サブスクリプション 上限 管理キー 追加 削除 usage sources",
   "9064800223f7e641": "テキスト生成",
