@@ -20677,6 +20677,9 @@
   "b2ae5ae37b088f1b": "Inga modeller matchar.",
   "726e44c1a56e4a44": "Bakgrund",
   "44a9a93636dfef64": "Återställ bakgrunden till standard",
+  "54ed3cd85a1cd061": "En våg går genom bakgrunden när du skickar ett meddelande och när svaret är klart.",
+  "fa41838f9a912788": "Återställ meddelandepulsen till standard",
+  "adab950ff88e7f04": "Meddelandepuls",
   "89d6e86f80c8fc6b": "Verktygsfältets bakgrund",
   "27fa2e889df0f1ce": "Verktygsfältets text",
   "3d6d8e586fa21d85": "Verktygsfältets kantlinje",
@@ -21001,7 +21004,6 @@
       }
     ]
   ],
-  "2fc5b68ca8f0bd8e": "Back to thread",
   "7acaee18e3a7470e": ["Inloggning krävs för ", ["provider"]],
   "30a9a76e5bc07697": ["Kunde inte starta i ", ["provider"]],
   "ed16b7112186fcee": "Hittade i dina agenter",
@@ -21496,6 +21498,7 @@
   "621bd3cfb98d4ac9": "röd grön blå orange tillägg borttagningar ändringar antal palett färgblind",
   "a85e5014889a9732": "bred full bredd kolumn layout meddelanden inmatningsfält skärm",
   "194aca47dc971280": "bakgrund skrivbordsunderlägg himmel planet norrsken dither halvton strimmor rörelse av",
+  "2adbcd6265e53e15": "våg animation effekt puls skicka ta emot svar bakgrund stäng av störande",
   "43641551d79f7e37": "bred full bredd inbäddad sida rendera diagram instrumentpanel artefakt centrerad",
   "817c75fd131771b6": "anpassa visa dölj panel kort miljö redigerare skript gren pull request git ändringar servrar automatiseringar härkomst användning gränser 5 timmar vecka kvot token kontextfönster",
   "b5c67211f1634ede": "anpassa layout sidofält tråd rad kort gren worktree miljö dator projekt pull request ärenden terminaler agenter dölj flytta",

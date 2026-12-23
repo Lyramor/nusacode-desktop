@@ -20688,6 +20688,9 @@
   "b2ae5ae37b088f1b": "Tidak ada model yang cocok.",
   "726e44c1a56e4a44": "Latar belakang",
   "44a9a93636dfef64": "Kembalikan latar ke bawaan",
+  "54ed3cd85a1cd061": "Kirim gelombang di latar belakang saat Anda mengirim pesan dan saat balasannya selesai.",
+  "fa41838f9a912788": "Kembalikan denyut pesan ke bawaan",
+  "adab950ff88e7f04": "Denyut pesan",
   "89d6e86f80c8fc6b": "Latar toolbar",
   "27fa2e889df0f1ce": "Teks toolbar",
   "3d6d8e586fa21d85": "Border toolbar",
@@ -20998,7 +21001,6 @@
       }
     ]
   ],
-  "2fc5b68ca8f0bd8e": "Kembali ke thread",
   "7acaee18e3a7470e": [["provider"], " perlu login"],
   "30a9a76e5bc07697": ["Gagal memulai di ", ["provider"]],
   "ed16b7112186fcee": "Ditemukan di agent kamu",
@@ -21494,6 +21496,7 @@
   "621bd3cfb98d4ac9": "merah hijau biru oranye penambahan penghapusan perubahan jumlah palet buta warna",
   "a85e5014889a9732": "lebar penuh kolom tata letak pesan composer monitor",
   "194aca47dc971280": "latar belakang wallpaper langit planet aurora dither halftone garis cahaya gerak mati",
+  "2adbcd6265e53e15": "gelombang animasi efek denyut kirim terima balasan latar belakang matikan mengganggu",
   "43641551d79f7e37": "lebar penuh inline halaman render grafik dashboard artefak tengah",
   "817c75fd131771b6": "sesuaikan tampilkan sembunyikan panel kartu environment editor script branch pull request git perubahan server otomasi silsilah penggunaan batas 5 jam mingguan kuota token context window",
   "b5c67211f1634ede": "sesuaikan tata letak sidebar thread baris kartu garis branch worktree environment mesin proyek pull request issue terminal agent sembunyikan pindahkan",

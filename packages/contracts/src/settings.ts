@@ -444,6 +444,8 @@ export const ClientSettingsSchema = Schema.Struct({
   chatBackground: ChatBackground.pipe(
     Schema.withDecodingDefault(Effect.succeed("aurora" as const)),
   ),
+  // A wave through the chat background when a message is sent and when its turn ends.
+  chatBackgroundPulse: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(true))),
   htmlPreviewWidth: HtmlPreviewWidth.pipe(
     Schema.withDecodingDefault(Effect.succeed("chat" as const)),
   ),

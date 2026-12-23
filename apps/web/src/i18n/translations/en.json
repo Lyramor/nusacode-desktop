@@ -20549,6 +20549,9 @@
   "b2ae5ae37b088f1b": "No models match.",
   "726e44c1a56e4a44": "Background",
   "44a9a93636dfef64": "Reset background to default",
+  "54ed3cd85a1cd061": "Send a wave through the background when you send a message and when the reply is done.",
+  "fa41838f9a912788": "Reset message pulse to default",
+  "adab950ff88e7f04": "Message pulse",
   "89d6e86f80c8fc6b": "Toolbar background",
   "27fa2e889df0f1ce": "Toolbar text",
   "3d6d8e586fa21d85": "Toolbar border",
@@ -20859,7 +20862,6 @@
       }
     ]
   ],
-  "2fc5b68ca8f0bd8e": "Back to thread",
   "7acaee18e3a7470e": [["provider"], " needs a sign-in"],
   "30a9a76e5bc07697": ["Failed to start in ", ["provider"]],
   "ed16b7112186fcee": "Found in your agents",
@@ -21342,6 +21344,7 @@
   "621bd3cfb98d4ac9": "red green blue orange additions deletions changes counts palette colorblind",
   "a85e5014889a9732": "wide full width column layout messages composer monitor",
   "194aca47dc971280": "backdrop wallpaper sky planet aurora dither halftone streaks motion off",
+  "2adbcd6265e53e15": "wave animation effect send receive reply background turn off annoying",
   "43641551d79f7e37": "wide full width inline page render chart dashboard artifact centered",
   "817c75fd131771b6": "customize show hide panel card environment editor scripts branch pull request git changes servers automations lineage usage limits 5 hour weekly quota tokens context window",
   "b5c67211f1634ede": "customize layout sidebar thread row card line branch worktree environment machine project pull request issues terminals agents hide move",

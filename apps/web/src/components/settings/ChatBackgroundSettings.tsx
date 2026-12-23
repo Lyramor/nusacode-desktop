@@ -5,7 +5,8 @@ import { msg, useGT, useMessages, type Msg } from "gt-react";
 import { cn } from "../../lib/utils";
 import { Sky } from "../chat/ChatSky";
 import { Radio, RadioGroup } from "../ui/radio-group";
-import { SettingResetButton, SettingsSection } from "./settingsLayout";
+import { Switch } from "../ui/switch";
+import { SettingResetButton, SettingsRow, SettingsSection } from "./settingsLayout";
 import { useSearchableSetting } from "./settingsSearch";
 import { useScopedSettings, useUpdateScopedSettings } from "./useScopedSettings";
 
@@ -24,7 +25,7 @@ export function ChatBackgroundSettings() {
   const gt = useGT();
   const m = useMessages();
   const searchableSetting = useSearchableSetting();
-  const background = useScopedSettings().chatBackground;
+  const { chatBackground: background, chatBackgroundPulse: pulse } = useScopedSettings();
   const updateSettings = useUpdateScopedSettings();
 
   return (
@@ -97,6 +98,33 @@ export function ChatBackgroundSettings() {
           </div>
         </RadioGroup>
       </div>
+      {background === "off" ? null : (
+        <SettingsRow
+          {...searchableSetting("chat-background-pulse")}
+          description={gt`Send a wave through the background when you send a message and when the reply is done.`}
+          resetAction={
+            pulse === DEFAULT_UNIFIED_SETTINGS.chatBackgroundPulse ? null : (
+              <SettingResetButton
+                ariaLabel={gt`Reset message pulse to default`}
+                onClick={() =>
+                  updateSettings({
+                    chatBackgroundPulse: DEFAULT_UNIFIED_SETTINGS.chatBackgroundPulse,
+                  })
+                }
+              />
+            )
+          }
+          control={
+            <Switch
+              checked={pulse}
+              onCheckedChange={(checked) =>
+                updateSettings({ chatBackgroundPulse: Boolean(checked) })
+              }
+              aria-label={gt`Message pulse`}
+            />
+          }
+        />
+      )}
     </SettingsSection>
   );
 }

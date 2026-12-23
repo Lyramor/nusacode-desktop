@@ -27,7 +27,7 @@ import { Button, InlineButton } from "../ui/button";
 import { Checkbox } from "../ui/checkbox";
 import { Skeleton } from "../ui/skeleton";
 import { toastManager } from "../ui/toast";
-import { OnboardingFooter, OnboardingPage } from "./OnboardingLayout";
+import { OnboardingFooter, type OnboardingNote, OnboardingPage } from "./OnboardingLayout";
 
 const QUIET = { reportFailure: false, reportDefect: false } as const;
 
@@ -39,10 +39,13 @@ export function OnboardingSkillStep({
   environmentId,
   onBack,
   onNext,
+  onImported,
 }: {
   readonly environmentId: EnvironmentId;
   readonly onBack: () => void;
   readonly onNext: () => void;
+  /** Moves on and shows the result on the next step. */
+  readonly onImported: (note: OnboardingNote) => void;
 }) {
   const gt = useGT();
   const m = useMessages();
@@ -69,11 +72,11 @@ export function OnboardingSkillStep({
     }
     const { imported, skipped } = result.value;
     const skippedNames = skipped.join(", ");
-    toastManager.add(
+    scan.refresh();
+    onImported(
       imported.length === 0
-        ? { type: "info", title: gt`Nothing new to import` }
+        ? { title: gt`Nothing new to import` }
         : {
-            type: "success",
             title: gt`${plural(
               { count: imported.length },
               {
@@ -87,8 +90,6 @@ export function OnboardingSkillStep({
                 : gt`They load from your next session. Skipped, already there or too large: ${{ skippedNames }}`,
           },
     );
-    scan.refresh();
-    onNext();
   };
 
   return (

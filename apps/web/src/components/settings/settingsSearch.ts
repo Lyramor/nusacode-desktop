@@ -428,6 +428,12 @@ const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("backdrop wallpaper sky planet aurora dither halftone streaks motion off")],
   },
   {
+    id: "chat-background-pulse",
+    title: msg("Message pulse"),
+    to: "/settings/appearance",
+    searchTerms: [msg("wave animation effect send receive reply background turn off annoying")],
+  },
+  {
     id: "html-preview-width",
     title: msg("HTML preview width"),
     to: "/settings/appearance",

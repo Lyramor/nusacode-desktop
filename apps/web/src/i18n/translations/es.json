@@ -20782,6 +20782,9 @@
   "b2ae5ae37b088f1b": "Ningún modelo coincide.",
   "726e44c1a56e4a44": "Fondo",
   "44a9a93636dfef64": "Restablecer el fondo predeterminado",
+  "54ed3cd85a1cd061": "Una onda recorre el fondo cuando envías un mensaje y cuando termina la respuesta.",
+  "fa41838f9a912788": "Restablecer el pulso de mensajes predeterminado",
+  "adab950ff88e7f04": "Pulso de mensajes",
   "89d6e86f80c8fc6b": "Fondo de la barra de herramientas",
   "27fa2e889df0f1ce": "Texto de la barra de herramientas",
   "3d6d8e586fa21d85": "Borde de la barra de herramientas",
@@ -21092,7 +21095,6 @@
       }
     ]
   ],
-  "2fc5b68ca8f0bd8e": "Back to thread",
   "7acaee18e3a7470e": [["provider"], " requiere iniciar sesión"],
   "30a9a76e5bc07697": ["No se pudo iniciar en ", ["provider"]],
   "ed16b7112186fcee": "Encontrados en tus agentes",
@@ -21591,6 +21593,7 @@
   "621bd3cfb98d4ac9": "rojo verde azul naranja adiciones eliminaciones cambios recuentos paleta daltonismo",
   "a85e5014889a9732": "ancho ancho completo columna diseño mensajes cuadro mensaje compositor monitor",
   "194aca47dc971280": "fondo fondo de pantalla cielo planeta aurora tramado semitono franjas movimiento desactivado",
+  "2adbcd6265e53e15": "onda animación efecto pulso enviar recibir respuesta fondo desactivar molesto",
   "43641551d79f7e37": "ancho ancho completo en línea página renderizar gráfico panel artefacto centrado",
   "817c75fd131771b6": "personalizar mostrar ocultar panel tarjeta entorno editor scripts rama pull request git cambios servidores automatizaciones linaje uso límites 5 horas semanal cuota tokens ventana de contexto",
   "b5c67211f1634ede": "personalizar diseño barra lateral hilo fila tarjeta línea rama worktree entorno máquina proyecto pull request incidencias terminales agentes ocultar mover",

@@ -6,7 +6,7 @@ import { completeOnboarding } from "../../onboarding/firstRun";
 import { ONBOARDING_STEPS, type OnboardingStep } from "../../onboarding/onboardingFlow.logic";
 import { toastManager } from "../ui/toast";
 import { OnboardingLanguageStep } from "./OnboardingLanguageStep";
-import { OnboardingShell } from "./OnboardingLayout";
+import { type OnboardingNote, OnboardingNoteContext, OnboardingShell } from "./OnboardingLayout";
 import { OnboardingProviderStep } from "./OnboardingProviderStep";
 import { OnboardingSkillStep } from "./OnboardingSkillStep";
 
@@ -46,11 +46,16 @@ export function NusaCodeOnboarding({
 
   return (
     <OnboardingFlow initialStep={initialStep}>
-      {(step, { next, back }) =>
+      {(step, { next, nextWithNote, back }) =>
         step === "language" ? (
           <OnboardingLanguageStep onNext={next} />
         ) : step === "skills" ? (
-          <OnboardingSkillStep environmentId={environmentId} onBack={back} onNext={next} />
+          <OnboardingSkillStep
+            environmentId={environmentId}
+            onBack={back}
+            onNext={next}
+            onImported={nextWithNote}
+          />
         ) : (
           <OnboardingProviderStep
             environmentId={environmentId}
@@ -72,17 +77,32 @@ export function OnboardingFlow({
   readonly initialStep?: OnboardingStep;
   readonly children: (
     step: OnboardingStep,
-    navigation: { readonly next: () => void; readonly back: () => void },
+    navigation: {
+      readonly next: () => void;
+      readonly nextWithNote: (note: OnboardingNote) => void;
+      readonly back: () => void;
+    },
   ) => ReactNode;
 }) {
   const [step, setStep] = useState<OnboardingStep>(initialStep);
-  const go = (offset: 1 | -1) => {
+  const [note, setNote] = useState<OnboardingNote | null>(null);
+  const show = (target: OnboardingStep, about: OnboardingNote | null = null) => {
+    setNote(about);
+    setStep(target);
+  };
+  const go = (offset: 1 | -1, about?: OnboardingNote) => {
     const target = ONBOARDING_STEPS[ONBOARDING_STEPS.indexOf(step) + offset];
-    if (target !== undefined) setStep(target);
+    if (target !== undefined) show(target, about);
   };
   return (
-    <OnboardingShell current={step} onStepChange={setStep}>
-      {children(step, { next: () => go(1), back: () => go(-1) })}
+    <OnboardingShell current={step} onStepChange={(target) => show(target)}>
+      <OnboardingNoteContext value={note}>
+        {children(step, {
+          next: () => go(1),
+          nextWithNote: (about) => go(1, about),
+          back: () => go(-1),
+        })}
+      </OnboardingNoteContext>
     </OnboardingShell>
   );
 }

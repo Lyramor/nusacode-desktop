@@ -92,6 +92,7 @@ export function ChatSky({
   readonly threadKey: string | null;
 }) {
   const background = useClientSettings((settings) => settings.chatBackground);
+  const pulse = useClientSettings((settings) => settings.chatBackgroundPulse);
   const rootRef = useRef<HTMLDivElement>(null);
   const seenRef = useRef({ threadKey, working });
 
@@ -100,12 +101,12 @@ export function ChatSky({
     const seen = seenRef.current;
     seenRef.current = { threadKey, working };
     // Opening another thread is not a turn starting or ending.
-    if (seen.threadKey !== threadKey || seen.working === working) return;
+    if (!pulse || seen.threadKey !== threadKey || seen.working === working) return;
     const composer = rootRef.current
       ?.closest("[data-chat-canvas]")
       ?.querySelector("[data-chat-composer-stack]");
     skyWave(working ? "out" : failed ? "dip" : "in", composer);
-  }, [threadKey, working, failed]);
+  }, [threadKey, working, failed, pulse]);
 
   if (background === "off") return null;
   return (

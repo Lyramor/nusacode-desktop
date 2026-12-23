@@ -20850,6 +20850,9 @@
   "b2ae5ae37b088f1b": "Keine passenden Modelle.",
   "726e44c1a56e4a44": "Hintergrund",
   "44a9a93636dfef64": "Hintergrund auf Standard zurücksetzen",
+  "54ed3cd85a1cd061": "Eine Welle läuft durch den Hintergrund, wenn du eine Nachricht sendest und wenn die Antwort fertig ist.",
+  "fa41838f9a912788": "Nachrichtenpuls auf Standard zurücksetzen",
+  "adab950ff88e7f04": "Nachrichtenpuls",
   "89d6e86f80c8fc6b": "Hintergrund der Werkzeugleiste",
   "27fa2e889df0f1ce": "Text der Werkzeugleiste",
   "3d6d8e586fa21d85": "Rahmen der Werkzeugleiste",
@@ -21172,7 +21175,6 @@
       }
     ]
   ],
-  "2fc5b68ca8f0bd8e": "Back to thread",
   "7acaee18e3a7470e": ["Anmeldung für ", ["provider"], " erforderlich"],
   "30a9a76e5bc07697": ["Start in ", ["provider"], " fehlgeschlagen"],
   "ed16b7112186fcee": "In deinen Agenten gefunden",
@@ -21676,6 +21678,7 @@
   "621bd3cfb98d4ac9": "rot grün blau orange hinzufügungen löschungen änderungen anzahl palette farbenblind",
   "a85e5014889a9732": "breit volle breite spalte layout nachrichten eingabefeld monitor",
   "194aca47dc971280": "Hintergrund Hintergrundbild Himmel Planet Polarlicht Dither Halbton Streifen Bewegung aus",
+  "2adbcd6265e53e15": "Welle Animation Effekt Puls senden empfangen Antwort Hintergrund ausschalten störend",
   "43641551d79f7e37": "breit volle breite inline seite rendern diagramm dashboard artefakt zentriert",
   "817c75fd131771b6": "anpassen anzeigen ausblenden panel karte umgebung editor skripte branch pull request git änderungen server automatisierungen herkunft nutzung limits 5 stunden wöchentlich kontingent tokens kontextfenster",
   "b5c67211f1634ede": "anpassen layout seitenleiste thread zeile karte branch worktree umgebung rechner projekt pull request issues terminals agenten ausblenden verschieben",

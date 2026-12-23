@@ -20886,6 +20886,9 @@
   "b2ae5ae37b088f1b": "Aucun modèle ne correspond.",
   "726e44c1a56e4a44": "Arrière-plan",
   "44a9a93636dfef64": "Rétablir l’arrière-plan par défaut",
+  "54ed3cd85a1cd061": "Une onde traverse l’arrière-plan quand vous envoyez un message et quand la réponse est terminée.",
+  "fa41838f9a912788": "Rétablir l’onde des messages par défaut",
+  "adab950ff88e7f04": "Onde des messages",
   "89d6e86f80c8fc6b": "Arrière-plan de la barre d’outils",
   "27fa2e889df0f1ce": "Texte de la barre d’outils",
   "3d6d8e586fa21d85": "Bordure de la barre d’outils",
@@ -21216,7 +21219,6 @@
       }
     ]
   ],
-  "2fc5b68ca8f0bd8e": "Back to thread",
   "7acaee18e3a7470e": ["Connexion requise pour ", ["provider"]],
   "30a9a76e5bc07697": ["Échec du démarrage dans ", ["provider"]],
   "ed16b7112186fcee": "Trouvés dans vos agents",
@@ -21722,6 +21724,7 @@
   "621bd3cfb98d4ac9": "rouge vert bleu orange ajouts suppressions modifications compteurs palette daltonien",
   "a85e5014889a9732": "large pleine largeur colonne mise en page messages zone de saisie écran",
   "194aca47dc971280": "arrière-plan fond d’écran ciel planète aurore tramage demi-teinte traînées mouvement désactivé",
+  "2adbcd6265e53e15": "onde vague animation effet envoyer recevoir réponse arrière-plan désactiver gênant",
   "43641551d79f7e37": "large pleine largeur intégré page rendu graphique tableau de bord artefact centré",
   "817c75fd131771b6": "personnaliser afficher masquer panneau carte environnement éditeur scripts branche pull request modifications git serveurs automatisations lignée utilisation limites 5 heures hebdomadaire quota jetons fenêtre de contexte",
   "b5c67211f1634ede": "personnaliser disposition barre latérale fil ligne carte branche worktree environnement machine projet pull request tickets terminaux agents masquer déplacer",

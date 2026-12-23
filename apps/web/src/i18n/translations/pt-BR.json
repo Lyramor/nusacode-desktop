@@ -20816,6 +20816,9 @@
   "b2ae5ae37b088f1b": "Nenhum modelo corresponde.",
   "726e44c1a56e4a44": "Fundo",
   "44a9a93636dfef64": "Restaurar o fundo padrão",
+  "54ed3cd85a1cd061": "Uma onda percorre o fundo quando você envia uma mensagem e quando a resposta termina.",
+  "fa41838f9a912788": "Restaurar o pulso de mensagens padrão",
+  "adab950ff88e7f04": "Pulso de mensagens",
   "89d6e86f80c8fc6b": "Fundo da barra de ferramentas",
   "27fa2e889df0f1ce": "Texto da barra de ferramentas",
   "3d6d8e586fa21d85": "Borda da barra de ferramentas",
@@ -21126,7 +21129,6 @@
       }
     ]
   ],
-  "2fc5b68ca8f0bd8e": "Back to thread",
   "7acaee18e3a7470e": ["É preciso entrar em ", ["provider"]],
   "30a9a76e5bc07697": ["Falha ao iniciar em ", ["provider"]],
   "ed16b7112186fcee": "Encontrados nos seus agentes",
@@ -21630,6 +21632,7 @@
   "621bd3cfb98d4ac9": "vermelho verde azul laranja adições exclusões alterações contagens paleta daltonismo",
   "a85e5014889a9732": "largo largura total coluna layout mensagens editor de mensagens monitor",
   "194aca47dc971280": "fundo papel de parede céu planeta aurora dither meio-tom faixas movimento desligado",
+  "2adbcd6265e53e15": "onda animação efeito pulso enviar receber resposta fundo desligar incômodo",
   "43641551d79f7e37": "largo largura total em linha página renderizar gráfico painel artefato centralizado",
   "817c75fd131771b6": "personalizar mostrar ocultar painel cartão ambiente editor scripts branch pull request git alterações servidores automações linhagem uso limites 5 horas semanal cota tokens janela de contexto",
   "b5c67211f1634ede": "personalizar layout barra lateral thread linha cartão branch worktree ambiente máquina projeto pull request issues terminais agentes ocultar mover",
