@@ -1608,6 +1608,24 @@ describe("AcpAdapter", () => {
     return acp.items();
   });
 
+  it.effect("gives the agent's notices their own paragraph in a reply", () =>
+    Effect.gen(function* () {
+      const notice = (text: string) =>
+        u.msg(text, undefined, { piAcp: { notify: { level: "info" } } });
+      const items = yield* runScriptedTextTurn([
+        notice("Low balance."),
+        u.msg("Fixed "),
+        u.msg("both bugs."),
+        notice("3 files changed."),
+      ]);
+      const reply = items.findLast((item) => item.type === "assistant_message");
+      assert.equal(
+        reply?.type === "assistant_message" ? reply.text : undefined,
+        "Low balance.\n\nFixed both bugs.\n\n3 files changed.\n\n",
+      );
+    }).pipe(Effect.provide(layerTest)),
+  );
+
   it.effect.each([
     {
       label: "a thought with its own id interrupts a named assistant message",

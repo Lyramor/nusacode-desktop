@@ -2211,6 +2211,25 @@ type AcpRuntimeTeardownState =
     }
   | { readonly _tag: "Failed"; readonly error: ProviderAdapter.ProviderAdapterProtocolError };
 
+/**
+ * NusaCode's engine sends its notices, such as "3 files changed", as reply text marked
+ * `piAcp.notify`. They get their own paragraph instead of running on from the reply.
+ */
+function acpReplyChunkText(
+  update: Extract<
+    EffectAcpSchema.SessionNotification["update"],
+    { readonly sessionUpdate: "agent_message_chunk" }
+  >,
+  followsText: boolean,
+): string | undefined {
+  const text = acpContentBlockDisplayText(update.content);
+  const marks = update._meta?.piAcp;
+  const isNotice = typeof marks === "object" && marks !== null && "notify" in marks;
+  return text && isNotice && !text.startsWith("\n")
+    ? `${followsText ? "\n\n" : ""}${text}\n\n`
+    : text;
+}
+
 function acpRootSessionUpdateIngestsOutput(
   notification: EffectAcpSchema.SessionNotification,
 ): boolean {
@@ -8791,7 +8810,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
               break;
             }
             case "agent_message_chunk": {
-              const text = acpContentBlockDisplayText(update.content);
+              const text = acpReplyChunkText(update, context.assistant.current !== null);
               if (text !== undefined) {
                 const startsNewAssistantSegment = context.assistant.current === null;
                 if (context.pendingInjectedReport.size > 0) {
