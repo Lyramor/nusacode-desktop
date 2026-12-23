@@ -51,6 +51,12 @@ export function ThreadUsagePanel({ environmentId, cwd, usage, turns }: ThreadUsa
   const cost = usage.costPartial
     ? usage.cost.map((entry) => ({ ...entry, minimum: true as const }))
     : usage.cost;
+  // NusaCode reports how full the context is, but not what each reply used.
+  const reportsReplyTokens =
+    context !== null &&
+    [context.inputTokens, context.outputTokens, context.cachedInputTokens].some(
+      (value) => value != null,
+    );
   const tokens = (value: number | null | undefined) =>
     value == null ? "–" : formatContextWindowTokens(value, locale);
 
@@ -77,22 +83,24 @@ export function ThreadUsagePanel({ environmentId, cwd, usage, turns }: ThreadUsa
               context={context}
               model={usage.model && usageModelLabel(usage.model, models ?? [])}
             />
-            <PanelGroup title={gt`Latest reply`}>
-              <div className="grid grid-cols-3 gap-2">
-                <Stat
-                  label={gt({ context: "tokens sent to the model" })`Input`}
-                  value={tokens(context.inputTokens)}
-                />
-                <Stat
-                  label={gt({ context: "tokens the model wrote" })`Output`}
-                  value={tokens(context.outputTokens)}
-                />
-                <Stat
-                  label={gt({ context: "input tokens read from the cache" })`Cached`}
-                  value={tokens(context.cachedInputTokens)}
-                />
-              </div>
-            </PanelGroup>
+            {reportsReplyTokens ? (
+              <PanelGroup title={gt`Latest reply`}>
+                <div className="grid grid-cols-3 gap-2">
+                  <Stat
+                    label={gt({ context: "tokens sent to the model" })`Input`}
+                    value={tokens(context.inputTokens)}
+                  />
+                  <Stat
+                    label={gt({ context: "tokens the model wrote" })`Output`}
+                    value={tokens(context.outputTokens)}
+                  />
+                  <Stat
+                    label={gt({ context: "input tokens read from the cache" })`Cached`}
+                    value={tokens(context.cachedInputTokens)}
+                  />
+                </div>
+              </PanelGroup>
+            ) : null}
           </>
         )}
         {turns > 0 ? (
