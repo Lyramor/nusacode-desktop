@@ -1403,10 +1403,10 @@ it.effect("a task named only by environment inherits the parent's model, within 
         target: { environmentId: box.environmentId },
       });
       expect(result.isError, JSON.stringify(result.content)).toBe(false);
-      // The parent's model and options, and the link's modes rather than the parent's.
+      // The parent's model and options, but Supervised like any new thread, not the parent's mode.
       expect(yield* Ref.get(thread.launchedWith)).toEqual({
         modelSelection: parentModelSelection,
-        runtimeMode: "auto-accept-edits",
+        runtimeMode: "approval-required",
         interactionMode: "default",
       });
 
