@@ -1,18 +1,78 @@
-<p align="center">
-  <img src="./assets/prod/t3-black-web-icon-192x192.png" width="80" height="80" alt="NusaCode logo" />
-</p>
-
 <h1 align="center">NusaCode Desktop</h1>
 
-<p align="center">A desktop app for the NusaCode coding agent, billed through NusaGate.</p>
+<p align="center">A coding agent for your desktop that shows what every prompt costs, in rupiah.</p>
 
 <p align="center">
-  <a href="https://github.com/Lyramor/nusacode-desktop/releases"><strong>Download</strong></a> ·
+  <a href="https://github.com/Lyramor/nusacode-desktop/releases/latest"><img src="https://img.shields.io/github/v/release/Lyramor/nusacode-desktop?label=release&color=0a5a3d" alt="Latest release" /></a>
+  <img src="https://img.shields.io/badge/macOS%20%7C%20Windows%20%7C%20Linux-0a5a3d" alt="Runs on macOS, Windows and Linux" />
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-0a5a3d" alt="MIT license" /></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Lyramor/nusacode-desktop/releases/latest"><strong>Download</strong></a> ·
+  <a href="#install">Install from the terminal</a> ·
   <a href="https://github.com/Lyramor/nusacode-desktop/issues">Issues</a> ·
   <a href="https://nusagate.com">NusaGate</a>
 </p>
 
-NusaCode Desktop puts the NusaCode coding agent in a desktop window for macOS, Windows, and Linux. Start a thread in a project, watch the agent work, review the diff, and see what every prompt costs in rupiah.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./.github/readme/splash-dark.webp" />
+    <img src="./.github/readme/splash-light.webp" alt="NusaCode opening: the 3D mark lights up on a planet under an aurora, then the app opens" width="820" />
+  </picture>
+</p>
+
+NusaCode Desktop puts the NusaCode coding agent in a desktop window for macOS, Windows, and Linux. Start a thread in a project, watch the agent work, review every change, and see the price of each reply. One NusaGate balance pays for every model NusaCode uses.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./.github/readme/hero-dark.webp" />
+    <img src="./.github/readme/hero-light.webp" alt="A thread that fixed a receipt bug, with the changed lines beside it" width="100%" />
+  </picture>
+</p>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="./.github/readme/chat-dark.webp" />
+        <img src="./.github/readme/chat-light.webp" alt="A reply with its price, Rp 154, and how long it took" width="100%" />
+      </picture>
+      <h3>A price on every reply</h3>
+      <p>Each reply ends with what it cost and how long it took.</p>
+    </td>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="./.github/readme/spending-dark.webp" />
+        <img src="./.github/readme/spending-light.webp" alt="Balance and spending per day and per model" width="100%" />
+      </picture>
+      <h3>See where the rupiah goes</h3>
+      <p>Your balance, and spending by day and by model, under <strong>Settings → Account &amp; balance</strong>.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="./.github/readme/models-dark.webp" />
+        <img src="./.github/readme/models-light.webp" alt="The model picker with DeepSeek, Gemini and GLM models" width="100%" />
+      </picture>
+      <h3>Many models, one account</h3>
+      <p>DeepSeek, Kimi, GLM, GPT, Gemini, Qwen and more. Switch in the middle of a thread.</p>
+    </td>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="./.github/readme/plan-dark.webp" />
+        <img src="./.github/readme/plan-light.webp" alt="A proposed plan with four steps" width="100%" />
+      </picture>
+      <h3>Plan before you build</h3>
+      <p><strong>Plan</strong> writes the steps first. <strong>Ask</strong> answers questions. <strong>Normal</strong> does the work.</p>
+    </td>
+  </tr>
+</table>
+
+<p align="center"><sub>Pictures show a demo project with sample replies and spending.</sub></p>
+
+You can also turn on other coding agents in **Settings → Providers**. They keep using their own accounts and billing.
 
 > **Unofficial fork.** NusaCode Desktop is an unofficial fork of [T3 Code](https://github.com/pingdotgg/t3code). It is not affiliated with, endorsed by, or maintained by T3 Tools, Inc. The T3 Code name, logos, and icons belong to T3 Tools, Inc. and are not used here.
 
@@ -41,11 +101,11 @@ The script downloads the latest release for your system, checks it against the r
 Run the same command again to update. Nothing needs `sudo` or an administrator. To install a specific version instead of the latest:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Lyramor/nusacode-desktop/main/install.sh | NUSACODE_VERSION=0.1.19 sh
+curl -fsSL https://raw.githubusercontent.com/Lyramor/nusacode-desktop/main/install.sh | NUSACODE_VERSION=0.1.20 sh
 ```
 
 ```powershell
-$env:NUSACODE_VERSION = "0.1.19"; irm https://raw.githubusercontent.com/Lyramor/nusacode-desktop/main/install.ps1 | iex
+$env:NUSACODE_VERSION = "0.1.20"; irm https://raw.githubusercontent.com/Lyramor/nusacode-desktop/main/install.ps1 | iex
 ```
 
 A build installed this way opens straight away. The unsigned-app warnings below only apply to files downloaded in a browser.
