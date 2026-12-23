@@ -83,7 +83,7 @@ export function NusaGateProviderCard({
         </Button>
       </div>
       {expanded ? (
-        <div id={detailsId} className="space-y-6 border-t py-4">
+        <div id={detailsId} className="space-y-6 border-t p-5">
           {details}
         </div>
       ) : null}
@@ -190,7 +190,7 @@ export function OtherProviderRow({
         </ManagedControl>
       </div>
       {on && expanded ? (
-        <div id={detailsId} className="space-y-6 border-t py-4">
+        <div id={detailsId} className="space-y-6 border-t p-4">
           {details}
         </div>
       ) : null}

@@ -96,7 +96,7 @@ function Harness({
   };
   return (
     <OnboardingFlow>
-      {(step, { next, back }) =>
+      {(step, { next, nextWithNote, back }) =>
         step === "language" ? (
           <OnboardingLanguageStepView
             chosen={language}
@@ -115,7 +115,7 @@ function Harness({
             onRetry={() => {}}
             onImport={async (skills) => {
               calls.importSkills(skills);
-              next();
+              nextWithNote({ title: "Imported 1 skill" });
             }}
             onBack={back}
             onNext={next}
@@ -163,6 +163,7 @@ it("walks language, skills and NusaGate, then finishes", async () => {
 
   // Only NusaGate is offered; Continue waits for a sign-in, Skip for now does not.
   await expect.element(heading).toHaveTextContent("Connect to NusaGate");
+  await expect.element(screen.getByRole("status")).toHaveTextContent("Imported 1 skill");
   await expect.element(screen.getByRole("button", { name: "Continue" })).toBeDisabled();
   await expect.element(screen.getByRole("button", { name: "Skip for now" })).toBeEnabled();
 

@@ -57,7 +57,8 @@ export function SidebarStageBackdrop({ variant }: { variant: SidebarStageBackdro
   return (
     <div
       aria-hidden
-      className="sidebar-stage-backdrop pointer-events-none absolute inset-x-0 top-0 z-0 h-20 select-none overflow-hidden"
+      // The title bar and most of the brand row under it; the desktop's title bar is the shorter one.
+      className="sidebar-stage-backdrop pointer-events-none absolute inset-x-0 top-0 z-0 h-[calc(var(--workspace-topbar-height)+1.75rem)] select-none overflow-hidden"
     >
       <StageBackdropArt variant={variant} />
     </div>

@@ -71,7 +71,7 @@ export const SidebarChromeHeader = memo(function SidebarChromeHeader({
         ) : null}
       </div>
       {/* The brand sits under the traffic lights, with the collapse toggle at its end. */}
-      <div className="hidden h-8 shrink-0 items-center gap-2 px-3 md:flex">
+      <div className="relative z-10 hidden h-8 shrink-0 items-center gap-2 px-3 md:flex">
         <SidebarBrand />
         <SidebarTrigger className="ml-auto" aria-label={gt`Toggle main sidebar`} />
       </div>
@@ -120,7 +120,7 @@ function SidebarBrand() {
 function SidebarBrandMark() {
   return (
     <span className="inline-flex min-w-0 items-center gap-2 text-sm font-semibold">
-      <NusaGateMark className="size-6" />
+      <NusaGateMark className="size-6" launchTarget />
       <span className="truncate">{"NusaCode"}</span>
     </span>
   );

@@ -72,6 +72,9 @@ interface ChatHeaderProps {
   onNewThreadInProject?: (() => void) | undefined;
   onOpenProjectSettings?: (() => void) | undefined;
   onFindInThread?: ((threadRef: ScopedThreadRef) => void) | undefined;
+  /** How full the context window is, 0 to 100; null until the agent reports it. */
+  contextUsed: number | null;
+  onOpenUsage: () => void;
 }
 
 function resolveRenameCommit(input: {
@@ -98,6 +101,8 @@ export const ChatHeader = memo(function ChatHeader({
   onNewThreadInProject,
   onOpenProjectSettings,
   onFindInThread,
+  contextUsed,
+  onOpenUsage,
 }: ChatHeaderProps) {
   const gt = useGT();
   const projects = useProjects();
@@ -475,6 +480,48 @@ export const ChatHeader = memo(function ChatHeader({
         </WorkspaceBreadcrumbItem>
       </WorkspaceBreadcrumb>
       {isServerThread ? <GuestShareIndicator threadRef={activeThreadRef} /> : null}
+      {contextUsed === null ? null : (
+        <span className="hidden sm:inline-flex">
+          <SharedTooltipTrigger
+            render={
+              <Button
+                size="xs"
+                variant="ghost-muted"
+                className="[-webkit-app-region:no-drag]"
+                aria-label={gt`Context: ${{ used: contextUsed }}% used`}
+                onClick={onOpenUsage}
+              />
+            }
+            label={gt`Context: ${{ used: contextUsed }}% used`}
+            side="bottom"
+          >
+            <svg
+              viewBox="0 0 16 16"
+              fill="none"
+              strokeWidth="2.5"
+              aria-hidden
+              className="-rotate-90"
+            >
+              <circle cx="8" cy="8" r="6" className="stroke-foreground/15" />
+              <circle
+                cx="8"
+                cy="8"
+                r="6"
+                pathLength={100}
+                strokeDasharray={`${contextUsed} 100`}
+                className={
+                  contextUsed >= 90
+                    ? "stroke-error"
+                    : contextUsed >= 80
+                      ? "stroke-warning"
+                      : "stroke-primary"
+                }
+              />
+            </svg>
+            <span className="tabular-nums">{contextUsed}%</span>
+          </SharedTooltipTrigger>
+        </span>
+      )}
       {isServerThread ? (
         <SharedTooltipTrigger
           render={

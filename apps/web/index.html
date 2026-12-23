@@ -10,6 +10,13 @@
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/src/assets/fonts/plus-jakarta-sans-latin-wght.woff2"
+      crossorigin
+    />
     <script>
       (() => {
         const LIGHT_BACKGROUND = "#f5f9f7";
@@ -379,6 +386,15 @@
       })();
     </script>
     <style>
+      /* The same face as index.css, which loads too late for the first paint. */
+      @font-face {
+        font-family: "Plus Jakarta Sans";
+        font-style: normal;
+        font-weight: 400 700;
+        font-display: swap;
+        src: url("/src/assets/fonts/plus-jakarta-sans-latin-wght.woff2") format("woff2");
+      }
+
       html,
       body,
       #root {
@@ -440,7 +456,8 @@
         gap: 8px;
         width: min(280px, 80vw);
         text-align: center;
-        font: 13px system-ui;
+        font-size: 13px;
+        line-height: 20px;
       }
 
       #boot-shell-progress[hidden] {
@@ -716,7 +733,7 @@
     </style>
     <script>
       // NusaCode's opening scene (src/launchSplash.ts) plays once per launch, not on reloads.
-      // Deciding here, before the first paint, lets the page start dark instead of flashing.
+      // Deciding here, before the first paint, keeps the boot shell from flashing first.
       try {
         if (!navigator.webdriver && !sessionStorage.getItem("nusacode:launch-splash")) {
           sessionStorage.setItem("nusacode:launch-splash", "1");
@@ -725,28 +742,392 @@
       } catch {}
     </script>
     <style>
-      html[data-launch-splash] body,
-      html[data-launch-splash] #boot-shell {
-        background: #0b0f0d;
-      }
-
       html[data-launch-splash] #boot-shell-card {
         visibility: hidden;
       }
 
+      /* Only transforms and opacity move here, so the compositor keeps the scene smooth while
+         the main thread parses and mounts the app. */
       #launch-splash {
+        --launch-bg: #f5f9f7;
+        --launch-fg: #0c241c;
+        --launch-accent: #0a5a3d;
+        --launch-light: #17a266;
+        --launch-core: #baffdc;
+        --launch-unlit: grayscale(1) brightness(1.04) opacity(0.42);
+        --launch-mark: clamp(144px, 26vmin, 224px);
         position: fixed;
         inset: 0;
         z-index: 2147483647;
-        width: 100%;
-        height: 100%;
-        background: #0b0f0d;
-        transition: opacity 200ms ease-out;
+        display: none;
+        overflow: hidden;
+        color: var(--launch-fg);
+        cursor: default;
+        user-select: none;
+      }
+
+      html.dark #launch-splash {
+        --launch-bg: #061510;
+        --launch-fg: #e6f2ec;
+        --launch-accent: #4ed899;
+        --launch-light: #4ed899;
+        --launch-core: #ecfff6;
+        --launch-unlit: brightness(0.32) opacity(0.55);
+      }
+
+      html[data-theme-selected="true"] #launch-splash {
+        --launch-bg: var(--boot-background);
+        --launch-fg: var(--boot-foreground);
+        --launch-accent: var(--boot-accent);
+      }
+
+      html[data-launch-splash] #launch-splash,
+      #launch-splash[data-leaving] {
+        display: block;
       }
 
       #launch-splash[data-leaving] {
-        opacity: 0;
         pointer-events: none;
+      }
+
+      #launch-splash :is(div, img, canvas) {
+        position: absolute;
+      }
+
+      #launch-splash .launch-backdrop {
+        inset: 0;
+        background: var(--launch-bg);
+      }
+
+      #launch-splash .launch-sky {
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      /* The mark stands on the planet's crest (SPLASH_HORIZON in launchSplash.ts). */
+      #launch-splash .launch-stage {
+        inset: 0 0 42%;
+        display: grid;
+        justify-items: center;
+        align-items: end;
+      }
+
+      #launch-splash .launch-mark {
+        position: relative;
+        width: var(--launch-mark);
+        margin-bottom: calc(var(--launch-mark) * -0.035);
+        aspect-ratio: 480 / 439;
+      }
+
+      #launch-splash img {
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      #launch-splash .launch-unlit {
+        filter: var(--launch-unlit);
+      }
+
+      /* A soft-edged window slides over the lit mark while the mark slides back by the same
+         amount, so it stays put and only the light moves. */
+      #launch-splash .launch-wipe {
+        inset: 0 auto 0 0;
+        width: 160%;
+        -webkit-mask-image: linear-gradient(98deg, #000 68%, transparent 96%);
+        mask-image: linear-gradient(98deg, #000 68%, transparent 96%);
+      }
+
+      #launch-splash .launch-wipe img {
+        inset: 0 auto 0 0;
+        width: 62.5%;
+      }
+
+      /* The ring's plane, fitted to the ring drawn in the mark: a circle seen from the side. */
+      #launch-splash .launch-orbit {
+        top: 44.2%;
+        left: 49.9%;
+        width: 101.8%;
+        aspect-ratio: 1;
+        transform: translate(-50%, -50%) rotate(-17.8deg) scaleY(0.266);
+        pointer-events: none;
+      }
+
+      #launch-splash .launch-half {
+        inset: 0 0 50%;
+        overflow: hidden;
+      }
+
+      #launch-splash .launch-front .launch-half {
+        inset: 50% 0 0;
+      }
+
+      #launch-splash .launch-comet {
+        inset: 0 0 -100%;
+        border-radius: 50%;
+        opacity: 0;
+        background: conic-gradient(
+          from 90deg,
+          var(--launch-core),
+          var(--launch-light) 26deg,
+          transparent 150deg 357deg,
+          var(--launch-core)
+        );
+        -webkit-mask-image: radial-gradient(
+          closest-side,
+          transparent 82%,
+          rgb(0 0 0 / 45%) 85%,
+          transparent 87%,
+          rgb(0 0 0 / 60%) 90%,
+          transparent 92%,
+          #000 94% 98%,
+          transparent
+        );
+        mask-image: radial-gradient(
+          closest-side,
+          transparent 82%,
+          rgb(0 0 0 / 45%) 85%,
+          transparent 87%,
+          rgb(0 0 0 / 60%) 90%,
+          transparent 92%,
+          #000 94% 98%,
+          transparent
+        );
+      }
+
+      #launch-splash .launch-front .launch-comet {
+        inset: -100% 0 0;
+      }
+
+      /* The flare rides the comet's head. Undoing the spin and the squash keeps it round. */
+      #launch-splash .launch-flare-arm {
+        inset: 0;
+        opacity: 0;
+      }
+
+      #launch-splash .launch-flare {
+        top: 50%;
+        left: 97.5%;
+        width: 0;
+        height: 0;
+      }
+
+      #launch-splash .launch-flare::before {
+        content: "";
+        position: absolute;
+        inset: calc(var(--launch-mark) * -0.17);
+        background: radial-gradient(
+          closest-side,
+          var(--launch-core) 8%,
+          color-mix(in srgb, var(--launch-light) 55%, transparent) 24%,
+          transparent
+        );
+        transform: scaleY(3.76);
+      }
+
+      #launch-splash .launch-word {
+        top: calc(100% + 30px);
+        display: flex;
+        font-size: 30px;
+        font-weight: 700;
+        line-height: 38px;
+        letter-spacing: -0.02em;
+      }
+
+      #launch-splash .launch-word span {
+        display: inline-block;
+      }
+
+      #launch-splash .launch-word .launch-code {
+        color: var(--launch-accent);
+      }
+
+      #launch-splash .launch-tagline {
+        top: calc(100% + 72px);
+        width: min(420px, 86vw);
+        font-size: 13px;
+        line-height: 20px;
+        text-align: center;
+        text-wrap: balance;
+        opacity: 0;
+        transition: opacity 360ms ease-out;
+      }
+
+      #launch-splash .launch-tagline:not(:empty) {
+        opacity: 0.68;
+      }
+
+      /* The mark leaves for its place in the app (launchSplash.ts); the rest clears its way. */
+      #launch-splash[data-leaving] :is(.launch-word, .launch-tagline) {
+        opacity: 0;
+        transition: opacity 140ms ease-out;
+      }
+
+      #launch-splash[data-leaving] .launch-backdrop {
+        opacity: 0;
+        transition: opacity 360ms ease-out;
+      }
+
+      /* With a sky drawn, the canvas covers everything and opens by itself. */
+      #launch-splash[data-sky][data-leaving] .launch-backdrop {
+        visibility: hidden;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        #launch-splash:not([data-playing]) .launch-stage {
+          visibility: hidden;
+        }
+
+        #launch-splash[data-playing]:not([data-lit])
+          :is(.launch-wipe, .launch-word, .launch-tagline) {
+          visibility: hidden;
+        }
+
+        #launch-splash[data-playing] .launch-mark {
+          animation: launch-rise 1100ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+        }
+
+        #launch-splash[data-playing] .launch-unlit {
+          animation: launch-fade 260ms ease-out backwards;
+        }
+
+        #launch-splash[data-lit] .launch-wipe,
+        #launch-splash[data-lit] .launch-wipe img {
+          animation: launch-wipe 560ms cubic-bezier(0.37, 0, 0.63, 1) backwards;
+        }
+
+        #launch-splash[data-lit] .launch-wipe img {
+          animation-name: launch-unwipe;
+        }
+
+        /* The second, slower laps are for a slow start; the splash never waits for them. */
+        #launch-splash[data-lit] .launch-comet {
+          animation:
+            launch-comet 1240ms,
+            launch-idle 2600ms linear 2000ms 2;
+        }
+
+        #launch-splash[data-lit] .launch-flare-arm {
+          animation: launch-flare 1240ms;
+        }
+
+        #launch-splash[data-lit] .launch-flare {
+          animation: launch-unspin 1240ms;
+        }
+
+        #launch-splash[data-lit] .launch-word span {
+          animation: launch-letter 520ms cubic-bezier(0.16, 1, 0.3, 1) calc(360ms + var(--i) * 32ms)
+            backwards;
+        }
+
+        #launch-splash[data-lit] .launch-tagline {
+          animation: launch-tagline 360ms ease-out 760ms backwards;
+        }
+      }
+
+      @keyframes launch-fade {
+        from {
+          opacity: 0;
+        }
+      }
+
+      @keyframes launch-tagline {
+        from {
+          opacity: 0;
+          transform: translateY(4px);
+        }
+      }
+
+      @keyframes launch-rise {
+        from {
+          transform: translateY(14px) scale(0.92);
+        }
+      }
+
+      @keyframes launch-wipe {
+        from {
+          transform: translateX(-100%);
+        }
+      }
+
+      @keyframes launch-unwipe {
+        from {
+          transform: translateX(160%);
+        }
+      }
+
+      /* Front arc left to right at an even pace, in step with the wipe, then round the back. */
+      @keyframes launch-comet {
+        0% {
+          opacity: 0;
+          transform: rotate(180deg);
+          animation-timing-function: linear;
+        }
+        6% {
+          opacity: 1;
+        }
+        45% {
+          opacity: 1;
+          transform: rotate(0deg);
+          animation-timing-function: cubic-bezier(0.2, 0.6, 0.35, 1);
+        }
+        100% {
+          opacity: 0;
+          transform: rotate(-215deg);
+        }
+      }
+
+      @keyframes launch-flare {
+        0% {
+          opacity: 0;
+          transform: rotate(180deg);
+          animation-timing-function: linear;
+        }
+        8% {
+          opacity: 1;
+        }
+        38% {
+          opacity: 1;
+        }
+        45%,
+        100% {
+          opacity: 0;
+          transform: rotate(0deg);
+        }
+      }
+
+      @keyframes launch-unspin {
+        0% {
+          transform: rotate(-180deg);
+          animation-timing-function: linear;
+        }
+        45%,
+        100% {
+          transform: rotate(0deg);
+        }
+      }
+
+      @keyframes launch-idle {
+        0% {
+          opacity: 0;
+          transform: rotate(200deg);
+        }
+        20%,
+        70% {
+          opacity: 0.6;
+        }
+        100% {
+          opacity: 0;
+          transform: rotate(-160deg);
+        }
+      }
+
+      @keyframes launch-letter {
+        from {
+          opacity: 0;
+          transform: translateY(60%);
+        }
       }
     </style>
     <script>
@@ -762,7 +1143,12 @@
     <div id="root">
       <div id="boot-shell">
         <div id="boot-shell-card" aria-label="NusaCode splash screen">
-          <img id="boot-shell-logo" src="/apple-touch-icon.png" alt="NusaCode" />
+          <img
+            id="boot-shell-logo"
+            data-launch-target
+            src="/src/assets/brand/launch-mark.webp"
+            alt="NusaCode"
+          />
           <div id="boot-shell-progress" hidden>
             <p id="boot-shell-progress-title">Finishing update</p>
             <div id="boot-shell-progress-track" aria-hidden="true">
@@ -778,6 +1164,31 @@
             </p>
           </div>
         </div>
+      </div>
+    </div>
+    <!-- Outside #root, so React's first commit cannot cut the scene short. -->
+    <div id="launch-splash" aria-hidden="true">
+      <div class="launch-backdrop"></div>
+      <div class="launch-stage">
+        <div class="launch-mark">
+          <div class="launch-orbit">
+            <div class="launch-half"><div class="launch-comet"></div></div>
+          </div>
+          <img class="launch-unlit" src="/src/assets/brand/launch-mark.webp" alt="" />
+          <div class="launch-wipe"><img src="/src/assets/brand/launch-mark.webp" alt="" /></div>
+          <div class="launch-orbit launch-front">
+            <div class="launch-half"><div class="launch-comet"></div></div>
+            <div class="launch-flare-arm"><div class="launch-flare"></div></div>
+          </div>
+        </div>
+        <div class="launch-word">
+          <span style="--i: 0">N</span><span style="--i: 1">u</span><span style="--i: 2">s</span
+          ><span style="--i: 3">a</span><span class="launch-code" style="--i: 4">C</span
+          ><span class="launch-code" style="--i: 5">o</span
+          ><span class="launch-code" style="--i: 6">d</span
+          ><span class="launch-code" style="--i: 7">e</span>
+        </div>
+        <div class="launch-tagline"></div>
       </div>
     </div>
     <script>

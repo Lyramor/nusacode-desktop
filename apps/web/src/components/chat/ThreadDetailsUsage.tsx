@@ -63,7 +63,7 @@ const CollapsedLimitGroups = Schema.Union([
   Schema.Record(Schema.String, Schema.Boolean),
 ]);
 
-const PACE_LABEL: Record<LimitPace, string> = {
+export const PACE_LABEL: Record<LimitPace, string> = {
   ahead: msg("Ahead of pace"),
   on: msg("On pace"),
   under: msg("Under pace"),
@@ -90,7 +90,7 @@ function limitTone(left: number, ahead: boolean): UsageTone {
   return null;
 }
 
-function openUsageLimits() {
+export function openUsageLimits() {
   saveUsagePagePreferences({ ...readUsagePagePreferences(), metric: "limits" });
 }
 
@@ -484,7 +484,7 @@ function ContextRow({ usage }: { readonly usage: ContextWindowSnapshot }) {
   );
 }
 
-function limitReading(
+export function limitReading(
   window: ServerProviderUsageWindow | LimitPoolWindow,
   now: number,
   showUsed: boolean,
@@ -512,7 +512,7 @@ function limitReading(
   return { window, pool, weeklyMembers, left, displayed, pace, timeLeft, next, ahead, tone };
 }
 
-function limitValueColor(tone: UsageTone) {
+export function limitValueColor(tone: UsageTone) {
   return tone === "error"
     ? "text-error-foreground"
     : tone === "warning"
