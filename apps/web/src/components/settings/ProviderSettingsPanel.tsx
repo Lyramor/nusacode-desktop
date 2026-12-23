@@ -24,6 +24,7 @@ import {
   defaultInstanceIdForDriver,
   disallowedProviderMessage,
   isManagedDriverAllowed,
+  isProviderDriverRemoved,
   type EnvironmentId,
   type AcpRegistryUrlAuthAction,
   PROVIDER_ADDING_OFFERED,
@@ -858,6 +859,7 @@ export function EnvironmentProviderSettings({
       .filter(
         (row) =>
           row.instanceId !== BUNDLED_AGENT_INSTANCE_ID &&
+          !isProviderDriverRemoved(row.driver) &&
           !HIDDEN_PROVIDERS.some((hidden) => hidden.instanceId === row.instanceId) &&
           // The forced Codex and Claude slots of the old list, never written down.
           (row.explicitInstance !== undefined || !row.isDefault),
@@ -1324,7 +1326,10 @@ export function EnvironmentProviderSettings({
             </div>
           }
         />
-        <CompactIdleThreadsRow />
+        {/* Only Claude threads are compacted while idle. */}
+        {isProviderDriverRemoved(ProviderDriverKind.make("claudeAgent")) ? null : (
+          <CompactIdleThreadsRow />
+        )}
       </SettingsSection>
 
       {isAddInstanceDialogOpen && !readOnly ? (

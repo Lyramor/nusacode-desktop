@@ -13028,7 +13028,6 @@
   "46c87d388718625b": "Paste your key",
   "909d9439042f8645": "NusaGate",
   "964434c9f9d46b72": "Your OpenAI account",
-  "df02c6dbb9c86fce": "Your Anthropic account",
   "34e1ebab240ea55c": "Your Grok Build account",
   "375d378d41f7d2ca": "A provider of your choice",
   "958ecd03e86446f1": ["Could not turn on ", ["provider"]],
@@ -15869,10 +15868,8 @@
   "251dfec07b7c3612": "This driver has no required configuration. You can add the instance now.",
   "08fe32f007e788f1": "Configure manually",
   "bc6f486ec0d07be1": "Bearer token (optional)",
-  "31effb8eda96d61c": "Management key",
   "3c5d56cf95f2d856": "Defaults to the hub's host name",
   "0c026221dcd2820b": "Add an HTTP quota source",
-  "e3548407052e9e12": "Add a CLIProxyAPI hub",
   "cedbce06121a1d2f": [
     "Read quotas from an endpoint on ",
     {
@@ -15881,21 +15878,10 @@
     },
     "."
   ],
-  "f371e2fcc7fad6bc": [
-    "Show the quota of every Codex, Claude, and Grok account the hub pools, next to the providers on ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    ". The key stays on that server."
-  ],
   "2324770ba91371ac": "Endpoint URL",
-  "556a695b117565ac": "Hub URL",
   "e4e5b75bba51396c": "Bearer token (optional)",
-  "e62cedcbcdbafc75": "Management key",
   "f1b3d0634ec035cb": "Label (optional)",
   "b35256ca61016104": "Add source",
-  "52814dd6f7d0a15c": "Add hub",
   "27b770d3402abfa2": "Advanced",
   "2f0c483a5aea8b35": "Artwork",
   "e1ade8e1d15f6e0d": "Nightly artwork",
@@ -20225,7 +20211,7 @@
   "d368f8bcfca38fdd": "Custom commit and pull request instructions",
   "dbfe853f1c951250": "Add a Guide tab to pull requests. An agent explains the changes and points out decisions that need review.",
   "1376d0133ea47960": "Review guides",
-  "d5369c73812d6bce": "Must be a coding agent: it reads the pull request over many steps. Off uses the writer model, or Codex or Claude if that model is a text generator.",
+  "c42cb323bbbb8dd8": "Must be a coding agent: it reads the pull request over many steps. Off uses the writer model, or Codex if that model is a text generator.",
   "dec43e2a35a7a286": "Review guide model",
   "6250776b73dd2d26": "Review guide model not saved",
   "74892f6cb1b355a4": "Use a separate review guide model",
@@ -21206,7 +21192,6 @@
     " idle min"
   ],
   "64782bafc9e505e8": "OpenAI's coding agent. Needs a ChatGPT account or an OpenAI API key.",
-  "a0b505759448919b": "Claude Code from Anthropic. Needs a Claude subscription or an API key.",
   "3f73b81257e6d0f0": "The Grok coding agent. Needs a Grok Build account or an API key.",
   "c76aa4b3e27ba7e9": "Open source agent. Uses an API key from the provider you choose.",
   "d0e96f3fe761fab8": "Custom API endpoint",
@@ -22249,7 +22234,7 @@
   "720180a1c28b9085": "NusaCode reads these from each agent, system-wide. Pick which agents to allow.",
   "d0eb90f0a42166b7": "Don't allow",
   "c23c1f8ee3808edb": "Allow",
-  "bdce0ad68690fdc1": "Reads its session history, and its sign-in to match limits to your account and ask Anthropic for your reset credits.",
+  "59a4ff721794befa": "Reads its session history, and its account details to match limits to your account.",
   "693a46777fff9c2c": "Reads its usage database, and its Go key to ask OpenCode for your Go limits.",
   "642b2fc0473884a4": "Reads its conversation history, and its sign-in to ask Google for your limits.",
   "1fcf0422e48e56a4": "Asks Grok Build for your account's usage, using the API key you gave NusaCode.",

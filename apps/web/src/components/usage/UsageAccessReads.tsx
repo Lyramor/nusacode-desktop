@@ -6,10 +6,7 @@ export function UsageAccessReads({ driver }: { readonly driver: ProviderDriverKi
   switch (driver) {
     case "claudeAgent":
       return (
-        <T>
-          Reads its session history, and its sign-in to match limits to your account and ask
-          Anthropic for your reset credits.
-        </T>
+        <T>Reads its session history, and its account details to match limits to your account.</T>
       );
     case "opencode":
       return <T>Reads its usage database, and its Go key to ask OpenCode for your Go limits.</T>;

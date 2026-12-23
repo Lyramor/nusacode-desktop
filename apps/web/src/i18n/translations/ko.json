@@ -12518,7 +12518,6 @@
   "46c87d388718625b": "Paste your key",
   "909d9439042f8645": "NusaGate",
   "964434c9f9d46b72": "Your OpenAI account",
-  "df02c6dbb9c86fce": "Your Anthropic account",
   "34e1ebab240ea55c": "Your Grok Build account",
   "375d378d41f7d2ca": "A provider of your choice",
   "958ecd03e86446f1": ["Could not turn on ", ["provider"]],
@@ -15170,10 +15169,8 @@
   "251dfec07b7c3612": "이 드라이버에는 필수 구성이 없습니다. 지금 인스턴스를 추가할 수 있습니다.",
   "08fe32f007e788f1": "직접 구성",
   "bc6f486ec0d07be1": "Bearer 토큰(선택 사항)",
-  "31effb8eda96d61c": "관리 키",
   "3c5d56cf95f2d856": "기본값은 허브의 호스트 이름",
   "0c026221dcd2820b": "HTTP 할당량 소스 추가",
-  "e3548407052e9e12": "CLIProxyAPI 허브 추가",
   "cedbce06121a1d2f": [
     "",
     {
@@ -15182,20 +15179,10 @@
     },
     "의 엔드포인트에서 할당량을 읽습니다."
   ],
-  "f371e2fcc7fad6bc": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    "의 제공자 옆에 허브가 관리하는 모든 Codex, Claude, Grok 계정의 할당량을 표시합니다. 키는 해당 서버에 보관됩니다."
-  ],
   "2324770ba91371ac": "엔드포인트 URL",
-  "556a695b117565ac": "허브 URL",
   "e4e5b75bba51396c": "Bearer 토큰(선택 사항)",
-  "e62cedcbcdbafc75": "관리 키",
   "f1b3d0634ec035cb": "레이블(선택 사항)",
   "b35256ca61016104": "소스 추가",
-  "52814dd6f7d0a15c": "허브 추가",
   "27b770d3402abfa2": "고급",
   "2f0c483a5aea8b35": "아트워크",
   "e1ade8e1d15f6e0d": "Nightly 아트워크",
@@ -19434,7 +19421,7 @@
   "d368f8bcfca38fdd": "사용자 지정 커밋 및 풀 리퀘스트 지침",
   "dbfe853f1c951250": "풀 리퀘스트에 가이드 탭을 추가합니다. 에이전트가 변경 사항을 설명하고 검토가 필요한 결정을 짚어 줍니다.",
   "1376d0133ea47960": "검토 가이드",
-  "d5369c73812d6bce": "여러 단계에 걸쳐 풀 리퀘스트를 읽으므로 코딩 에이전트여야 합니다. 끄면 작성 모델을 사용하며, 그 모델이 텍스트 생성기라면 Codex나 Claude를 사용합니다.",
+  "c42cb323bbbb8dd8": "여러 단계에 걸쳐 풀 리퀘스트를 읽으므로 코딩 에이전트여야 합니다. 끄면 작성 모델을 사용하며, 그 모델이 텍스트 생성기라면 Codex를 사용합니다.",
   "dec43e2a35a7a286": "검토 가이드 모델",
   "6250776b73dd2d26": "검토 가이드 모델이 저장되지 않았습니다",
   "74892f6cb1b355a4": "별도의 검토 가이드 모델 사용",
@@ -20419,7 +20406,6 @@
     "분 후 중지"
   ],
   "64782bafc9e505e8": "OpenAI's coding agent. Needs a ChatGPT account or an OpenAI API key.",
-  "a0b505759448919b": "Claude Code from Anthropic. Needs a Claude subscription or an API key.",
   "3f73b81257e6d0f0": "The Grok coding agent. Needs a Grok Build account or an API key.",
   "c76aa4b3e27ba7e9": "Open source agent. Uses an API key from the provider you choose.",
   "d0e96f3fe761fab8": "사용자 지정 엔드포인트",
@@ -21424,7 +21410,7 @@
   "720180a1c28b9085": "NusaCode는 시스템 전체에서 각 에이전트의 이 정보를 읽습니다. 허용할 에이전트를 선택하세요.",
   "d0eb90f0a42166b7": "허용 안 함",
   "c23c1f8ee3808edb": "허용",
-  "bdce0ad68690fdc1": "세션 기록과, 한도를 계정에 연결하고 Anthropic에 재설정 크레딧을 조회하기 위한 로그인 정보를 읽습니다.",
+  "59a4ff721794befa": "세션 기록과, 한도를 내 계정에 맞추기 위한 계정 정보를 읽습니다.",
   "693a46777fff9c2c": "사용량 데이터베이스와, OpenCode에 Go 한도를 조회하기 위한 Go 키를 읽습니다.",
   "642b2fc0473884a4": "대화 기록과, Google에 한도를 조회하기 위한 로그인 정보를 읽습니다.",
   "1fcf0422e48e56a4": "NusaCode에 입력한 API 키로 Grok Build에 계정 사용량을 조회합니다.",

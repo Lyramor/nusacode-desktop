@@ -13375,7 +13375,6 @@
   "46c87d388718625b": "Paste your key",
   "909d9439042f8645": "NusaGate",
   "964434c9f9d46b72": "Your OpenAI account",
-  "df02c6dbb9c86fce": "Your Anthropic account",
   "34e1ebab240ea55c": "Your Grok Build account",
   "375d378d41f7d2ca": "A provider of your choice",
   "958ecd03e86446f1": ["Could not turn on ", ["provider"]],
@@ -16122,10 +16121,8 @@
   "251dfec07b7c3612": "Dieser Treiber erfordert keine Konfiguration. Du kannst die Instanz jetzt hinzufügen.",
   "08fe32f007e788f1": "Manuell konfigurieren",
   "bc6f486ec0d07be1": "Bearer-Token (optional)",
-  "31effb8eda96d61c": "Verwaltungsschlüssel",
   "3c5d56cf95f2d856": "Standardmäßig der Hostname des Hubs",
   "0c026221dcd2820b": "HTTP-Kontingentquelle hinzufügen",
-  "e3548407052e9e12": "CLIProxyAPI-Hub hinzufügen",
   "cedbce06121a1d2f": [
     "Kontingente von einem Endpunkt auf ",
     {
@@ -16134,22 +16131,10 @@
     },
     " abrufen."
   ],
-  "f371e2fcc7fad6bc": [
-    "Zeige das Kontingent jedes Codex-, Claude- und Grok-Kontos, das der Hub bündelt, neben den Anbietern auf",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    ". Der Schlüssel bleibt auf diesem Server."
-  ],
   "2324770ba91371ac": "Endpunkt-URL",
-  "556a695b117565ac": "Hub-URL",
   "e4e5b75bba51396c": "Bearer-Token (optional)",
-  "e62cedcbcdbafc75": "Verwaltungsschlüssel",
   "f1b3d0634ec035cb": "Bezeichnung (optional)",
   "b35256ca61016104": "Quelle hinzufügen",
-  "52814dd6f7d0a15c": "Hub hinzufügen",
   "27b770d3402abfa2": "Erweitert",
   "2f0c483a5aea8b35": "Artwork",
   "e1ade8e1d15f6e0d": "Nightly-Artwork",
@@ -20514,7 +20499,7 @@
   "d368f8bcfca38fdd": "Eigene Anweisungen für Commits und Pull Requests",
   "dbfe853f1c951250": "Pull Requests einen Leitfaden-Tab hinzufügen. Ein Agent erklärt die Änderungen und weist auf Entscheidungen hin, die ein Review brauchen.",
   "1376d0133ea47960": "Review-Leitfäden",
-  "d5369c73812d6bce": "Muss ein Coding-Agent sein: Er liest den Pull Request in vielen Schritten. „Aus“ verwendet das Schreibmodell oder Codex bzw. Claude, falls dieses Modell ein Textgenerator ist.",
+  "c42cb323bbbb8dd8": "Muss ein Coding-Agent sein: Er liest den Pull Request in vielen Schritten. „Aus“ verwendet das Schreibmodell oder Codex, falls dieses Modell ein Textgenerator ist.",
   "dec43e2a35a7a286": "Modell für Review-Leitfäden",
   "6250776b73dd2d26": "Modell für Review-Leitfäden nicht gespeichert",
   "74892f6cb1b355a4": "Separates Modell für Review-Leitfäden verwenden",
@@ -21540,7 +21525,6 @@
     " Min. Leerlauf"
   ],
   "64782bafc9e505e8": "OpenAI's coding agent. Needs a ChatGPT account or an OpenAI API key.",
-  "a0b505759448919b": "Claude Code from Anthropic. Needs a Claude subscription or an API key.",
   "3f73b81257e6d0f0": "The Grok coding agent. Needs a Grok Build account or an API key.",
   "c76aa4b3e27ba7e9": "Open source agent. Uses an API key from the provider you choose.",
   "d0e96f3fe761fab8": "Eigener API-Endpunkt",
@@ -22610,7 +22594,7 @@
   "720180a1c28b9085": "NusaCode liest das systemweit von jedem Agenten. Wähle, welche Agenten du erlaubst.",
   "d0eb90f0a42166b7": "Nicht erlauben",
   "c23c1f8ee3808edb": "Erlauben",
-  "bdce0ad68690fdc1": "Liest den Sitzungsverlauf und die Anmeldung, um Limits deinem Konto zuzuordnen und bei Anthropic deine Reset-Guthaben abzufragen.",
+  "59a4ff721794befa": "Liest den Sitzungsverlauf und die Kontodaten, um Limits deinem Konto zuzuordnen.",
   "693a46777fff9c2c": "Liest die Nutzungsdatenbank und den Go-Schlüssel, um bei OpenCode deine Go-Limits abzufragen.",
   "642b2fc0473884a4": "Liest den Gesprächsverlauf und die Anmeldung, um bei Google deine Limits abzufragen.",
   "1fcf0422e48e56a4": "Fragt bei Grok Build die Nutzung deines Kontos ab, mit dem API-Schlüssel, den du NusaCode gegeben hast.",

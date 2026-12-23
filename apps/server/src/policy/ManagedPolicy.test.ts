@@ -455,6 +455,11 @@ it.layer(NodeServices.layer)("ManagedPolicy.load", (it) => {
         "Example Corp's policy does not allow the Grok Build provider.",
       );
       assert.isUndefined(disallowedDriverReason(policy.summary, ProviderDriverKind.make("codex")));
+      // No policy can allow a driver this build removed.
+      assert.equal(
+        disallowedDriverReason(policy.summary, ProviderDriverKind.make("claudeAgent")),
+        "NusaCode does not run Claude. Continue with another provider.",
+      );
     }),
   );
 

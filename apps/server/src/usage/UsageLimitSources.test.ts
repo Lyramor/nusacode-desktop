@@ -3,9 +3,7 @@ import { expect, it } from "@effect/vitest";
 import {
   AuthSessionId,
   DEFAULT_SERVER_SETTINGS,
-  EnvironmentId,
   ProviderDriverKind,
-  ProviderInstanceId,
   RpcClientId,
   SecretProviderId,
   SecretProviderKind,
@@ -13,13 +11,11 @@ import {
   UsageLimitSourceId,
   applyUsageLimitSourceCheckStamps,
   usageLimitSourceCheckStamps,
-  type ServerProvider,
   type ServerProviderUsageWindow,
   type ServerSettings as ServerSettingsValue,
   type UsageLimitSourceSnapshot,
 } from "@t3tools/contracts";
 import * as SecretResolver from "@t3tools/secret-provider-core/server/SecretResolver";
-import { collectLimitAccounts } from "@t3tools/shared/usageLimits";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -64,27 +60,25 @@ const layerUsageTestEnv = (
     NodeCrypto.layer,
   ).pipe(Layer.provideMerge(ServerSettings.layerTest(overrides)));
 
-it.effect("keeps malformed source URLs encodable for config subscribers", () =>
-  Effect.gen(function* () {
+it.effect("keeps malformed source URLs encodable and never reads a saved hub", () => {
+  const source = (url: string, label?: string) => ({
+    kind: "http" as const,
+    url,
+    ...(label ? { label } : {}),
+    managementKey: "",
+    enabled: true,
+  });
+  return Effect.gen(function* () {
     const sources = yield* UsageLimitSources.make;
     yield* sources.refresh;
     const snapshots = yield* sources.current;
-    expect(snapshots.map((source) => source.label)).toEqual([
-      "local-hub",
-      "opaque-hub",
-      "Named hub",
-      "hub.test:8317",
+    expect(snapshots.map((snapshot) => snapshot.label)).toEqual([
+      "local-source",
+      "opaque-source",
+      "Named source",
+      "quota.test:8317",
       "Usage limit source",
     ]);
-    // Only an http(s) hub URL names an endpoint an agent can be sent to.
-    expect(snapshots.map((source) => source.origin)).toEqual([
-      undefined,
-      undefined,
-      undefined,
-      "https://hub.test:8317",
-      undefined,
-    ]);
-    expect(snapshots[3]?.endpoint).toBe("https://hub.test:8317/team-a");
     expect(() =>
       encodeConfigEvent({
         version: 1,
@@ -92,7 +86,7 @@ it.effect("keeps malformed source URLs encodable for config subscribers", () =>
         payload: { sources: snapshots },
       }),
     ).not.toThrow();
-    expect(snapshots.every((source) => source.error === "No management key configured.")).toBe(
+    expect(snapshots.every((snapshot) => snapshot.error === "Invalid HTTP quota source URL.")).toBe(
       true,
     );
   }).pipe(
@@ -100,44 +94,24 @@ it.effect("keeps malformed source URLs encodable for config subscribers", () =>
       layerUsageTestEnv(
         {
           usageLimitSources: {
-            [UsageLimitSourceId.make("local-hub")]: {
+            [UsageLimitSourceId.make("saved-hub")]: {
               kind: "cliproxy",
-              url: "localhost:8317",
-              managementKey: "",
+              url: "https://hub.test:8317",
+              managementKey: "management-secret",
               enabled: true,
             },
-            [UsageLimitSourceId.make("opaque-hub")]: {
-              kind: "cliproxy",
-              url: "file:///tmp/hub",
-              managementKey: "",
-              enabled: true,
-            },
-            [UsageLimitSourceId.make("named-hub")]: {
-              kind: "cliproxy",
-              url: "localhost:8317",
-              label: "Named hub",
-              managementKey: "",
-              enabled: true,
-            },
-            [UsageLimitSourceId.make("valid-hub")]: {
-              kind: "cliproxy",
-              url: "https://hub.test:8317/team-a/management.html",
-              managementKey: "",
-              enabled: true,
-            },
-            [UsageLimitSourceId.make(" ")]: {
-              kind: "cliproxy",
-              url: "localhost:8317",
-              managementKey: "",
-              enabled: true,
-            },
+            [UsageLimitSourceId.make("local-source")]: source("localhost:8317"),
+            [UsageLimitSourceId.make("opaque-source")]: source("file:///tmp/quota"),
+            [UsageLimitSourceId.make("named-source")]: source("localhost:8317", "Named source"),
+            [UsageLimitSourceId.make("signed-source")]: source("https://user@quota.test:8317"),
+            [UsageLimitSourceId.make(" ")]: source("localhost:8317"),
           },
         },
         HttpClient.make(() => Effect.die("Unexpected network request")),
       ),
     ),
-  ),
-);
+  );
+});
 
 it.effect("publishes validated HTTP quotas as display-only accounts", () => {
   const window = { id: "monthly", kind: "monthly", label: "Monthly", usedPercent: 35 };
@@ -329,11 +303,8 @@ it.effect("reads a management key from its secret provider", () => {
       Effect.flatMap(Effect.fromOption),
     );
     expect(snapshots.map(({ id, error }) => ({ id, error }))).toEqual([
-      { id: "resolved-hub", error: undefined },
-      {
-        id: "unresolved-hub",
-        error: "Could not read the management key from its secret provider.",
-      },
+      { id: "resolved-source", error: undefined },
+      { id: "unresolved-source", error: "Could not resolve the quota source token." },
     ]);
     expect(authorizations).toEqual(["Bearer resolved-key"]);
   }).pipe(
@@ -341,14 +312,14 @@ it.effect("reads a management key from its secret provider", () => {
       layerUsageTestEnv(
         {
           usageLimitSources: {
-            [UsageLimitSourceId.make("resolved-hub")]: {
-              kind: "cliproxy",
+            [UsageLimitSourceId.make("resolved-source")]: {
+              kind: "http",
               url: "https://resolved.test",
-              managementKey: keySource("cliproxy#key"),
+              managementKey: keySource("quota#key"),
               enabled: true,
             },
-            [UsageLimitSourceId.make("unresolved-hub")]: {
-              kind: "cliproxy",
+            [UsageLimitSourceId.make("unresolved-source")]: {
+              kind: "http",
               url: "https://unresolved.test",
               managementKey: keySource("missing#key"),
               enabled: true,
@@ -358,7 +329,7 @@ it.effect("reads a management key from its secret provider", () => {
         HttpClient.make((request) =>
           Effect.sync(() => {
             authorizations.push(request.headers.authorization);
-            return HttpClientResponse.fromWeb(request, Response.json({ files: [] }));
+            return HttpClientResponse.fromWeb(request, Response.json({ version: 1, accounts: [] }));
           }),
         ),
         Layer.succeed(
@@ -368,7 +339,7 @@ it.effect("reads a management key from its secret provider", () => {
             read: (references) =>
               Effect.succeed(
                 references.map((reference) =>
-                  reference.reference === "cliproxy#key" ? "resolved-key" : undefined,
+                  reference.reference === "quota#key" ? "resolved-key" : undefined,
                 ),
               ),
             invalidate: () => Effect.void,
@@ -523,77 +494,43 @@ it.effect("the reset fallback refreshes its hub, and a stalled hub cannot hold t
 );
 
 it.effect(
-  "keeps checkedAt fresh for pooled multi-environment limits on unchanged polls while ignoring unrelated settings edits",
+  "keeps checkedAt fresh on unchanged polls while ignoring unrelated settings edits",
   () => {
     let usedPercent = 35;
     let pollCount = 0;
     const client = HttpClient.make((request) =>
       Effect.sync(() => {
-        if (new URL(request.url).pathname.endsWith("/auth-files")) {
-          pollCount += 1;
-          return HttpClientResponse.fromWeb(
-            request,
-            Response.json({
-              files: [
-                {
-                  id: "first.json",
-                  auth_index: "a",
-                  provider: "codex",
-                  email: "first@example.com",
-                  id_token: { chatgpt_account_id: "account-a" },
-                },
-              ],
-            }),
-          );
-        }
+        pollCount += 1;
         return HttpClientResponse.fromWeb(
           request,
           Response.json({
-            status_code: 200,
-            body: JSON.stringify({
-              plan_type: "pro",
-              rate_limit: {
-                secondary_window: {
-                  used_percent: usedPercent,
-                  reset_at: 4070908800,
-                  limit_window_seconds: 604800,
-                },
+            version: 1,
+            accounts: [
+              {
+                id: "account",
+                label: "External plan",
+                windows: [{ id: "weekly", kind: "weekly", label: "Weekly", usedPercent }],
               },
-            }),
+            ],
           }),
         );
       }),
     );
     const usageLimitSources = {
-      [UsageLimitSourceId.make("hub")]: {
-        kind: "cliproxy" as const,
-        url: "http://hub.test:8317",
-        managementKey: "management-secret",
+      [UsageLimitSourceId.make("quota")]: {
+        kind: "http" as const,
+        url: "http://quota.test",
+        managementKey: "test-token",
         enabled: true,
       },
     };
-    const otherEnvironmentProvider = (checkedAt: string): ServerProvider => ({
-      instanceId: ProviderInstanceId.make("codex"),
-      driver: ProviderDriverKind.make("codex"),
-      enabled: true,
-      installed: true,
-      version: "1.0.0",
-      status: "ready",
-      auth: { status: "authenticated", email: "first@example.com", label: "Pro" },
-      checkedAt,
-      models: [],
-      slashCommands: [],
-      skills: [],
-      usageLimits: {
-        checkedAt,
-        windows: [{ id: "weekly", kind: "weekly", label: "Weekly", usedPercent: 60 }],
-      },
-    });
+    const usedPercentOf = (snapshots: ReadonlyArray<UsageLimitSourceSnapshot>) =>
+      snapshots[0]?.quotaAccounts?.[0]?.windows[0]?.usedPercent;
     return Effect.gen(function* () {
       yield* TestClock.setTime(NOW);
       yield* Effect.gen(function* () {
         const settings = yield* ServerSettings.ServerSettingsService;
-        const hubSettings = yield* settings.getSettings;
+        const initialSettings = yield* settings.getSettings;
         const settingsChanges = yield* Queue.unbounded<ServerSettingsValue>();
         const settingsPulled = yield* Queue.unbounded<void>();
         const sources = yield* UsageLimitSources.make.pipe(
@@ -618,37 +555,10 @@ it.effect(
         );
         // Wait for the startup refresh to settle before exercising subsequent refreshes and settings edits.
         const initial = yield* Queue.take(emissions);
-        expect(initial[0]?.accounts[0]?.usageLimits.windows[0]?.usedPercent).toBe(35);
+        expect(usedPercentOf(initial)).toBe(35);
         const initialCheckedAt = initial[0]!.checkedAt;
-        const peerCheckedAt = DateTime.formatIso(DateTime.makeUnsafe(NOW + 60_000));
         const expectedRefreshedAt = DateTime.formatIso(DateTime.makeUnsafe(NOW + 120_000));
 
-        const hubEnv = EnvironmentId.make("env-hub");
-        const peerEnv = EnvironmentId.make("env-peer");
-        const pooledFor = (hubSources: ReadonlyArray<UsageLimitSourceSnapshot>) =>
-          collectLimitAccounts(
-            new Map([
-              [
-                hubEnv,
-                {
-                  entry: { target: { label: "Hub" } },
-                  serverConfig: { providers: [], usageLimitSources: hubSources },
-                },
-              ],
-              [
-                peerEnv,
-                {
-                  entry: { target: { label: "Peer" } },
-                  serverConfig: { providers: [otherEnvironmentProvider(peerCheckedAt)] },
-                },
-              ],
-            ]),
-          );
-
-        // Before the hub re-polls, the peer's newer reading wins.
-        expect(pooledFor(initial)[0]?.limits.windows[0]?.usedPercent).toBe(60);
-
-        // A successful hub poll with unchanged quota advances checkedAt so the hub wins again.
         yield* TestClock.adjust("2 minutes");
         yield* sources.refresh;
         const refreshed = yield* Queue.take(emissions);
@@ -657,16 +567,16 @@ it.effect(
         expect(refreshedCheckedAt > initialCheckedAt).toBe(true);
         expect((yield* sources.current)[0]?.checkedAt).toBe(refreshedCheckedAt);
 
-        // Applying only the compact check-stamp delta keeps the pooled hub reading freshest.
+        // An unchanged reading reaches clients as a check stamp alone.
         const stamps = usageLimitSourceCheckStamps(initial, refreshed);
-        const clientSources = applyUsageLimitSourceCheckStamps(initial, stamps);
-        expect(pooledFor(clientSources)[0]?.limits.checkedAt).toBe(expectedRefreshedAt);
-        expect(pooledFor(clientSources)[0]?.limits.windows[0]?.usedPercent).toBe(35);
+        const [stamped] = applyUsageLimitSourceCheckStamps(initial, stamps);
+        expect(stamped?.checkedAt).toBe(expectedRefreshedAt);
+        expect(usedPercentOf(stamped ? [stamped] : [])).toBe(35);
 
         // Unrelated settings edits with structurally identical usageLimitSources do not trigger a poll.
         const pollsBeforeSettingsEdit = pollCount;
         const toggled = yield* settings.updateSettings({
-          defaultAutoPull: !hubSettings.defaultAutoPull,
+          defaultAutoPull: !initialSettings.defaultAutoPull,
         });
         yield* Queue.offer(settingsChanges, {
           ...toggled,
@@ -674,7 +584,7 @@ it.effect(
         });
         yield* Queue.take(settingsPulled);
         const restored = yield* settings.updateSettings({
-          defaultAutoPull: hubSettings.defaultAutoPull,
+          defaultAutoPull: initialSettings.defaultAutoPull,
         });
         yield* Queue.offer(settingsChanges, {
           ...restored,
@@ -689,7 +599,7 @@ it.effect(
         yield* TestClock.adjust("1 minute");
         yield* sources.refresh;
         const updated = yield* Queue.take(emissions);
-        expect(updated[0]?.accounts[0]?.usageLimits.windows[0]?.usedPercent).toBe(52);
+        expect(usedPercentOf(updated)).toBe(52);
       }).pipe(Effect.provide(layerUsageTestEnv({ usageLimitSources }, client)));
     });
   },
@@ -701,21 +611,18 @@ it.effect(
     const addedSettings: ServerSettingsValue = {
       ...DEFAULT_SERVER_SETTINGS,
       usageLimitSources: {
-        [UsageLimitSourceId.make("late-hub")]: {
-          kind: "cliproxy",
-          url: "http://late-hub.test:8317",
-          managementKey: "management-secret",
+        [UsageLimitSourceId.make("late-source")]: {
+          kind: "http",
+          url: "http://late-source.test",
+          managementKey: "test-token",
           enabled: true,
         },
       },
     };
     const client = HttpClient.make((request) =>
-      Effect.sync(() => {
-        if (new URL(request.url).pathname.endsWith("/auth-files")) {
-          return HttpClientResponse.fromWeb(request, Response.json({ files: [] }));
-        }
-        return HttpClientResponse.fromWeb(request, Response.json({ status_code: 200, body: "{}" }));
-      }),
+      Effect.sync(() =>
+        HttpClientResponse.fromWeb(request, Response.json({ version: 1, accounts: [] })),
+      ),
     );
     return Effect.gen(function* () {
       yield* TestClock.setTime(NOW);
@@ -769,7 +676,7 @@ it.effect(
         yield* Deferred.succeed(releaseInitialReads, undefined);
 
         const snapshots = yield* Queue.take(emissions);
-        expect(snapshots.map((source) => source.id)).toEqual(["late-hub"]);
+        expect(snapshots.map((source) => source.id)).toEqual(["late-source"]);
       }).pipe(Effect.provide(layerUsageTestEnv({}, client)));
     });
   },
@@ -782,20 +689,17 @@ it.effect(
     let pollCount = 0;
     const providerId = SecretProviderId.make("homelab");
     const usageLimitSources = {
-      [UsageLimitSourceId.make("hub")]: {
-        kind: "cliproxy" as const,
-        url: "http://hub.test:8317",
-        managementKey: { provider: providerId, reference: "hub-key" },
+      [UsageLimitSourceId.make("quota")]: {
+        kind: "http" as const,
+        url: "http://quota.test",
+        managementKey: { provider: providerId, reference: "quota-key" },
         enabled: true,
       },
     };
     const client = HttpClient.make((request) =>
       Effect.sync(() => {
-        if (new URL(request.url).pathname.endsWith("/auth-files")) {
-          pollCount += 1;
-          return HttpClientResponse.fromWeb(request, Response.json({ files: [] }));
-        }
-        return HttpClientResponse.fromWeb(request, Response.json({ status_code: 200, body: "{}" }));
+        pollCount += 1;
+        return HttpClientResponse.fromWeb(request, Response.json({ version: 1, accounts: [] }));
       }),
     );
     return Effect.gen(function* () {
@@ -825,9 +729,7 @@ it.effect(
           Effect.forkScoped,
         );
         const initial = yield* Queue.take(emissions);
-        expect(initial[0]?.error).toBe(
-          "Could not read the management key from its secret provider.",
-        );
+        expect(initial[0]?.error).toBe("Could not resolve the quota source token.");
         expect(pollCount).toBe(0);
 
         const currentSettings = yield* settings.getSettings;

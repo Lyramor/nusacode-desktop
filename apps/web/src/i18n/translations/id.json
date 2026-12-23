@@ -13166,7 +13166,6 @@
   "46c87d388718625b": "Tempel kunci kamu",
   "909d9439042f8645": "NusaGate",
   "964434c9f9d46b72": "Akun OpenAI kamu",
-  "df02c6dbb9c86fce": "Akun Anthropic kamu",
   "34e1ebab240ea55c": "Akun Grok Build kamu",
   "375d378d41f7d2ca": "Provider pilihanmu sendiri",
   "958ecd03e86446f1": ["Gagal mengaktifkan ", ["provider"]],
@@ -15988,10 +15987,8 @@
   "251dfec07b7c3612": "Driver ini tidak butuh konfigurasi. Kamu bisa menambahkan instance sekarang.",
   "08fe32f007e788f1": "Konfigurasikan manual",
   "bc6f486ec0d07be1": "Bearer token (opsional)",
-  "31effb8eda96d61c": "Management key",
   "3c5d56cf95f2d856": "Default-nya nama host hub",
   "0c026221dcd2820b": "Tambah sumber kuota HTTP",
-  "e3548407052e9e12": "Tambah hub CLIProxyAPI",
   "cedbce06121a1d2f": [
     "Baca kuota dari endpoint di ",
     {
@@ -16000,21 +15997,10 @@
     },
     "."
   ],
-  "f371e2fcc7fad6bc": [
-    "Tampilkan kuota setiap akun Codex, Claude, dan Grok yang dikumpulkan hub, di samping provider di ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    ". Key-nya tetap di server itu."
-  ],
   "2324770ba91371ac": "URL endpoint",
-  "556a695b117565ac": "URL hub",
   "e4e5b75bba51396c": "Bearer token (opsional)",
-  "e62cedcbcdbafc75": "Management key",
   "f1b3d0634ec035cb": "Label (opsional)",
   "b35256ca61016104": "Tambah sumber",
-  "52814dd6f7d0a15c": "Tambah hub",
   "27b770d3402abfa2": "Lanjutan",
   "2f0c483a5aea8b35": "Artwork",
   "e1ade8e1d15f6e0d": "Artwork Nightly",
@@ -20357,7 +20343,7 @@
   "d368f8bcfca38fdd": "Instruksi commit dan pull request kustom",
   "dbfe853f1c951250": "Tambahkan tab Panduan ke pull request. Agent menjelaskan perubahannya dan menunjukkan keputusan yang perlu di-review.",
   "1376d0133ea47960": "Panduan review",
-  "d5369c73812d6bce": "Harus coding agent: model ini membaca pull request dalam banyak langkah. Kalau nonaktif, dipakai model penulis, atau Codex atau Claude kalau model itu generator teks.",
+  "c42cb323bbbb8dd8": "Harus coding agent: model ini membaca pull request dalam banyak langkah. Kalau nonaktif, dipakai model penulis, atau Codex kalau model itu generator teks.",
   "dec43e2a35a7a286": "Model panduan review",
   "6250776b73dd2d26": "Model panduan review belum disimpan",
   "74892f6cb1b355a4": "Gunakan model panduan review terpisah",
@@ -21358,7 +21344,6 @@
     " mnt menganggur"
   ],
   "64782bafc9e505e8": "Agen coding dari OpenAI. Perlu akun ChatGPT atau API key OpenAI.",
-  "a0b505759448919b": "Claude Code dari Anthropic. Perlu langganan Claude atau API key.",
   "3f73b81257e6d0f0": "Agen coding Grok. Perlu akun Grok Build atau API key.",
   "c76aa4b3e27ba7e9": "Agen open source. Pakai API key dari provider pilihan kamu.",
   "d0e96f3fe761fab8": "Endpoint API kustom",
@@ -22419,7 +22404,7 @@
   "720180a1c28b9085": "NusaCode membaca data ini dari tiap agent, di seluruh sistem. Pilih agent mana yang diizinkan.",
   "d0eb90f0a42166b7": "Jangan izinkan",
   "c23c1f8ee3808edb": "Izinkan",
-  "bdce0ad68690fdc1": "Membaca riwayat sesinya, dan login-nya untuk mencocokkan batas dengan akunmu serta meminta kredit reset kamu ke Anthropic.",
+  "59a4ff721794befa": "Membaca riwayat sesinya, dan detail akunnya untuk mencocokkan batas dengan akunmu.",
   "693a46777fff9c2c": "Membaca database penggunaannya, dan key Go-nya untuk meminta batas Go kamu ke OpenCode.",
   "642b2fc0473884a4": "Membaca riwayat percakapannya, dan login-nya untuk meminta batas kamu ke Google.",
   "1fcf0422e48e56a4": "Meminta data penggunaan akunmu ke Grok Build, memakai API key yang kamu berikan ke NusaCode.",

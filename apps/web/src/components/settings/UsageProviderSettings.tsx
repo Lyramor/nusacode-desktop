@@ -35,7 +35,7 @@ export function UsageProviderSettings({
   const gt = useGT();
   const searchableSetting = useSearchableSetting();
   const updateSettings = useUpdateEnvironmentSettings(environmentId);
-  const [adding, setAdding] = useState<"cliproxy" | "http" | null>(null);
+  const [adding, setAdding] = useState(false);
   const entries = Object.entries(sources);
 
   return (
@@ -45,11 +45,7 @@ export function UsageProviderSettings({
         headerAction={
           !readOnly ? (
             <div className="flex flex-wrap justify-end gap-2">
-              <Button size="xs" variant="outline" onClick={() => setAdding("cliproxy")}>
-                <PlusIcon className="size-3" aria-hidden />
-                <T>Add hub</T>
-              </Button>
-              <Button size="xs" variant="outline" onClick={() => setAdding("http")}>
+              <Button size="xs" variant="outline" onClick={() => setAdding(true)}>
                 <PlusIcon className="size-3" aria-hidden />
                 <T>Add HTTP source</T>
               </Button>
@@ -71,7 +67,10 @@ export function UsageProviderSettings({
                 }
                 description={
                   <span className="break-all">
-                    {source.enabled ? kindLabel : gt`${{ name: kindLabel }} · Disabled`}
+                    {/* The server no longer reads hubs; an old entry stays listed so it can be removed. */}
+                    {source.enabled && source.kind === "http"
+                      ? kindLabel
+                      : gt`${{ name: kindLabel }} · Disabled`}
                     {label !== source.url ? ` · ${source.url}` : ""}
                   </span>
                 }
@@ -91,10 +90,7 @@ export function UsageProviderSettings({
       {adding && !readOnly ? (
         <AddUsageLimitSourceDialog
           open
-          kind={adding}
-          onOpenChange={(open) => {
-            if (!open) setAdding(null);
-          }}
+          onOpenChange={setAdding}
           environmentId={environmentId}
           environmentLabel={environmentLabel}
           sources={sources}
