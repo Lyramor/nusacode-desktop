@@ -11,7 +11,7 @@ import { Button } from "../ui/button";
 
 /** NusaGate's mark at the setup rail and provider card sizes. */
 export function NusaMark({ size = "md" }: { readonly size?: "md" | "lg" }) {
-  return <NusaGateMark className={size === "lg" ? "size-10" : "size-7"} />;
+  return <NusaGateMark className={size === "lg" ? "size-10" : "size-7"} launchTarget />;
 }
 
 function useStepCopy() {

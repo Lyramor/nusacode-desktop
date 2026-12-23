@@ -16,6 +16,18 @@
       ]
     },
     {
+      "bundles": ["desktop", "web"],
+      "license": "MIT",
+      "name": "Sable light field and launch (adapted)",
+      "sourceUrl": "https://github.com/RafiAkem/sable",
+      "generatedNotices": [
+        {
+          "licenseId": "MIT",
+          "copyrights": ["Copyright (c) 2026 Leonxlnx"]
+        }
+      ]
+    },
+    {
       "bundles": ["desktop", "mobile", "web"],
       "license": "MIT",
       "name": "GitHub gemoji alias data",

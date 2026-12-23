@@ -65,6 +65,7 @@ import {
   AppWindowIcon,
   ArrowLeftIcon,
   BotIcon,
+  ChartPieIcon,
   BugIcon,
   ChartNoAxesColumnIcon,
   CheckIcon,
@@ -1865,6 +1866,16 @@ function OpenCommandPaletteDialog(props: {
       icon: <BotIcon className={ITEM_ICON_CLASS} />,
       run: async () => {
         useRightPanelStore.getState().open(threadRef, "subagents");
+      },
+    });
+    actionItems.push({
+      kind: "action",
+      value: "action:open-thread-usage",
+      searchTerms: ["context", "tokens", "usage", "cost", "limits", "panel"],
+      title: gt`Show context and usage`,
+      icon: <ChartPieIcon className={ITEM_ICON_CLASS} />,
+      run: async () => {
+        useRightPanelStore.getState().open(threadRef, "usage");
       },
     });
   }

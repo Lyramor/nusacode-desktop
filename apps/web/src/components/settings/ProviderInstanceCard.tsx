@@ -1146,7 +1146,8 @@ export function ProviderInstanceCard({
         {statusDotNode}
         <span>{summary.headline}</span>
         {inlineStatusDetail ? (
-          <span className="min-w-0 [overflow-wrap:anywhere]">· {inlineStatusDetail}</span>
+          // On its own line: a wrapped separator would open the line with a stray dot.
+          <span className="basis-full [overflow-wrap:anywhere]">{inlineStatusDetail}</span>
         ) : null}
       </>
     );

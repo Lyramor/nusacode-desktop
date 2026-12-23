@@ -651,6 +651,14 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
     var(--app-scrollbar-width) 100%;
 }
 
+/* Hairlines between a dithered sky's cells (ChatSky.tsx), so they read as tiles. */
+@utility sky-cells {
+  background-image:
+    linear-gradient(to right, var(--background) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--background) 1px, transparent 1px);
+  background-size: var(--sky-cell) var(--sky-cell);
+}
+
 /* Virtualizers own their native scroll element, so they cannot use ScrollArea's
    viewport fade. Keep the scrollbar lane opaque while sharing the same fade
    contract across those lists. */
