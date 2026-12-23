@@ -193,6 +193,11 @@ export function useRightPanelActions(input: RightPanelActionsInput) {
     useRightPanelStore.getState().open(activeThreadRef, "subagents");
   };
   const addSubagentsSurfaceStable = useStableCallback(addSubagentsSurface);
+  const addUsageSurface = () => {
+    if (!activeThreadRef) return;
+    useRightPanelStore.getState().open(activeThreadRef, "usage");
+  };
+  const addUsageSurfaceStable = useStableCallback(addUsageSurface);
   const addDeviceSurface = () => {
     if (!activeThreadRef) return;
     if (needsDeviceSetup(readLoadedDeviceState(activeThreadRef.environmentId), serverSettings)) {
@@ -385,6 +390,7 @@ export function useRightPanelActions(input: RightPanelActionsInput) {
     addPullRequestSurfaceStable,
     addPullRequestsSurfaceStable,
     addSubagentsSurfaceStable,
+    addUsageSurfaceStable,
     closePreviewPanelStable,
     copyRightPanelFilePathStable,
     createBrowserSurface,

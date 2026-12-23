@@ -268,6 +268,7 @@ function setup(input: {
       )
     : null;
   useRightPanelStore.setState({ threadPanelVisibilityByThreadKey: {} });
+  useRightPanelStore.getState().setThreadPanelOpen(threadRef, "inline", true);
   const anchor = document.createElement("div");
   document.body.append(anchor);
   return {
@@ -366,7 +367,7 @@ function Panel({
           onAddProjectScript={scriptResult}
           onUpdateProjectScript={scriptResult}
           onDeleteProjectScript={scriptResult}
-          usage={{} as never}
+          usage={{ contextWindow: null, cost: [], balance: null } as never}
           taskList={null}
         />
       </ChatCanvasContext>

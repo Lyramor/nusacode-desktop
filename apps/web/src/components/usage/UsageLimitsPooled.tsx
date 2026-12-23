@@ -16,7 +16,7 @@ import {
 import { T, Var, useGT, useMessages, plural, part } from "gt-react";
 import type { Popover as PopoverPrimitive } from "@base-ui/react/popover";
 import { normalizeProviderAccentColor } from "@t3tools/client-runtime/state/provider-instance-display";
-import { AlertTriangleIcon, ExternalLinkIcon, InfoIcon, TicketIcon } from "lucide-react";
+import { AlertTriangleIcon, ExternalLinkIcon, GaugeIcon, InfoIcon, TicketIcon } from "lucide-react";
 import {
   createContext,
   Fragment,
@@ -38,6 +38,7 @@ import { RedactedSensitiveText } from "../settings/RedactedSensitiveText";
 import { Button } from "../ui/button";
 import { OpenAI } from "../Icons";
 import { Alert, AlertTitle } from "../ui/alert";
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "../ui/empty";
 import { Popover, PopoverCreateHandle, PopoverPopup, PopoverTrigger } from "../ui/popover";
 import { PaceIcon, ResetCreditDialog, barColor, usePaceMark, useResetCredit } from "./UsageLimits";
 import {
@@ -825,9 +826,19 @@ export function UsageLimitsPooled({
       notices.length === 0 &&
       externalLinks.length === 0 &&
       quotaSources.length === 0 ? (
-        <p className="text-sm text-muted-foreground">
-          <T>No provider on the selected environments reports subscription limits.</T>
-        </p>
+        <Empty size="compact">
+          <EmptyMedia variant="icon">
+            <GaugeIcon />
+          </EmptyMedia>
+          <EmptyHeader>
+            <EmptyTitle>
+              <T>No limits to show</T>
+            </EmptyTitle>
+            <EmptyDescription>
+              <T>No provider on the selected environments reports subscription limits.</T>
+            </EmptyDescription>
+          </EmptyHeader>
+        </Empty>
       ) : null}
       <SegmentPopoverContext value={segmentPopover}>
         {pools.map((pool) => (

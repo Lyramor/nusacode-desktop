@@ -45,6 +45,7 @@ import {
 import { CSS } from "@dnd-kit/utilities";
 import {
   Bot,
+  ChartPie,
   CircleDotIcon,
   Smartphone,
   ChevronDown,
@@ -187,6 +188,8 @@ export interface RightPanelTabsProps {
   onAddSubagents?: (() => void) | undefined;
   /** Absent where side chats are not offered. */
   onAddSideChat?: (() => void) | undefined;
+  /** Absent where a thread's usage is not offered. */
+  onAddUsage?: (() => void) | undefined;
   browserAvailable: boolean;
   terminalAvailable: boolean;
   diffAvailable: boolean;
@@ -381,6 +384,8 @@ function RightPanelEmptyState(props: {
   onAddSubagents?: (() => void) | undefined;
   /** Absent where side chats are not offered. */
   onAddSideChat?: (() => void) | undefined;
+  /** Absent where a thread's usage is not offered. */
+  onAddUsage?: (() => void) | undefined;
   browserAvailable: boolean;
   terminalAvailable: boolean;
   diffAvailable: boolean;
@@ -466,6 +471,19 @@ function RightPanelEmptyState(props: {
             available: props.subagentsAvailable,
             disabledReason: messages(SURFACE_UNAVAILABLE_HINTS.subagents),
             onClick: props.onAddSubagents,
+          },
+        ]
+      : []),
+    ...(props.onAddUsage
+      ? [
+          {
+            label: msg("Context"),
+            description: msg("See how full the context is and what the thread cost."),
+            icon: ChartPie,
+            shortcut: "U",
+            available: true,
+            disabledReason: "",
+            onClick: props.onAddUsage,
           },
         ]
       : []),
@@ -683,6 +701,8 @@ function surfaceTitle(
       return resolve(msg("Linked items"));
     case "subagents":
       return resolve(msg("Subagents"));
+    case "usage":
+      return resolve(msg("Context"));
     case "issue":
       // A git host numbers its issues; a tracker with keys of its own, such as Linear, names them.
       return /^\d+$/.test(surface.key) ? `#${surface.key}` : surface.key;
@@ -785,6 +805,8 @@ function SurfaceIcon({
       );
     case "pull-requests":
       return <PullRequestGlyph.link className="size-3 shrink-0" />;
+    case "usage":
+      return <ChartPie className="size-3 shrink-0" />;
     case "subagents":
       return (
         <>
@@ -1433,6 +1455,18 @@ export function RightPanelTabs({ ref, ...props }: RightPanelTabsProps) {
           },
         ]
       : []),
+    ...(props.onAddUsage
+      ? [
+          {
+            label: msg("Context"),
+            icon: ChartPie,
+            shortcut: "U",
+            available: true,
+            disabledReason: "",
+            onClick: props.onAddUsage,
+          },
+        ]
+      : []),
     ...(props.onAddSideChat
       ? [
           {
@@ -1993,6 +2027,7 @@ export function RightPanelTabs({ ref, ...props }: RightPanelTabsProps) {
             onAddDevice={props.onAddDevice}
             onAddSubagents={props.onAddSubagents}
             onAddSideChat={props.onAddSideChat}
+            onAddUsage={props.onAddUsage}
             browserAvailable={props.browserAvailable}
             terminalAvailable={props.terminalAvailable}
             diffAvailable={props.diffAvailable}

@@ -7,7 +7,7 @@ import { Button } from "../components/ui/button";
 import { Spinner } from "../components/ui/spinner";
 import { useSettingsRestore } from "../components/settings/SettingsPanels";
 
-import { AppRouteModal } from "../components/AppRouteModal";
+import { AppRouteModal, AppRouteModalClose } from "../components/AppRouteModal";
 import { SettingsSidebarNav } from "../components/settings/SettingsSidebarNav";
 import {
   SettingsScopeProvider,
@@ -170,10 +170,13 @@ function SettingsContentLayout() {
   const [restoreSignal, setRestoreSignal] = useState(0);
 
   return (
-    <AppRouteModal label={gt`Settings`} fillWindow>
+    <AppRouteModal label={gt`Settings`} size="medium">
       <div className="relative flex min-h-0 flex-1">
         <SettingsSidebarNav pathname={navPathname} />
-        <div {...contentArea} className="flex min-h-0 min-w-0 flex-1 flex-col">
+        <div {...contentArea} className="relative flex min-h-0 min-w-0 flex-1 flex-col">
+          <div className="absolute end-3 top-3 z-20 rounded-md bg-background">
+            <AppRouteModalClose />
+          </div>
           {/* Each page draws its own title row; the frame adds General's restore button to it. */}
           <SettingsFrameActionsContext
             value={

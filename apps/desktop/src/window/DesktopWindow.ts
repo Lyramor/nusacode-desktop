@@ -289,9 +289,9 @@ function buildConnectingSplashDataUrl(
   progress: DatabaseMigrationProgress | null,
 ): string {
   const background = getInitialWindowBackgroundColor(shouldUseDarkColors);
-  const label = shouldUseDarkColors ? "#9ca3af" : "#6b7280";
-  const accent = shouldUseDarkColors ? "#f8fafc" : "#1f2937";
-  const track = shouldUseDarkColors ? "rgba(248,250,252,0.18)" : "rgba(31,41,55,0.18)";
+  const label = shouldUseDarkColors ? "#9db8ab" : "#4d6a5e";
+  const accent = shouldUseDarkColors ? "#4ed899" : "#0a5a3d";
+  const track = shouldUseDarkColors ? "rgba(78,216,153,0.18)" : "rgba(10,90,61,0.16)";
   const message = progress
     ? `Finishing update · step ${progress.current} of ${progress.total}<br><span${progress.long ? "" : ' style="visibility:hidden"'}>This step can take a while.</span>`
     : "Connecting to WSL…";

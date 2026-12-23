@@ -18,13 +18,13 @@ describe("adding usage limit sources", () => {
         const id = sourceIdFromUrl(url, settings.usageLimitSources);
         settings = applyServerSettingsPatch(settings, {
           usageLimitSources: {
-            [id]: { kind: "cliproxy", url, label, managementKey, enabled: true },
+            [id]: { kind: "http", url, label, managementKey, enabled: true },
           },
         });
       }
       expect(Object.values(settings.usageLimitSources)).toEqual(
         sources.map(([url, label, managementKey]) => ({
-          kind: "cliproxy",
+          kind: "http",
           url,
           label,
           managementKey,

@@ -363,6 +363,7 @@ import {
   buildComposerPromptHistoryEntries,
   type ComposerPromptHistory,
 } from "./chat/composerPromptHistory";
+import { ChatSky } from "./chat/ChatSky";
 import { DraftHeroHeadline } from "./chat/DraftHeroHeadline";
 import { DraftRecentThreads } from "./chat/DraftRecentThreads";
 import { ExpandedImageDialogHost, openExpandedImagePreview } from "./chat/ExpandedImageDialog";
@@ -2976,6 +2977,7 @@ export default function ChatView(props: ChatViewProps) {
     addPullRequestSurfaceStable,
     addPullRequestsSurfaceStable,
     addSubagentsSurfaceStable,
+    addUsageSurfaceStable,
     closePreviewPanelStable,
     copyRightPanelFilePathStable,
     createBrowserSurface,
@@ -4069,6 +4071,16 @@ export default function ChatView(props: ChatViewProps) {
     return embedded ? null : <NoActiveThreadState />;
   }
 
+  const threadUsage = {
+    providerInstanceId: activeProviderInstanceId,
+    model: activeUsageModel,
+    sources: serverConfig?.usageLimitSources ?? EMPTY_USAGE_LIMIT_SOURCES,
+    contextWindow: activeContextWindow,
+    cost: sumProviderCosts((serverProjection?.providerTurns ?? []).map((turn) => turn.cost)),
+    costPartial: serverThreadHistory.hasMoreHistory || (serverThreadHistory.gaps?.length ?? 0) > 0,
+    balance: activeProviderThread?.contextUsage?.balance ?? null,
+  };
+
   const rightPanelContent = activeThreadRef ? (
     <RightPanelSurfaceContent
       surface={renderedRightPanelSurface}
@@ -4116,6 +4128,11 @@ export default function ChatView(props: ChatViewProps) {
             : undefined,
       }}
       issuesSupported={serverConfig?.environment.capabilities.issues === true}
+      usage={{
+        cwd: gitCwd,
+        usage: threadUsage,
+        turns: serverProjection?.runs.length ?? 0,
+      }}
       files={{
         projectId: activeProject?.id,
         projectName: activeProject?.title ?? null,
@@ -4246,6 +4263,12 @@ export default function ChatView(props: ChatViewProps) {
               parentThreadLink={headerParentThreadLink}
               branch={activeThread.branch}
               onOpenThread={onOpenRelatedThreadStable}
+              contextUsed={
+                activeContextWindow?.maxTokens && activeContextWindow.usedPercentage !== null
+                  ? Math.round(Math.min(100, Math.max(0, activeContextWindow.usedPercentage)))
+                  : null
+              }
+              onOpenUsage={addUsageSurfaceStable}
               rightPanelOpen={inlineRightPanelOwnsTitleBar}
               // A pop-out is pinned to its thread, so its project is a label there.
               {...(poppedOut ? {} : { onNewThreadInProject: handleNewThreadInActiveProjectStable })}
@@ -4279,6 +4302,12 @@ export default function ChatView(props: ChatViewProps) {
             onDragLeave={workspaceFileDropHandlers.onDragLeave}
             onDrop={workspaceFileDropHandlers.onDrop}
           >
+            <ChatSky
+              hero={isDraftHeroState}
+              working={isWorking}
+              failed={timelineThreadError !== null}
+              threadKey={activeThreadKey}
+            />
             <ThreadFind stepRef={findStepRef} onClose={focusComposerStable} />
             {isWorkspaceFileDragActive ? <WorkspaceFileDropOverlay /> : null}
             <ChatBannerLane
@@ -4300,10 +4329,7 @@ export default function ChatView(props: ChatViewProps) {
               setThreadError={setThreadError}
               setThreadErrorBannerDismissTick={setThreadErrorBannerDismissTick}
             />
-            <div
-              {...conversationArea}
-              className="relative flex min-h-0 flex-1 flex-col bg-background"
-            >
+            <div {...conversationArea} className="relative flex min-h-0 flex-1 flex-col">
               <WorkspaceMutationIdContext value={workspaceMutationId}>
                 <ThreadTimeline
                   turnNavigationRef={turnNavigationRef}
@@ -4908,19 +4934,7 @@ export default function ChatView(props: ChatViewProps) {
                   onAddProjectScript={saveProjectScriptStable}
                   onUpdateProjectScript={updateProjectScriptStable}
                   onDeleteProjectScript={deleteProjectScriptStable}
-                  usage={{
-                    providerInstanceId: activeProviderInstanceId,
-                    model: activeUsageModel,
-                    sources: serverConfig?.usageLimitSources ?? EMPTY_USAGE_LIMIT_SOURCES,
-                    contextWindow: activeContextWindow,
-                    cost: sumProviderCosts(
-                      (serverProjection?.providerTurns ?? []).map((turn) => turn.cost),
-                    ),
-                    costPartial:
-                      serverThreadHistory.hasMoreHistory ||
-                      (serverThreadHistory.gaps?.length ?? 0) > 0,
-                    balance: activeProviderThread?.contextUsage?.balance ?? null,
-                  }}
+                  usage={threadUsage}
                   taskList={detailsTaskList}
                 />
 
@@ -5023,6 +5037,7 @@ export default function ChatView(props: ChatViewProps) {
           onAddDevice={addDeviceSurfaceStable}
           onAddSubagents={isServerThread ? addSubagentsSurfaceStable : undefined}
           onAddSideChat={sideChatsOffered ? openSideChatStable : undefined}
+          onAddUsage={isServerThread ? addUsageSurfaceStable : undefined}
           browserAvailable={canOperatePreview && browserAvailable}
           terminalAvailable={activeProject !== null && canOperateTerminal}
           diffAvailable={diffAvailable}

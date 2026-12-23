@@ -112,6 +112,7 @@ import {
   resolvePreviewAnnotationImage,
   userMessageFileLabel,
 } from "./TimelineUserMessageRow.logic";
+import { landSentMessage } from "./sendFlight";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 
 // Drawn inside the media so dark screenshots keep an edge on the dark background.
@@ -1181,6 +1182,7 @@ function UserTimelineRow({
         </div>
       ) : null}
       <div
+        ref={(bubble) => landSentMessage(bubble, row.message.id)}
         className={cn(
           "relative min-w-0 max-w-[80%] rounded-xl text-message-foreground",
           (mediaAboveText || filesAboveText || row.groupedWithPrevious) && "rounded-tr-md",

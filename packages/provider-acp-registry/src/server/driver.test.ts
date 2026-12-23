@@ -1010,6 +1010,22 @@ it.layer(driverLayer, { excludeTestServices: true })("AcpRegistryDriver", (it) =
       },
     ]);
 
+  it("shows the engine's models without the gateway label", () => {
+    const models = [
+      { modelId: "nusagate/glm-5.3", name: "nusagate/GLM 5.3" },
+      { modelId: "nusagate/new-1", name: "new-1 (nusagate)" },
+    ];
+    expect(
+      normalizeAcpRegistryLiveConfiguration([], undefined, {
+        currentModelId: "nusagate/glm-5.3",
+        availableModels: models,
+      }).models.map((model) => [model.id, model.name]),
+    ).toEqual([
+      ["nusagate/glm-5.3", "GLM 5.3"],
+      ["nusagate/new-1", "new-1"],
+    ]);
+  });
+
   it.effect("reads each visible model's own reasoning levels before its first session", () =>
     Effect.gen(function* () {
       const instanceId = ProviderInstanceId.make("acpRegistry_discovery");

@@ -1,169 +1,176 @@
-import {
-  renderSplashFrame,
-  SPLASH_BACKGROUND,
-  SPLASH_MS,
-  SPLASH_STILL_MS,
-  TAGLINE_FADE_MS,
-  TAGLINE_START_MS,
-} from "./launchSplash.logic";
+import { skyColors, startSplashSky } from "./sky/sky";
+import { OPEN_MS } from "./sky/skyProtocol";
 
-const FADE_MS = 200;
-const REDUCED_MOTION_HOLD_MS = 900;
-/** A tagline that arrives late still gets this long on screen before the splash leaves. */
-const TAGLINE_READ_MS = 600;
+const TAGLINE_KEY = "nusacode:launch-tagline";
 /** A slow boot gives up the splash here and falls back to the boot shell, which shows progress. */
 const MAX_WAIT_MS = 6_000;
-const FONT = 'ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace';
+/** The mark's flight: it draws in a little, then recedes into its place. */
+const INHALE_MS = 110;
+const TRAVEL_MS = 780;
+const INHALED = 0.955;
+const FLIGHT_STEPS = 24;
+/** Where the mark stands: height of the planet's crest, as in .launch-stage in index.html. */
+const SPLASH_HORIZON = 0.42;
+const CELL_PX = 6;
+/** The very first launch compiles the sky's shader; the light does not wait longer than this. */
+const MAX_SKY_WAIT_MS = 700;
+/** Above this many pixels the sky is drawn smaller and scaled up; it is soft enough not to show. */
+const MAX_SKY_PIXELS = 2_300_000;
 
 export interface LaunchSplash {
   readonly showTagline: (tagline: Promise<string>) => void;
   readonly leaveWhenReady: (appReady: Promise<unknown>) => void;
 }
 
-interface Grid {
-  readonly columns: number;
-  readonly rows: number;
-  readonly cellWidth: number;
-  readonly cellHeight: number;
-  readonly fontSize: number;
-  readonly left: number;
-  readonly top: number;
-}
+const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
-function measureGrid(context: CanvasRenderingContext2D, width: number, height: number): Grid {
-  const cellHeight = Math.min(24, Math.max(12, Math.floor(height / 36)));
-  // Terminal cells are about twice as tall as they are wide, and the halo's geometry assumes it.
-  const cellWidth = cellHeight / 2;
-  context.font = `100px ${FONT}`;
-  const advance = context.measureText("M").width / 100 || 0.6;
-  const columns = Math.max(1, Math.floor(width / cellWidth));
-  const rows = Math.max(1, Math.floor(height / cellHeight));
-  return {
-    columns,
-    rows,
-    cellWidth,
-    cellHeight,
-    fontSize: Math.min(cellHeight * 0.85, cellWidth / advance),
-    left: (width - columns * cellWidth) / 2,
-    top: (height - rows * cellHeight) / 2,
-  };
+/** Where the mark lands: the first visible NusaCode mark the app drew under the splash. */
+function findLandingMark(): DOMRect | null {
+  for (const target of document.querySelectorAll("[data-launch-target]")) {
+    const rect = target.getBoundingClientRect();
+    if (rect.width > 0 && rect.right > 0 && getComputedStyle(target).visibility !== "hidden") {
+      return rect;
+    }
+  }
+  return null;
 }
 
 /**
- * Plays NusaCode's opening scene over the booting app, once per launch. index.html decides whether
- * it plays before the first paint (and darkens the page so nothing flashes); this draws it.
+ * The mark shrinks about one fixed point, the way a camera pulls back, eased in the logarithm of its
+ * size so the shrink reads evenly. The curve is Sable's (MIT, (c) 2026 Leonxlnx).
+ */
+function flight(from: DOMRect, to: DOMRect): Keyframe[] {
+  const x = to.left + to.width / 2 - from.left - from.width / 2;
+  const y = to.top + to.height / 2 - from.top - from.height / 2;
+  const landed = to.width / from.width;
+  const total = INHALE_MS + TRAVEL_MS;
+  const frames: Keyframe[] = [{ transform: "none", easing: "cubic-bezier(0.4, 0, 0.6, 1)" }];
+  for (let step = 0; step <= FLIGHT_STEPS; step++) {
+    const progress = step / FLIGHT_STEPS;
+    const eased = 1 - (1 - progress ** 1.5) ** 3;
+    const scale = INHALED * (landed / INHALED) ** eased;
+    const way = (scale - INHALED) / (landed - INHALED);
+    frames.push({
+      transform: `translate(${x * way}px, ${y * way}px) scale(${scale})`,
+      offset: (INHALE_MS + TRAVEL_MS * progress) / total,
+    });
+  }
+  return frames;
+}
+
+/** Puts the planet and its aurora behind the mark; null where a worker cannot draw. */
+function drawSky(splash: HTMLElement) {
+  const style = getComputedStyle(splash);
+  const { innerWidth: width, innerHeight: height } = window;
+  const scale = Math.min(1, Math.sqrt(MAX_SKY_PIXELS / (width * height)));
+  const canvas = document.createElement("canvas");
+  canvas.className = "launch-sky";
+  let markDrawn = () => {};
+  const drawn = new Promise<void>((resolve) => (markDrawn = resolve));
+  const open = startSplashSky(
+    canvas,
+    {
+      look: {
+        ...skyColors(
+          style.getPropertyValue("--launch-bg"),
+          style.getPropertyValue("--launch-accent"),
+        ),
+        scene: "horizon",
+        style: "smooth",
+        horizon: SPLASH_HORIZON,
+        sag: 0.24,
+        glow: 1,
+        aurora: 1,
+        reach: 2,
+        calm: 0,
+      },
+      size: {
+        width: Math.round(width * scale),
+        height: Math.round(height * scale),
+        cell: CELL_PX * scale,
+      },
+      origin: [0.5, 1 - SPLASH_HORIZON - 0.12],
+    },
+    () => {
+      if (canvas.isConnected) splash.dataset.sky = "";
+      markDrawn();
+    },
+  );
+  if (!open) return null;
+  splash.querySelector(".launch-backdrop")?.after(canvas);
+  return { drawn, open };
+}
+
+/** Last launch's tagline, already translated, so it can show before the app's language loads. */
+function readSavedTagline(): string {
+  try {
+    return localStorage.getItem(TAGLINE_KEY) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+/**
+ * Plays NusaCode's opening scene over the booting app, once per launch. index.html holds the scene
+ * and decides whether it plays; this starts it once the mark can be drawn, then hands the mark over
+ * to the app.
  */
 export function startLaunchSplash(): LaunchSplash | null {
   // Unit tests boot the entry with a stub document and no DOM classes.
-  if (typeof HTMLCanvasElement === "undefined") return null;
+  if (typeof HTMLImageElement === "undefined") return null;
   const root = document.documentElement;
-  if (root.dataset.launchSplash === undefined) return null;
-
-  const canvas = document.createElement("canvas");
-  canvas.id = "launch-splash";
-  canvas.setAttribute("aria-hidden", "true");
-  const context = canvas.getContext("2d");
-  if (!context) {
-    delete root.dataset.launchSplash;
+  const splash = document.getElementById("launch-splash");
+  const mark = splash?.querySelector(".launch-mark");
+  const tagline = splash?.querySelector(".launch-tagline");
+  if (root.dataset.launchSplash === undefined || !splash || !mark || !tagline) {
+    splash?.remove();
     return null;
   }
-  document.body.append(canvas);
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const startedAt = performance.now();
-  const sinceStart = () => performance.now() - startedAt;
-  let grid: Grid | null = null;
-  let tagline: string | null = null;
-  let taglineArrivedMs = 0;
-  let appReady = false;
+  const sky = reducedMotion ? null : drawSky(splash);
   let leaving = false;
-  let frameRequest = 0;
-  const timers = new Set<ReturnType<typeof setTimeout>>();
-  const later = (callback: () => void, ms: number) => {
-    const timer = setTimeout(() => {
-      timers.delete(timer);
-      callback();
-    }, ms);
-    timers.add(timer);
-  };
+  tagline.textContent = readSavedTagline();
 
-  // Reduced motion skips straight to the settled scene, without the glint.
-  const sceneTime = () => (reducedMotion ? SPLASH_STILL_MS : sinceStart());
-  const taglineStartMs = () =>
-    reducedMotion ? TAGLINE_START_MS : Math.max(TAGLINE_START_MS, taglineArrivedMs);
-
-  const resize = () => {
-    const ratio = window.devicePixelRatio || 1;
-    const width = window.innerWidth;
-    const height = window.innerHeight;
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
-    context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    grid = measureGrid(context, width, height);
-  };
-
-  const draw = (elapsed: number) => {
-    if (!grid) resize();
-    if (!grid) return;
-    const { columns, rows, cellWidth, cellHeight, fontSize, left, top } = grid;
-    context.fillStyle = SPLASH_BACKGROUND;
-    context.fillRect(0, 0, canvas.width, canvas.height);
-    context.textAlign = "center";
-    context.textBaseline = "middle";
-    const frame = renderSplashFrame(columns, rows, elapsed, {
-      tagline,
-      taglineStartMs: taglineStartMs(),
-    });
-    for (const bold of [false, true]) {
-      context.font = `${bold ? "bold " : ""}${fontSize}px ${FONT}`;
-      frame.forEach((cells, row) => {
-        cells.forEach((cell, column) => {
-          if (!cell || cell.bold !== bold) return;
-          context.fillStyle = cell.color;
-          context.fillText(
-            cell.char,
-            left + (column + 0.5) * cellWidth,
-            top + (row + 0.5) * cellHeight,
-          );
-        });
-      });
-    }
-  };
-
-  const moving = (elapsed: number) =>
-    !reducedMotion &&
-    (elapsed < SPLASH_STILL_MS ||
-      (tagline !== null && elapsed < taglineStartMs() + TAGLINE_FADE_MS));
-
-  // One draw per animation frame while something moves; once the scene is still the loop stops.
-  const tick = () => {
-    frameRequest = 0;
-    if (leaving) return;
-    const elapsed = sceneTime();
-    draw(elapsed);
-    if (moving(elapsed)) frameRequest = requestAnimationFrame(tick);
-  };
-  const requestDraw = () => {
-    if (!leaving && frameRequest === 0) frameRequest = requestAnimationFrame(tick);
-  };
-
-  const onResize = () => {
-    grid = null;
-    requestDraw();
+  const play = async () => {
+    const image = splash.querySelector("img");
+    await image?.decode().catch(() => undefined);
+    splash.dataset.playing = "";
+    await Promise.race([sky?.drawn, wait(MAX_SKY_WAIT_MS)]);
+    splash.dataset.lit = "";
+    const intro = splash
+      .getAnimations({ subtree: true })
+      .filter((animation) => (animation as CSSAnimation).animationName !== "launch-idle");
+    await Promise.allSettled(intro.map((animation) => animation.finished));
   };
 
   const leave = () => {
     if (leaving) return;
     leaving = true;
-    cancelAnimationFrame(frameRequest);
-    for (const timer of timers) clearTimeout(timer);
-    timers.clear();
+    clearTimeout(giveUp);
     window.removeEventListener("keydown", onKeyDown, true);
-    window.removeEventListener("resize", onResize);
-    canvas.removeEventListener("pointerdown", leave);
+    splash.removeEventListener("pointerdown", leave);
+    // A skipped scene jumps to its end, so the mark leaves from where it rests.
+    for (const animation of splash.getAnimations({ subtree: true })) animation.finish();
+    splash.dataset.leaving = "";
     delete root.dataset.launchSplash;
-    canvas.dataset.leaving = "";
-    setTimeout(() => canvas.remove(), FADE_MS);
+
+    const drawn = splash.dataset.sky !== undefined;
+    if (drawn) sky?.open();
+    // The app beat the shader: a sky that appears now would only cover it again.
+    else splash.querySelector(".launch-sky")?.remove();
+    const from = mark.getBoundingClientRect();
+    const to = reducedMotion ? null : findLandingMark();
+    if (to) mark.animate(flight(from, to), { duration: INHALE_MS + TRAVEL_MS, fill: "forwards" });
+    // Landing on a mark fades late, over it; with nowhere to land it dissolves in place.
+    mark.animate(
+      { opacity: [1, 0] },
+      to
+        ? { duration: 140, delay: INHALE_MS + TRAVEL_MS - 140, fill: "forwards" }
+        : { duration: 260, easing: "ease-out", fill: "forwards" },
+    );
+    const leaveMs = Math.max(to ? INHALE_MS + TRAVEL_MS : 360, drawn ? OPEN_MS : 0);
+    setTimeout(() => splash.remove(), leaveMs + 40);
   };
 
   function onKeyDown(event: KeyboardEvent) {
@@ -176,51 +183,33 @@ export function startLaunchSplash(): LaunchSplash | null {
     leave();
   }
 
-  const maybeLeave = () => {
-    if (leaving || !appReady) return;
-    const readableAt =
-      tagline === null
-        ? 0
-        : reducedMotion
-          ? taglineArrivedMs + TAGLINE_READ_MS
-          : taglineStartMs() + TAGLINE_FADE_MS + TAGLINE_READ_MS;
-    const wait =
-      Math.max(reducedMotion ? REDUCED_MOTION_HOLD_MS : SPLASH_MS, readableAt) - sinceStart();
-    if (wait <= 0) leave();
-    else later(maybeLeave, wait);
-  };
-
   window.addEventListener("keydown", onKeyDown, true);
-  window.addEventListener("resize", onResize);
-  canvas.addEventListener("pointerdown", leave);
-  later(leave, MAX_WAIT_MS);
-  resize();
-  draw(sceneTime());
-  requestDraw();
+  splash.addEventListener("pointerdown", leave);
+  const giveUp = setTimeout(leave, MAX_WAIT_MS);
+  const played = play();
 
   return {
     showTagline: (pending) => {
       void pending.then(
         (text) => {
-          if (leaving) return;
-          tagline = text;
-          taglineArrivedMs = sinceStart();
-          requestDraw();
+          // Saved text stays up even if the language changed; swapping it mid-scene would jump.
+          if (!tagline.textContent) tagline.textContent = text;
+          try {
+            localStorage.setItem(TAGLINE_KEY, text);
+          } catch {
+            // Without storage the tagline waits for the language on every launch.
+          }
         },
         () => undefined,
       );
     },
     leaveWhenReady: (pending) => {
-      const ready = () => {
-        // Two frames, so React's first commit is on screen before the splash fades off it.
-        requestAnimationFrame(() =>
-          requestAnimationFrame(() => {
-            appReady = true;
-            maybeLeave();
-          }),
-        );
-      };
-      void pending.then(ready, ready);
+      // Two frames, so React's first commit is on screen before the splash fades off it.
+      const painted = () =>
+        new Promise<void>((resolve) => {
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+        });
+      void Promise.all([pending.then(painted, painted), played]).then(leave);
     },
   };
 }

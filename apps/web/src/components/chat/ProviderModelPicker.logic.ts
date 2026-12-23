@@ -1,4 +1,5 @@
 import type { ProviderDriverKind } from "@t3tools/contracts";
+import { formatModelSlugName } from "@t3tools/shared/model";
 
 import type { ModelEsque } from "./providerIconUtils";
 
@@ -14,5 +15,10 @@ export function retainedModelWhileProviderLocked(
 ): ModelEsque | undefined {
   if (!entry || (entry.enabled && entry.isAvailable) || !model) return undefined;
   if (entry.driverKind === "opencode" || entry.driverKind === "antigravity") return undefined;
-  return entry.models.find((candidate) => candidate.slug === model) ?? { slug: model, name: model };
+  return (
+    entry.models.find((candidate) => candidate.slug === model) ?? {
+      slug: model,
+      name: formatModelSlugName(model),
+    }
+  );
 }

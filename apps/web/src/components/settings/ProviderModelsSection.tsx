@@ -562,6 +562,7 @@ const ProviderModelRow = memo(function ProviderModelRow({
   const gt = useGT();
   const m = useMessages();
   const capLabels = describeModelCapabilities(model, flagMissingReasoning, m);
+  const shownSlug = model.slug.replace(/^nusagate\//, "");
   const nameClassName = cn("text-xs", isHidden ? "text-muted-foreground" : "text-foreground/90");
   const pickerTooltip = model.isCustom
     ? gt`Custom models are always shown in the picker`
@@ -603,8 +604,8 @@ const ProviderModelRow = memo(function ProviderModelRow({
           label={
             <>
               <div dir="auto">{model.name}</div>
-              {model.name !== model.slug ? (
-                <code className="font-mono text-2xs text-muted-foreground">{model.slug}</code>
+              {model.name !== shownSlug ? (
+                <code className="font-mono text-2xs text-muted-foreground">{shownSlug}</code>
               ) : null}
             </>
           }
@@ -613,9 +614,9 @@ const ProviderModelRow = memo(function ProviderModelRow({
           <span dir="auto" className={cn(nameClassName, "max-w-full shrink-0 truncate")}>
             {model.name}
           </span>
-          {model.name !== model.slug ? (
+          {model.name !== shownSlug ? (
             <code className="truncate font-mono text-2xs text-muted-foreground/70">
-              {model.slug}
+              {shownSlug}
             </code>
           ) : null}
         </SharedTooltipTrigger>

@@ -44,6 +44,11 @@ vi.mock(import("~/state/server"), async (original) => ({
   primaryServerKeybindingsAtom: Atom.make([]) as never,
 }));
 
+vi.mock(import("~/branding"), async (original) => ({
+  ...(await original()),
+  SSH_REMOTES_OFFERED: true,
+}));
+
 import { EnvironmentId } from "@t3tools/contracts";
 import type { AddEnvironmentPrefill } from "~/state/linkedThreadView";
 import { AddEnvironmentDialog } from "./AddEnvironmentDialog";

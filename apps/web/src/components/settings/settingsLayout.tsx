@@ -803,11 +803,11 @@ export function SettingsPageContainer({
         className="topbar-scroll-fade scrollbar-gutter-both flex-1 overflow-y-auto"
         data-settings-page-scroll
       >
-        {/* Top 56px clears the window controls; the column starts 80px in from the nav. */}
-        <div className="px-5 pt-14 pb-12 sm:px-8 lg:ps-20">
+        {/* Top 56px clears the popup's close button. */}
+        <div className="px-5 pt-14 pb-12 sm:px-8">
           <div
             className={cn(
-              "flex w-full flex-col gap-8",
+              "mx-auto flex w-full flex-col gap-8",
               SETTINGS_PAGE_WIDTH_CLASS[width],
               className,
             )}

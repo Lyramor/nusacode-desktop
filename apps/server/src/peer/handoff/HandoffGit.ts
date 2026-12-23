@@ -207,9 +207,9 @@ export class HandoffGit extends Context.Service<
 
 const IDENTITY = {
   GIT_AUTHOR_NAME: "NusaCode",
-  GIT_AUTHOR_EMAIL: "t3code@users.noreply.github.com",
+  GIT_AUTHOR_EMAIL: "hello@nusagate.com",
   GIT_COMMITTER_NAME: "NusaCode",
-  GIT_COMMITTER_EMAIL: "t3code@users.noreply.github.com",
+  GIT_COMMITTER_EMAIL: "hello@nusagate.com",
 };
 
 interface SubmoduleDeclaration {

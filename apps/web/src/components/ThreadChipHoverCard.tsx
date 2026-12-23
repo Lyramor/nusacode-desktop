@@ -1,6 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
 import type { ScopedThreadRef } from "@t3tools/contracts";
 import { resolveProviderInstanceDisplayName } from "@t3tools/client-runtime/state/provider-instance-display";
+import { formatModelSlugName } from "@t3tools/shared/model";
 import { Atom } from "effect/reactivity";
 import { CircleAlertIcon, GitBranchIcon } from "lucide-react";
 import { useGT } from "gt-react";
@@ -49,7 +50,7 @@ export function ThreadChipHoverCard(props: {
     : undefined;
   const modelLabel = model
     ? getTriggerDisplayModelName(model, provider?.driver)
-    : shell?.modelSelection.model.trim();
+    : shell && formatModelSlugName(shell.modelSelection.model.trim());
   return (
     <ThreadHoverCard
       title={props.title}

@@ -2025,7 +2025,8 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
               <span
                 className={cn(
                   "relative ml-auto flex h-6 shrink-0 items-center justify-end",
-                  !outline && "min-w-8",
+                  // Room for the hover control; at rest the title gets what a short time leaves.
+                  !outline && "group-any-hover/sidebar-row:min-w-8 has-[:focus-visible]:min-w-8",
                   props.sweepAction !== null && "hidden",
                   jumpHintLabel && JUMP_HINT_SLOT_CLASS_NAME,
                 )}

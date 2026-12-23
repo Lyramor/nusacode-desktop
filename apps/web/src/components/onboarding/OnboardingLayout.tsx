@@ -1,6 +1,6 @@
 import { T, useGT } from "gt-react";
 import { ArrowLeftIcon, CheckIcon } from "lucide-react";
-import type { ReactNode } from "react";
+import { createContext, useContext, type ReactNode } from "react";
 
 import { isElectron } from "../../env";
 import { cn } from "../../lib/utils";
@@ -11,7 +11,7 @@ import { Button } from "../ui/button";
 
 /** NusaGate's mark at the setup rail and provider card sizes. */
 export function NusaMark({ size = "md" }: { readonly size?: "md" | "lg" }) {
-  return <NusaGateMark className={size === "lg" ? "size-10" : "size-7"} />;
+  return <NusaGateMark className={size === "lg" ? "size-10" : "size-7"} launchTarget />;
 }
 
 function useStepCopy() {
@@ -31,6 +31,14 @@ function useStepCopy() {
     },
   } satisfies Record<OnboardingStep, { title: string; description: string }>;
 }
+
+/** What the step before this one did, such as how many skills it imported. */
+export interface OnboardingNote {
+  readonly title: string;
+  readonly description?: string;
+}
+
+export const OnboardingNoteContext = createContext<OnboardingNote | null>(null);
 
 /**
  * First-run setup's window: a rail with the steps on the left, the current step on the right.
@@ -143,15 +151,32 @@ export function OnboardingPage({
   readonly footer: ReactNode;
   readonly children: ReactNode;
 }) {
+  const note = useContext(OnboardingNoteContext);
   return (
     <>
       {action ? (
-        <div className="absolute top-4 right-8 z-10 [-webkit-app-region:no-drag]">{action}</div>
+        // Windows draws its window buttons over the page's top right corner; stop short of them.
+        <div className="absolute top-4 right-8 z-10 flex items-center [-webkit-app-region:no-drag] wco:top-0 wco:right-(--workspace-native-controls-inset) wco:h-(--workspace-topbar-height)">
+          {action}
+        </div>
       ) : null}
       <div className="min-h-0 flex-1 overflow-y-auto scrollbar-gutter-both">
         <div className="w-full max-w-140 px-8 pt-24 pb-10 sm:px-12 lg:ml-24 lg:px-0 lg:pt-30">
           <h1 className="text-3xl font-bold tracking-tight">{title}</h1>
           <p className="mt-3 text-base leading-6 text-muted-foreground">{description}</p>
+          {note ? (
+            <div role="status" className="mt-6 flex items-start gap-2 text-sm">
+              <CheckIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-primary-text" />
+              <div className="min-w-0">
+                <p className="font-medium text-foreground">{note.title}</p>
+                {note.description ? (
+                  <p className="text-muted-foreground [overflow-wrap:anywhere]">
+                    {note.description}
+                  </p>
+                ) : null}
+              </div>
+            </div>
+          ) : null}
           <div className="mt-8">{children}</div>
         </div>
       </div>

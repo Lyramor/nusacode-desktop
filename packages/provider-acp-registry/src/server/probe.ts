@@ -109,10 +109,13 @@ export function normalizeAcpRegistryWebUrl(value: string): string | undefined {
   return url.protocol === "https:" || url.protocol === "http:" ? url.href : undefined;
 }
 
+// The NusaCode engine names its models "nusagate/GLM 5.3", or "glm-5.3 (nusagate)" without a name.
+const GATEWAY_LABEL = /^nusagate\/| \(nusagate\)$/g;
+
 function normalizedModel(id: string, candidate: AcpRegistryProbeModel): AcpRegistryProbeModel {
   return {
     id,
-    name: boundedText(candidate.name, MAX_NAME_LENGTH) || id,
+    name: (boundedText(candidate.name, MAX_NAME_LENGTH) || id).replace(GATEWAY_LABEL, ""),
     description:
       candidate.description === null
         ? null
@@ -566,7 +569,7 @@ export const probeAcpRegistryConfiguration = Effect.fn("AcpRegistryProbe.probeCo
             fs: { readTextFile: false, writeTextFile: false },
             terminal: false,
           },
-          clientInfo: { name: "t3-code-provider-test", version: "0.0.0" },
+          clientInfo: { name: "nusacode-provider-test", version: "0.0.0" },
           authenticateOnAuthRequired: false,
           onInitialized: (initializeResult) =>
             Ref.set(
@@ -768,7 +771,7 @@ export const makeAcpRegistryManagementRuntime = Effect.fn("AcpRegistryProbe.make
           fs: { readTextFile: false, writeTextFile: false },
           terminal: false,
         },
-        clientInfo: { name: "t3-code-session-manager", version: "0.0.0" },
+        clientInfo: { name: "nusacode-session-manager", version: "0.0.0" },
         authenticateOnAuthRequired: false,
         ...(input.settings.authMethodId ? { authMethodId: input.settings.authMethodId } : {}),
       }).pipe(

@@ -62,32 +62,35 @@ export const SidebarAccountCard = memo(function SidebarAccountCard() {
         onSignIn={openSignIn}
       />
       <Separator />
-      <SidebarMenuButton onClick={openSettings} aria-label={gt`Settings`}>
-        {email ? (
-          <>
-            <span
-              aria-hidden
-              className="flex size-6 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-medium text-accent-foreground uppercase"
-            >
-              {email.charAt(0)}
+      {/* Pulled out by its own padding, so its text lines up with the balance above it. */}
+      <div className="-mx-2.5 -my-1.5">
+        <SidebarMenuButton onClick={openSettings} aria-label={gt`Settings`}>
+          {email ? (
+            <>
+              <span
+                aria-hidden
+                className="flex size-6 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-medium text-accent-foreground uppercase"
+              >
+                {email.charAt(0)}
+              </span>
+              <span className="min-w-0 flex-1 truncate">{email}</span>
+            </>
+          ) : (
+            <span className="min-w-0 flex-1 truncate">
+              <T>Settings</T>
             </span>
-            <span className="min-w-0 flex-1 truncate">{email}</span>
-          </>
-        ) : (
-          <span className="min-w-0 flex-1 truncate">
-            <T>Settings</T>
+          )}
+          <span className="relative flex shrink-0">
+            <SettingsIcon aria-hidden className="size-4" />
+            {hasMcpFailures ? (
+              <span
+                aria-hidden
+                className="absolute -right-0.5 -top-0.5 size-2 rounded-full bg-warning ring-2 ring-card"
+              />
+            ) : null}
           </span>
-        )}
-        <span className="relative flex shrink-0">
-          <SettingsIcon aria-hidden />
-          {hasMcpFailures ? (
-            <span
-              aria-hidden
-              className="absolute -right-0.5 -top-0.5 size-2 rounded-full bg-warning ring-2 ring-card"
-            />
-          ) : null}
-        </span>
-      </SidebarMenuButton>
+        </SidebarMenuButton>
+      </div>
     </section>
   );
 });

@@ -9,7 +9,6 @@ import {
 } from "react";
 import { flushSync } from "react-dom";
 import {
-  ArrowLeftIcon,
   CircleAlertIcon,
   ArchiveIcon,
   FlaskConicalIcon,
@@ -44,7 +43,6 @@ import { useAtomValue } from "@effect/atom-react";
 import { T, useGT, useMessages, part, plural } from "gt-react";
 
 import { mcpFailuresByEnvironmentAtom } from "../../state/presentation";
-import { useAppRouteModalClose } from "../AppRouteModal";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { cn } from "../../lib/utils";
 import { Button } from "../ui/button";
@@ -151,7 +149,6 @@ export function SettingsSidebarNav({ pathname }: { pathname: string }) {
   const m = useMessages();
   const navArea = workspaceAreaProps("settings-nav", 0, gt`Settings sections`);
   const navigate = useNavigate();
-  const closeSettings = useAppRouteModalClose();
   const preloadSection = useSettingsSectionPrefetch();
   const currentHash = useLocation({ select: (location) => location.hash });
   const activePath = SETTINGS_DETAIL_PAGE_PARENTS[pathname] ?? pathname;
@@ -340,19 +337,16 @@ export function SettingsSidebarNav({ pathname }: { pathname: string }) {
     >
       <SidebarContent
         className="overflow-x-hidden"
-        // The top 56px clear the window controls, which sit over this column.
         fixedHeader={
-          <div className="px-2 pt-14 pb-2">
-            <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton onClick={closeSettings}>
-                  <ArrowLeftIcon aria-hidden />
-                  <span className={cn("truncate", !compactSearchOpen && "max-md:sr-only")}>
-                    <T>Back to thread</T>
-                  </span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            </SidebarMenu>
+          <div className="flex h-13 items-end px-4.5 pb-2">
+            <h2
+              className={cn(
+                "truncate text-title font-semibold text-sidebar-foreground",
+                !compactSearchOpen && "max-md:sr-only",
+              )}
+            >
+              <T>Settings</T>
+            </h2>
           </div>
         }
       >
