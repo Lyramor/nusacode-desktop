@@ -109,10 +109,13 @@ export function normalizeAcpRegistryWebUrl(value: string): string | undefined {
   return url.protocol === "https:" || url.protocol === "http:" ? url.href : undefined;
 }
 
+// The NusaCode engine names its models "nusagate/GLM 5.3", or "glm-5.3 (nusagate)" without a name.
+const GATEWAY_LABEL = /^nusagate\/| \(nusagate\)$/g;
+
 function normalizedModel(id: string, candidate: AcpRegistryProbeModel): AcpRegistryProbeModel {
   return {
     id,
-    name: boundedText(candidate.name, MAX_NAME_LENGTH) || id,
+    name: (boundedText(candidate.name, MAX_NAME_LENGTH) || id).replace(GATEWAY_LABEL, ""),
     description:
       candidate.description === null
         ? null

@@ -384,7 +384,8 @@ export function codexModelFamily(slug: string): string {
   return slug.startsWith("openai.gpt-") ? slug.slice("openai.".length) : slug;
 }
 
-export function formatModelSlugName(slug: string): string {
+export function formatModelSlugName(modelSlug: string): string {
+  const slug = modelSlug.replace(/^nusagate\//, "");
   const separator = slug.lastIndexOf("/") + 1;
   const prefix = slug.slice(0, separator);
   const name = slug.slice(separator);

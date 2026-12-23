@@ -4,8 +4,7 @@ import { ProviderDriverKind, ProviderInstanceId } from "./providerInstance.ts";
 /**
  * NusaCode Desktop ships one agent: the NusaCode engine, run as a local ACP command. The other
  * drivers stay compiled in so upstream merges stay small; this file is the switch that keeps
- * them off a fresh install. Instances a user writes into settings.json by hand still load, except
- * those of a removed driver below.
+ * them off a fresh install. Instances a user writes into settings.json by hand still load.
  */
 export const BUNDLED_AGENT_INSTANCE_ID = ProviderInstanceId.make("nusacode");
 export const BUNDLED_AGENT_DISPLAY_NAME = "NusaCode";
@@ -21,17 +20,6 @@ const OFFERED_PROVIDER_DRIVERS: ReadonlyArray<ProviderDriverKind> = [
 
 export const isProviderDriverOffered = (driver: ProviderDriverKind): boolean =>
   OFFERED_PROVIDER_DRIVERS.includes(driver);
-
-/**
- * Drivers this build never runs, whatever the settings say. Running Claude Code inside another
- * company's product needs Anthropic's commercial terms.
- */
-const REMOVED_PROVIDER_DRIVERS: ReadonlyArray<ProviderDriverKind> = [
-  ProviderDriverKind.make("claudeAgent"),
-];
-
-export const isProviderDriverRemoved = (driver: ProviderDriverKind): boolean =>
-  REMOVED_PROVIDER_DRIVERS.includes(driver);
 
 /**
  * Off hides the quick "add provider" entry points (composer, Welcome). Settings > Providers keeps

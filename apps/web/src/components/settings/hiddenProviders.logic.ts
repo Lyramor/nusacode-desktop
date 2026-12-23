@@ -34,6 +34,11 @@ export const HIDDEN_PROVIDERS: ReadonlyArray<HiddenProvider> = [
     "Cx",
     msg("OpenAI's coding agent. Needs a ChatGPT account or an OpenAI API key."),
   ),
+  hiddenProvider(
+    "claudeAgent",
+    "Cl",
+    msg("Claude Code from Anthropic. Needs a Claude subscription or an API key."),
+  ),
   // The `cursor` driver is Grok Build now; it keeps its old id.
   hiddenProvider(
     "cursor",

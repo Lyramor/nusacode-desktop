@@ -4,7 +4,6 @@ import {
   CodexSettings,
   defaultInstanceIdForDriver,
   disallowedProviderMessage,
-  isProviderDriverRemoved,
   type ManagedProviderInstance,
   type ManagedProviderLimits,
   type ManagedPolicySummary,
@@ -142,9 +141,6 @@ export const disallowedDriverReason = (
   summary: ManagedPolicySummary | undefined,
   driver: ProviderDriverKind,
 ): string | undefined => {
-  if (isProviderDriverRemoved(driver)) {
-    return `NusaCode does not run ${labelFor(driver)}. Continue with another provider.`;
-  }
   const allowed = summary?.limits?.providers?.allowedDrivers;
   return allowed === undefined || allowed.includes(driver)
     ? undefined

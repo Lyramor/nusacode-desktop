@@ -1927,10 +1927,9 @@ export function filterAvailableSettingsSearchItems(
 }
 
 // NusaCode Desktop never installs the `t3` command and has no phone app, so their About rows
-// render nothing and search must not lead there either. Idle compaction was only for Claude.
+// render nothing and search must not lead there either.
 const HIDDEN_IN_THIS_BUILD: ReadonlySet<string> = new Set([
   "cli-command",
-  "compact-idle-threads",
   ...(MOBILE_APP_URL === null ? ["mobile-app"] : []),
 ]);
 
