@@ -12,7 +12,7 @@ import { useNusaGateAccount } from "~/hooks/useNusaGateAccount";
 import { useClientSettings } from "~/hooks/useSettings";
 import { useFormattingLocale } from "~/i18n/I18nProvider";
 import { formatContextWindowTokens } from "~/lib/contextWindow";
-import { formatIdr } from "~/lib/nusaGateAccountFormat";
+import { formatIdr, usageModelLabel } from "~/lib/nusaGateAccountFormat";
 import { formatProviderCost, formatProviderCosts } from "~/lib/providerCost";
 import { cn } from "~/lib/utils";
 import { EMPTY_SERVER_PROVIDERS, serverEnvironment } from "~/state/server";
@@ -42,6 +42,11 @@ export interface ThreadUsagePanelProps {
 export function ThreadUsagePanel({ environmentId, cwd, usage, turns }: ThreadUsagePanelProps) {
   const gt = useGT();
   const locale = useFormattingLocale();
+  const providers =
+    useAtomValue(serverEnvironment.providersValueAtom(environmentId)) ?? EMPTY_SERVER_PROVIDERS;
+  const models = providers.find(
+    (provider) => provider.instanceId === usage.providerInstanceId,
+  )?.models;
   const context = usage.contextWindow;
   const cost = usage.costPartial
     ? usage.cost.map((entry) => ({ ...entry, minimum: true as const }))
@@ -68,7 +73,10 @@ export function ThreadUsagePanel({ environmentId, cwd, usage, turns }: ThreadUsa
           </Empty>
         ) : (
           <>
-            <ContextCard context={context} model={usage.model} />
+            <ContextCard
+              context={context}
+              model={usage.model && usageModelLabel(usage.model, models ?? [])}
+            />
             <PanelGroup title={gt`Latest reply`}>
               <div className="grid grid-cols-3 gap-2">
                 <Stat
