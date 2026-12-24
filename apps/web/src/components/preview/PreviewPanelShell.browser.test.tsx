@@ -115,18 +115,18 @@ describe("PreviewPanelShell resize", () => {
     );
     try {
       using _width = stubGlobal("innerWidth", 1280);
-      await using screen = await render(panel(800));
+      await using screen = await render(panel(1000));
       const host = screen.getByRole("separator").element().parentElement!;
 
-      // 800 - 360 (sibling column min width) = 440px cap delivered by ResizeObserver.
+      // 1000 - 500 (sibling column min width) = 500px cap delivered by ResizeObserver.
       await vi.waitFor(() => {
-        expect(host.getBoundingClientRect().width).toBe(440);
+        expect(host.getBoundingClientRect().width).toBe(500);
       });
       expect(clientWidthSpy).not.toHaveBeenCalled();
 
-      await screen.rerender(panel(760));
+      await screen.rerender(panel(960));
       await vi.waitFor(() => {
-        expect(host.getBoundingClientRect().width).toBe(400);
+        expect(host.getBoundingClientRect().width).toBe(460);
       });
     } finally {
       clientWidthSpy.mockRestore();
