@@ -615,6 +615,8 @@ it.layer(NodeServices.layer)("effect-acp client", (it) => {
       yield* acp.handleSessionUpdate((notification) =>
         Ref.update(updates, (current) => [...current, notification]),
       );
+      // Built before initialize, the way AcpSessionRuntime exposes it.
+      const logout = acp.agent.logout({});
 
       const initializeFiber = yield* acp.agent
         .initialize({
@@ -872,7 +874,7 @@ it.layer(NodeServices.layer)("effect-acp client", (it) => {
           },
         },
       ]);
-      yield* exchange(acp.agent.logout({}), "logout");
+      yield* exchange(logout, "logout");
       yield* Scope.close(scope, Exit.void);
     }),
   );
