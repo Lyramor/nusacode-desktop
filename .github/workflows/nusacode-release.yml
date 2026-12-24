@@ -114,8 +114,8 @@ jobs:
           T3CODE_TELEMETRY_CHANNEL: dev
         run: vp run build:desktop:bundle
 
-      # The agent itself, from github.com/Lyramor/nusacode at feat/acp (see
-      # scripts/build-nusacode-engine.ts). Built here once so every platform
+      # The agent itself, from github.com/Lyramor/nusacode at the commit
+      # scripts/build-nusacode-engine.ts names. Built here once so every platform
       # ships the same commit; build-desktop-artifact.ts picks it up from
       # apps/desktop/dist-engine.
       - name: Build NusaCode engine

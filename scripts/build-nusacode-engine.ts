@@ -27,7 +27,8 @@ import {
 import { resolveSpawnCommand } from "@t3tools/shared/shell";
 
 export const NUSACODE_ENGINE_DEFAULT_SOURCE = "https://github.com/Lyramor/nusacode.git";
-export const NUSACODE_ENGINE_DEFAULT_REF = "feat/acp";
+// feat/acp plus https://github.com/Lyramor/nusacode/pull/1. Go back to "feat/acp" once that is merged.
+export const NUSACODE_ENGINE_DEFAULT_REF = "d7cdca823e370e5b4070860d0637a041cd74ba71";
 /** Where CI puts the engine it built once, so every platform job ships the same one. */
 export const NUSACODE_ENGINE_PREBUILT_DIR = "apps/desktop/dist-engine";
 /** The engine's folder under the app's resources; the desktop points the server at it. */
