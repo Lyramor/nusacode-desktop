@@ -159,7 +159,11 @@ export function describeComposerEffort(
         )}
       >
         {word ? (
-          <span data-composer-control-label className="max-w-24 truncate">
+          <span
+            data-composer-control-label
+            // Gives a narrow composer's room to the model name; the picker and tooltip still say it.
+            className="max-w-24 truncate @max-[480px]/composer-surface:hidden"
+          >
             {word}
           </span>
         ) : glyph ? (
