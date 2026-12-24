@@ -60,6 +60,7 @@ export * from "./workspaceFolders.ts";
 export * from "./filesystem.ts";
 export * from "./agentSessions.ts";
 export * from "./skillImport.ts";
+export * from "./studio.ts";
 export * from "./nusaGateAccount.ts";
 export * from "./assets.ts";
 export * from "./review.ts";

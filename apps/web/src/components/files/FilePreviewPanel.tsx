@@ -110,6 +110,8 @@ import { useAtomCommand } from "~/state/use-atom-command";
 import { useAtomQueryRunner } from "~/state/use-atom-query-runner";
 
 import type { AttachPreviewFile } from "../media/mediaContent";
+import { isStudioVideoPage } from "../studio/studio.logic";
+import { StudioWaitingStage } from "../studio/StudioWaitingStage";
 import { AttachmentFilePreview } from "./AttachmentFilePreview";
 import { AudioPreview, browserCanPlayAudio } from "./AudioPreview";
 import { BrowserDocumentFrame, isPdfPreviewFile } from "./BrowserDocumentFrame";
@@ -390,6 +392,10 @@ export function WorkspaceBrowserPreview(props: {
       : `${url?.includes("?") ? "&" : "?"}${fileRevision !== undefined ? "file" : "workspace"}-revision=${encodeURIComponent(revision)}`;
 
   if (assetUrl._tag === "Failure") {
+    // Studio opens the page before the agent has written it.
+    if (isStudioVideoPage(props.absolutePath)) {
+      return <StudioWaitingStage path={props.absolutePath} />;
+    }
     return (
       <FileSurfaceFailure
         message={messages(msg("This file is unavailable."))}
@@ -1641,7 +1647,10 @@ function FilePreviewPanelContent({
   });
   // Everything preview-related keys off previewPath; a folder has no preview.
   const previewPath = isFolder ? null : relativePath;
-  const [explorerOpen, setExplorerOpen] = useState(initialExplorerOpen);
+  // A video gets the whole panel.
+  const [explorerOpen, setExplorerOpen] = useState(
+    () => !isStudioVideoPage(relativePath ?? "") && initialExplorerOpen(),
+  );
   const [documentActionsSlot, setDocumentActionsSlot] = useState<HTMLElement | null>(null);
   const showExplorer = shouldShowFileExplorer({
     relativePath: previewPath,

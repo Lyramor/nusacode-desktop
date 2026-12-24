@@ -146,6 +146,19 @@ import {
   SkillImportScanInput,
   SkillImportScanResult,
 } from "./skillImport.ts";
+import {
+  StudioAskQuestionsInput,
+  StudioAskQuestionsResult,
+  StudioInstallSkillInput,
+  StudioInstallSkillResult,
+  StudioListSkillsInput,
+  StudioListSkillsResult,
+  StudioRemoveSkillInput,
+  StudioBriefError,
+  StudioSkillError,
+  StudioWriteBriefInput,
+  StudioWriteBriefResult,
+} from "./studio.ts";
 import { NusaGateAccountInput, NusaGateAccountResult } from "./nusaGateAccount.ts";
 import {
   AssetAccessError,
@@ -573,6 +586,11 @@ export const WS_METHODS = {
   agentSessionsImport: "agentSessions.import",
   skillsScanImports: "skills.scanImports",
   skillsImport: "skills.import",
+  studioListSkills: "studio.listSkills",
+  studioInstallSkill: "studio.installSkill",
+  studioRemoveSkill: "studio.removeSkill",
+  studioAskQuestions: "studio.askQuestions",
+  studioWriteBrief: "studio.writeBrief",
   nusaGateAccount: "nusagate.account",
   assetsCreateUrl: "assets.createUrl",
   assetsPersistChatAttachments: "assets.persistChatAttachments",
@@ -1986,6 +2004,35 @@ const WsSkillsImportRpc = Rpc.make(WS_METHODS.skillsImport, {
   error: Schema.Union([SkillImportError, EnvironmentAuthorizationError]),
 });
 
+const WsStudioListSkillsRpc = Rpc.make(WS_METHODS.studioListSkills, {
+  payload: StudioListSkillsInput,
+  success: StudioListSkillsResult,
+  error: Schema.Union([StudioSkillError, EnvironmentAuthorizationError]),
+});
+
+const WsStudioInstallSkillRpc = Rpc.make(WS_METHODS.studioInstallSkill, {
+  payload: StudioInstallSkillInput,
+  success: StudioInstallSkillResult,
+  error: Schema.Union([StudioSkillError, EnvironmentAuthorizationError]),
+});
+
+const WsStudioRemoveSkillRpc = Rpc.make(WS_METHODS.studioRemoveSkill, {
+  payload: StudioRemoveSkillInput,
+  error: Schema.Union([StudioSkillError, EnvironmentAuthorizationError]),
+});
+
+const WsStudioAskQuestionsRpc = Rpc.make(WS_METHODS.studioAskQuestions, {
+  payload: StudioAskQuestionsInput,
+  success: StudioAskQuestionsResult,
+  error: Schema.Union([StudioBriefError, EnvironmentAuthorizationError]),
+});
+
+const WsStudioWriteBriefRpc = Rpc.make(WS_METHODS.studioWriteBrief, {
+  payload: StudioWriteBriefInput,
+  success: StudioWriteBriefResult,
+  error: Schema.Union([StudioBriefError, EnvironmentAuthorizationError]),
+});
+
 const WsNusaGateAccountRpc = Rpc.make(WS_METHODS.nusaGateAccount, {
   payload: NusaGateAccountInput,
   success: NusaGateAccountResult,
@@ -2996,6 +3043,11 @@ export const WsRpcGroup = RpcGroup.make(
   WsAgentSessionsImportRpc,
   WsSkillsScanImportsRpc,
   WsSkillsImportRpc,
+  WsStudioListSkillsRpc,
+  WsStudioInstallSkillRpc,
+  WsStudioRemoveSkillRpc,
+  WsStudioAskQuestionsRpc,
+  WsStudioWriteBriefRpc,
   WsNusaGateAccountRpc,
   WsAssetsCreateUrlRpc,
   WsAssetsPersistChatAttachmentsRpc,

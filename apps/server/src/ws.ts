@@ -354,6 +354,8 @@ import {
 } from "@t3tools/shared/usageLimits";
 import * as AgentSessionScanner from "./project/AgentSessionScanner.ts";
 import * as SkillImport from "./provider/SkillImport.ts";
+import * as StudioBrief from "./studio/StudioBrief.ts";
+import * as StudioSkills from "./studio/StudioSkills.ts";
 import * as NusaGateAccount from "./provider/NusaGateAccount.ts";
 import * as AgentSessionImporter from "./project/AgentSessionImporter.ts";
 import * as UsageLimitSources from "./usage/UsageLimitSources.ts";
@@ -3423,6 +3425,8 @@ const layerWsRpc = (
         const agentSessionScanner = yield* AgentSessionScanner.AgentSessionScanner;
         const agentSessionImporter = yield* AgentSessionImporter.AgentSessionImporter;
         const skillImport = yield* SkillImport.SkillImport;
+        const studioSkills = yield* StudioSkills.StudioSkills;
+        const studioBrief = yield* StudioBrief.StudioBrief;
         const nusaGateAccount = yield* NusaGateAccount.NusaGateAccount;
         const checkpointDiffQuery = yield* CheckpointDiffQuery.CheckpointDiffQuery;
         const nativeChildWork = yield* NativeChildWorkQuery.NativeChildWorkQuery;
@@ -4729,6 +4733,11 @@ const layerWsRpc = (
             agentSessionImporter.importRecentAgentThreads(input),
           [WS_METHODS.skillsScanImports]: () => skillImport.scan,
           [WS_METHODS.skillsImport]: (input) => skillImport.importSkills(input),
+          [WS_METHODS.studioListSkills]: () => studioSkills.list,
+          [WS_METHODS.studioInstallSkill]: (input) => studioSkills.install(input),
+          [WS_METHODS.studioRemoveSkill]: (input) => studioSkills.remove(input),
+          [WS_METHODS.studioAskQuestions]: (input) => studioBrief.ask(input),
+          [WS_METHODS.studioWriteBrief]: (input) => studioBrief.write(input),
           [WS_METHODS.nusaGateAccount]: () => nusaGateAccount.read,
           [WS_METHODS.assetsCreateUrl]:
             /* Request instrumentation already owns the span; keep this helper in that context. */

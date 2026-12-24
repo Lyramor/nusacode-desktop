@@ -50,8 +50,9 @@ const make = Effect.gen(function* () {
   // One counter for all documents, so a document tracked again never repeats a revision.
   let versions = 0;
 
+  // Normalized: on Windows one caller passes the entry with "/" and the other with "\\".
   const documentKey = (document: PreviewDocument) =>
-    JSON.stringify([document.workspaceRoot, document.entryRelativePath]);
+    JSON.stringify([document.workspaceRoot, path.normalize(document.entryRelativePath)]);
 
   const record = (state: DocumentState, relativePath: string, revision: string | null) => {
     if (!state.files.has(relativePath)) {

@@ -65,6 +65,7 @@ import {
   type AtomCommandResult,
 } from "@t3tools/client-runtime/state/runtime";
 import { readComposerImageBytes } from "./chat/composerAttachmentFiles";
+import { withoutStudioBrief } from "./studio/studio.logic";
 import { videoMimeType } from "@t3tools/shared/video";
 import {
   appendCodexArtifactTemplateUsePrompt,
@@ -1639,7 +1640,8 @@ export function deriveComposerSendTitle(
   resolve: MessageResolver = mSource,
 ) {
   const terminalLabels = terminalContextDisplayLabels(snapshot.terminalContexts, resolve);
-  const text = replaceComposerContextReferences(snapshot.messageText, (reference) => {
+  const words = withoutStudioBrief(snapshot.messageText);
+  const text = replaceComposerContextReferences(words, (reference) => {
     const label = terminalLabels.get(reference.contextId);
     return reference.kind === "terminal" && label !== undefined
       ? formatInlineContextReference({ ...reference, label })

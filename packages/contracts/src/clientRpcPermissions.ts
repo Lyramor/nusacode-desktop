@@ -41,6 +41,11 @@ export const CLIENT_GUARDED_RPC_SCOPES = {
   [WS_METHODS.serverRefreshProviders]: AuthOrchestrationReadScope,
   // Copies files into the agent's own folder, where every later session loads them.
   [WS_METHODS.skillsImport]: AuthProvidersManageScope,
+  [WS_METHODS.studioInstallSkill]: AuthProvidersManageScope,
+  [WS_METHODS.studioRemoveSkill]: AuthProvidersManageScope,
+  // Both run a model on this environment's providers, as sending a message does.
+  [WS_METHODS.studioAskQuestions]: AuthOrchestrationOperateScope,
+  [WS_METHODS.studioWriteBrief]: AuthOrchestrationOperateScope,
   [WS_METHODS.pullRequestsRunAction]: AuthSourceControlWriteScope,
   [WS_METHODS.pullRequestsUpdate]: AuthSourceControlWriteScope,
   [WS_METHODS.pullRequestsComment]: AuthSourceControlWriteScope,

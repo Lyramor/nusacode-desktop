@@ -1,5 +1,6 @@
 import { useGT } from "gt-react";
-import { PlusIcon, SearchIcon, XIcon } from "lucide-react";
+import { Link, useLocation } from "@tanstack/react-router";
+import { ClapperboardIcon, PlusIcon, SearchIcon, XIcon } from "lucide-react";
 import {
   type ComponentProps,
   type KeyboardEvent as ReactKeyboardEvent,
@@ -10,7 +11,7 @@ import {
 
 import { cn } from "~/lib/utils";
 import { Button } from "../ui/button";
-import { SidebarInput, SidebarMenuButton } from "../ui/sidebar";
+import { SidebarInput, SidebarMenuButton, useSidebarMobile } from "../ui/sidebar";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { textDirection } from "~/textDirection";
 
@@ -52,6 +53,8 @@ export function SidebarThreadHeader({
   onClearSearch,
 }: SidebarThreadHeaderProps) {
   const gt = useGT();
+  const { isMobile, setOpenMobile } = useSidebarMobile();
+  const onStudio = useLocation({ select: (location) => /^\/studio\/?$/.test(location.pathname) });
   const resultsVisible = searchResultCount > 0;
   // Shrinking results can remove the active option; never leave aria-activedescendant pointing at it.
   const activeResultExists =
@@ -92,6 +95,16 @@ export function SidebarThreadHeader({
           <kbd className="font-sans text-xs font-medium opacity-80">{newThreadShortcutLabel}</kbd>
         ) : null}
       </SharedTooltipTrigger>
+      <SidebarMenuButton
+        isActive={onStudio}
+        render={<Link to="/studio" aria-current={onStudio ? "page" : undefined} />}
+        onClick={() => {
+          if (isMobile) setOpenMobile(false);
+        }}
+      >
+        <ClapperboardIcon aria-hidden />
+        <span className="min-w-0 flex-1 truncate">{gt`Studio`}</span>
+      </SidebarMenuButton>
       <div className="flex h-8 min-w-0 items-center gap-2 rounded-lg border border-border bg-card px-2.5 text-sm text-sidebar-muted-foreground focus-within:border-ring/70">
         <SearchIcon className="size-4 shrink-0 text-(--sidebar-icon-color)" />
         <SidebarInput

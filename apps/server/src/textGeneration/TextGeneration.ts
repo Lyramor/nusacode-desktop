@@ -48,6 +48,7 @@ type TextGenerationOp =
   | "generateBranchName"
   | "generateThreadTitle"
   | "generateReviewGuide"
+  | "generateStudio"
   | "generateTranscriptionPostProcessing";
 
 const resolveInstance = (
@@ -222,6 +223,11 @@ export const make = Effect.gen(function* () {
         input.modelSelection,
         input.projectId,
         (service, modelSelection) => service.generateReviewGuide({ ...input, modelSelection }),
+      );
+    }),
+    generateStudio: Effect.fn("TextGeneration.generateStudio")(function (input) {
+      return generate("generateStudio", input.modelSelection, null, (service, modelSelection) =>
+        service.generateStudio({ ...input, modelSelection }),
       );
     }),
     generateTranscriptionPostProcessing: Effect.fn(

@@ -123,6 +123,7 @@ import { PreviewPanelShell, type PreviewPanelMode } from "./preview/PreviewPanel
 import { FaviconImage } from "./preview/PreviewFaviconIcon";
 import { previewBridge } from "./preview/previewBridge";
 import { dispatchPreviewAction } from "./preview/previewActionBus";
+import { isStudioVideoPage, studioVideoName } from "./studio/studio.logic";
 import { preventThumbButtonFocus, takeThumbButtonNavigation } from "./preview/thumbButtons";
 import { PierreEntryIcon } from "./chat/PierreEntryIcon";
 import { resolvePullRequestState } from "./pullRequest/pullRequestPresentation";
@@ -687,6 +688,7 @@ function surfaceTitle(
     case "files":
       return resolve(msg("Files"));
     case "file":
+      if (isStudioVideoPage(surface.relativePath)) return studioVideoName(surface.relativePath);
       return surface.relativePath.slice(
         Math.max(surface.relativePath.lastIndexOf("/"), surface.relativePath.lastIndexOf("\\")) + 1,
       );

@@ -244,12 +244,16 @@ export function fromRunner(
     });
   });
 
+  const generateStudio: ProviderTextGeneration["generateStudio"] = (input) =>
+    run({ operation: "generateStudio", ...input }).pipe(Effect.withSpan(`${name}.generateStudio`));
+
   return {
     generateCommitMessage,
     generatePrContent,
     generateBranchName,
     generateThreadTitle,
     generateReviewGuide,
+    generateStudio,
     generateTranscriptionPostProcessing,
   } satisfies ProviderTextGeneration;
 }

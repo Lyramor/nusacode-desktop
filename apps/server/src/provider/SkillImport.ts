@@ -37,6 +37,19 @@ interface FoundSkill {
   readonly dir: string;
 }
 
+interface MatchingSkill {
+  readonly name: string;
+  /** Shortened, as in a scan. */
+  readonly description: string | null;
+  readonly fullDescription: string;
+  readonly skillFile: string;
+}
+
+const shortened = (description: string) =>
+  description.length > MAX_DESCRIPTION_LENGTH
+    ? `${description.slice(0, MAX_DESCRIPTION_LENGTH - 1).trimEnd()}…`
+    : description;
+
 /** The `description` in a SKILL.md front matter, on one line, or null. */
 function skillDescription(markdown: string): string | null {
   const frontMatter = /^---\r?\n([\s\S]*?)\r?\n---/.exec(markdown)?.[1];
@@ -58,10 +71,7 @@ function skillDescription(markdown: string): string | null {
     .replace(/^(["'])([\s\S]*)\1$/, "$2")
     .replace(/\s+/g, " ")
     .trim();
-  if (value === "") return null;
-  return value.length > MAX_DESCRIPTION_LENGTH
-    ? `${value.slice(0, MAX_DESCRIPTION_LENGTH - 1).trimEnd()}…`
-    : value;
+  return value === "" ? null : value;
 }
 
 export class SkillImport extends Context.Service<
@@ -73,6 +83,12 @@ export class SkillImport extends Context.Service<
     readonly importSkills: (
       input: SkillImportInput,
     ) => Effect.Effect<SkillImportResult, SkillImportError>;
+    /** NusaCode's own skills folder. */
+    readonly skillsDir: Effect.Effect<string>;
+    /** Skills of every agent on this computer that `matches` picks, NusaCode's first. */
+    readonly findMatching: (
+      matches: (skill: MatchingSkill) => boolean,
+    ) => Effect.Effect<ReadonlyArray<MatchingSkill>>;
   }
 >()("t3/provider/SkillImport") {}
 
@@ -143,12 +159,46 @@ const make = Effect.gen(function* () {
     return sources;
   });
 
-  const describe = (skill: FoundSkill) =>
+  const readDescription = (skill: FoundSkill) =>
     fileSystem.readFileString(path.join(skill.dir, "SKILL.md")).pipe(
       Effect.map(skillDescription),
       Effect.orElseSucceed(() => null),
-      Effect.map((description): SkillImportCandidate => ({ name: skill.name, description })),
     );
+
+  const describe = (skill: FoundSkill) =>
+    readDescription(skill).pipe(
+      Effect.map((description): SkillImportCandidate => ({
+        name: skill.name,
+        description: description === null ? null : shortened(description),
+      })),
+    );
+
+  const findMatching: SkillImport["Service"]["findMatching"] = Effect.fn(
+    "SkillImport.findMatching",
+  )(function* (matches) {
+    const { userHome, skillsDir } = yield* resolveHomes;
+    const byName = new Map<string, FoundSkill>();
+    const others = [ALREADY_LOADED, ...AGENTS.map((agent) => agent.skills)];
+    for (const root of [skillsDir, ...others.map((skills) => path.join(userHome, skills))]) {
+      for (const skill of yield* findSkills(root, MAX_SKILL_DEPTH)) {
+        if (!byName.has(skill.name)) byName.set(skill.name, skill);
+      }
+    }
+    const skills = yield* Effect.forEach(
+      byName.values(),
+      (skill) =>
+        readDescription(skill).pipe(
+          Effect.map((description): MatchingSkill => ({
+            name: skill.name,
+            description: description === null ? null : shortened(description),
+            fullDescription: description ?? "",
+            skillFile: path.join(skill.dir, "SKILL.md"),
+          })),
+        ),
+      { concurrency: 8 },
+    );
+    return skills.filter(matches);
+  });
 
   const scan: SkillImport["Service"]["scan"] = Effect.gen(function* () {
     const { userHome, skillsDir } = yield* resolveHomes;
@@ -235,6 +285,8 @@ const make = Effect.gen(function* () {
   return SkillImport.of({
     scan: scan.pipe(Effect.mapError((cause) => new SkillImportError({ operation: "scan", cause }))),
     importSkills,
+    skillsDir: resolveHomes.pipe(Effect.map((homes) => homes.skillsDir)),
+    findMatching,
   });
 });
 

@@ -8,6 +8,7 @@ import type {
 } from "@t3tools/contracts";
 import type * as Duration from "effect/Duration";
 import type * as Effect from "effect/Effect";
+import type * as Schema from "effect/Schema";
 
 import type { TextGenerationPolicy } from "./textGenerationPolicy.ts";
 import type { ChangeProducer, ThreadTitleForkSource } from "./textGenerationPrompts.ts";
@@ -121,7 +122,20 @@ export interface TranscriptionPostProcessingResult {
   transcription: string;
 }
 
+/** Studio brings its own prompts and answer shapes; see apps/server/src/studio. */
+export interface StudioGenerationInput<A, E> {
+  cwd: string;
+  prompt: string;
+  outputSchema: Schema.Codec<A, E>;
+  modelSelection: ModelSelection;
+  responseTimeout?: `${number} ${Duration.Unit}` | undefined;
+}
+
 export interface ProviderTextGeneration {
+  readonly generateStudio: <A, E>(
+    input: StudioGenerationInput<A, E>,
+  ) => Effect.Effect<A, TextGenerationError>;
+
   readonly generateTranscriptionPostProcessing: (
     input: TranscriptionPostProcessingInput,
   ) => Effect.Effect<TranscriptionPostProcessingResult, TextGenerationError>;

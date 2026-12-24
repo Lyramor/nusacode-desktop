@@ -395,6 +395,16 @@ export const makeMuseTextGeneration = Effect.fn("makeMuseTextGeneration")(functi
         modelSelection: input.modelSelection,
       });
     });
+  const generateStudio: ProviderTextGeneration["generateStudio"] = (input) =>
+    runMuseJson({
+      operation: "generateStudio",
+      prompt: input.prompt,
+      outputSchema: input.outputSchema,
+      modelSelection: input.modelSelection,
+    }).pipe(
+      timeoutResponse({ operation: "generateStudio", responseTimeout: input.responseTimeout }),
+      Effect.withSpan("MuseTextGeneration.generateStudio"),
+    );
   const generateReviewGuide: ProviderTextGeneration["generateReviewGuide"] = () =>
     Effect.fail(investigationUnsupported("generateReviewGuide", "Muse Code"));
   return {
@@ -403,6 +413,7 @@ export const makeMuseTextGeneration = Effect.fn("makeMuseTextGeneration")(functi
     generateBranchName,
     generateThreadTitle,
     generateReviewGuide,
+    generateStudio,
     generateTranscriptionPostProcessing,
   } satisfies ProviderTextGeneration;
 });

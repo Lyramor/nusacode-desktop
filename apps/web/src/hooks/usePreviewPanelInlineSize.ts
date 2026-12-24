@@ -11,6 +11,9 @@ export interface PreviewPanelInlineSize {
 }
 
 const PREVIEW_PANEL_WIDTH_STORAGE_KEY = "t3code:preview-panel-width";
+/** Where a thread keeps its own panel width; unused while one width is shared by every thread. */
+export const previewPanelWidthStorageKey = (threadKey: string) =>
+  `${PREVIEW_PANEL_WIDTH_STORAGE_KEY}:${threadKey}`;
 const PREVIEW_PANEL_MIN_WIDTH = 360;
 const PREVIEW_PANEL_MAX_WIDTH_FRACTION = 0.7;
 /** Below this, the sibling chat column's composer overflows. */

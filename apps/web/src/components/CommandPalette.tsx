@@ -70,6 +70,7 @@ import {
   ChartNoAxesColumnIcon,
   CheckIcon,
   ChevronRightIcon,
+  ClapperboardIcon,
   CornerLeftUpIcon,
   FileSearchIcon,
   FolderGit2Icon,
@@ -2117,6 +2118,17 @@ function OpenCommandPaletteDialog(props: {
         );
       },
     });
+
+  actionItems.push({
+    kind: "action",
+    value: "action:studio",
+    searchTerms: ["studio", "video", "reel", "launch", "motion", "explainer", "film", "animation"],
+    title: gt`Open Studio`,
+    icon: <ClapperboardIcon className={ITEM_ICON_CLASS} />,
+    run: async () => {
+      await navigate({ to: "/studio" });
+    },
+  });
 
   if (workflowsReachable) {
     actionItems.push({
