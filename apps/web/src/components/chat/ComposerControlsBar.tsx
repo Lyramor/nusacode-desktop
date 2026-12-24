@@ -58,6 +58,8 @@ export function ComposerControlsBar(props: {
   effortDisplay: EffortDisplay;
   /** The strip under a new thread names the permissions, so the row does not repeat them. */
   permissionsShownInStrip: boolean;
+  /** The agent's own mode control decides what it asks about, so permissions show nowhere. */
+  agentOwnsPermissions: boolean;
   onSessionModeReport: ChatComposerProps["onSessionModeReport"];
   compatibleRuntimeMode: RuntimeMode;
   defaultRuntimeMode: RuntimeMode | undefined;
@@ -145,7 +147,8 @@ export function ComposerControlsBar(props: {
     overflowShowsPermissions,
     pickerOwnsModeShortcut,
   } = resolveComposerControlsOwnership({
-    matchesDefault: accessMatchesDefault || props.permissionsShownInStrip,
+    matchesDefault:
+      accessMatchesDefault || props.permissionsShownInStrip || props.agentOwnsPermissions,
     collapsed: composerControlsCollapsed,
     measuredHiddenBlockCount,
   });
@@ -226,7 +229,9 @@ export function ComposerControlsBar(props: {
       triggerSuffix={effort.suffix}
       triggerDetail={effort.detail}
       triggerShortcuts={
-        pickerOwnsModeShortcut ? "composer.effort composer.mode" : "composer.effort"
+        pickerOwnsModeShortcut && !props.agentOwnsPermissions
+          ? "composer.effort composer.mode"
+          : "composer.effort"
       }
       effortColumn={<ComposerEffortColumn traits={traitsInput} />}
       footer={
@@ -235,6 +240,7 @@ export function ComposerControlsBar(props: {
           runtimeMode={compatibleRuntimeMode}
           runtimeModeOptions={compatibleRuntimeModeOptions}
           onRuntimeModeChange={handleRuntimeModeChange}
+          showPermissions={!props.agentOwnsPermissions}
         />
       }
       terminalOpen={terminalOpen}

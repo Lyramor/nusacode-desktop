@@ -578,6 +578,8 @@ export interface ChatComposerProps {
   onComposerOverlayHeightChange: (height: number) => void;
   /** The new-thread strip names the permissions, so the controls row hides its chip. */
   permissionsShownInStrip: boolean;
+  /** The agent's own mode control decides what it asks about, so permissions show nowhere. */
+  agentOwnsPermissions: boolean;
   /** A plan waits for approval above, so the composer invites changes to it. */
   planAwaitingApproval?: boolean;
   /** Hears which agent session mode the composer shows, for the hint under it and the plan card. */
@@ -3370,6 +3372,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
         composerControlsCollapsed={composerControlsCollapsed}
         effortDisplay={settings.effortDisplay}
         permissionsShownInStrip={props.permissionsShownInStrip}
+        agentOwnsPermissions={props.agentOwnsPermissions}
         onSessionModeReport={props.onSessionModeReport}
         composerControlsHidden={composerMenusClosed}
         restingHiddenBlockCount={restingHiddenBlockCount}

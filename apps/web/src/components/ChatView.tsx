@@ -2324,6 +2324,9 @@ export default function ChatView(props: ChatViewProps) {
     isDraftHeroState &&
     composerSessionMode !== null &&
     hasComposerSessionModeHint(composerSessionMode.modeId);
+  // Such an agent ignores the thread's permission mode, so showing one would promise something
+  // else than what happens. A send to several models may include agents that do follow it.
+  const agentOwnsPermissions = composerSessionMode !== null && multipleModelSelections === null;
   const proposedPlanActions = useProposedPlanActions({
     environmentId,
     threadId: isServerThread ? activeThreadId : null,
@@ -4680,6 +4683,7 @@ export default function ChatView(props: ChatViewProps) {
                                 planAwaitingApproval={
                                   proposedPlanActions !== null && !proposedPlanActions.declined
                                 }
+                                agentOwnsPermissions={agentOwnsPermissions}
                                 permissionsShownInStrip={
                                   showComposerContextStrip && !isServerThread
                                 }
@@ -4784,7 +4788,7 @@ export default function ChatView(props: ChatViewProps) {
                                       : undefined
                                   }
                                   availableEnvironments={logicalProjectEnvironments}
-                                  {...(isServerThread
+                                  {...(isServerThread || agentOwnsPermissions
                                     ? {}
                                     : {
                                         trailing: (
