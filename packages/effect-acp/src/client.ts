@@ -1156,17 +1156,25 @@ export const make = Effect.fn("effect-acp/AcpClient.make")(function* (
             }),
           );
         }),
+      // Suspended because callers build these before `initialize` has settled the generation.
       authenticate: (payload) =>
-        negotiatedProtocolGeneration === 1
-          ? callRpc(
-              AcpRpcs.V1_AGENT_METHODS.authenticate,
-              rpc[AcpRpcs.V1_AGENT_METHODS.authenticate](payload),
-            )
-          : callRpc(AGENT_METHODS.auth_login, rpc[AGENT_METHODS.auth_login](payload)),
+        Effect.suspend(() =>
+          negotiatedProtocolGeneration === 1
+            ? callRpc(
+                AcpRpcs.V1_AGENT_METHODS.authenticate,
+                rpc[AcpRpcs.V1_AGENT_METHODS.authenticate](payload),
+              )
+            : callRpc(AGENT_METHODS.auth_login, rpc[AGENT_METHODS.auth_login](payload)),
+        ),
       logout: (payload) =>
-        negotiatedProtocolGeneration === 1
-          ? callRpc(AcpRpcs.V1_AGENT_METHODS.logout, rpc[AcpRpcs.V1_AGENT_METHODS.logout](payload))
-          : callRpc(AGENT_METHODS.auth_logout, rpc[AGENT_METHODS.auth_logout](payload)),
+        Effect.suspend(() =>
+          negotiatedProtocolGeneration === 1
+            ? callRpc(
+                AcpRpcs.V1_AGENT_METHODS.logout,
+                rpc[AcpRpcs.V1_AGENT_METHODS.logout](payload),
+              )
+            : callRpc(AGENT_METHODS.auth_logout, rpc[AGENT_METHODS.auth_logout](payload)),
+        ),
       createSession: (payload) =>
         negotiatedProtocolGeneration === 1
           ? callRpc(
