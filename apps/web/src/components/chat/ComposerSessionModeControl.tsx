@@ -4,10 +4,14 @@ import {
 } from "@t3tools/client-runtime/model-traits";
 import { buildProviderOptionSelectionsFromDescriptors } from "@t3tools/shared/model";
 import { msg, useGT, useMessages } from "gt-react";
+import { ChevronDownIcon } from "lucide-react";
 import { memo, useEffect, useId } from "react";
 
 import { useStableCallback } from "../../hooks/useStableCallback";
+import { Select, SelectItem, SelectPopup } from "../ui/select";
 import { Toggle, ToggleGroup } from "../ui/toggle-group";
+import { ComposerSelectControl } from "./ComposerControl";
+import { useComposerMenuProps } from "./composerEventScope";
 import type { ComposerSessionModeReport } from "./composerSessionMode";
 import { type TraitsSelectionInput, useTraitsSelection } from "./TraitsPicker";
 
@@ -37,8 +41,9 @@ const MODE_HINTS = {
 const MAX_SEGMENTS = 4;
 
 /**
- * The agent's own session modes as segments in the composer footer. It writes the same model
- * option the model picker's mode select writes, so the two stay in step.
+ * The agent's own session modes as segments in the composer footer, or as one dropdown when the
+ * composer is too narrow for them. It writes the same model option the model picker's mode select
+ * writes, so the two stay in step.
  */
 export const ComposerSessionModeControl = memo(function ComposerSessionModeControl({
   traits,
@@ -52,6 +57,7 @@ export const ComposerSessionModeControl = memo(function ComposerSessionModeContr
 }) {
   const gt = useGT();
   const m = useMessages();
+  const composerFloatingLayerProps = useComposerMenuProps();
   const selection = useTraitsSelection(traits);
   const descriptor = selection.selectDescriptors.find((entry) => entry.role === "mode");
   const choices = descriptor ? selectableProviderOptionChoices(descriptor) : [];
@@ -80,26 +86,53 @@ export const ComposerSessionModeControl = memo(function ComposerSessionModeContr
   }, [onReport, owner, shown, value, modeIdsKey, select]);
 
   if (!descriptor || !shown) return null;
+  const labelOf = (choice: { id: string; label: string }) =>
+    choice.id in MODE_LABELS ? m(MODE_LABELS[choice.id as keyof typeof MODE_LABELS]) : choice.label;
+  const current = choices.find((choice) => choice.id === value);
+  const pick = (picked: string | null | undefined) => {
+    if (picked && picked !== value) selection.changeSelect(descriptor, picked);
+  };
   return (
-    <ToggleGroup
-      aria-label={gt`Agent mode`}
-      className="shrink-0"
-      disabled={disabled ?? false}
-      value={value ? [value] : []}
-      onValueChange={(next) => {
-        const picked = next[0];
-        if (picked !== undefined && picked !== value) selection.changeSelect(descriptor, picked);
-      }}
-      data-composer-session-mode=""
-    >
-      {choices.map((choice) => (
-        <Toggle key={choice.id} value={choice.id}>
-          {choice.id in MODE_LABELS
-            ? m(MODE_LABELS[choice.id as keyof typeof MODE_LABELS])
-            : choice.label}
-        </Toggle>
-      ))}
-    </ToggleGroup>
+    <>
+      <ToggleGroup
+        aria-label={gt`Agent mode`}
+        className="shrink-0 @max-md/composer-surface:hidden"
+        disabled={disabled ?? false}
+        value={value ? [value] : []}
+        onValueChange={(next) => pick(next[0])}
+        data-composer-session-mode=""
+      >
+        {choices.map((choice) => (
+          <Toggle key={choice.id} value={choice.id}>
+            {labelOf(choice)}
+          </Toggle>
+        ))}
+      </ToggleGroup>
+      <Select
+        modal={false}
+        disabled={disabled ?? false}
+        value={value || null}
+        onValueChange={(next: string | null) => pick(next)}
+      >
+        <ComposerSelectControl
+          aria-label={gt`Agent mode`}
+          // Leaves the model button its minimum width (min-w-13) and half the gap.
+          className="hidden max-w-[calc(100%-3.5rem)] @max-md/composer-surface:inline-flex"
+        >
+          <span data-composer-control-label className="min-w-0 max-w-24 truncate">
+            {current ? labelOf(current) : gt`Agent mode`}
+          </span>
+          <ChevronDownIcon aria-hidden="true" data-composer-control-chevron />
+        </ComposerSelectControl>
+        <SelectPopup alignItemWithTrigger={false} {...composerFloatingLayerProps}>
+          {choices.map((choice) => (
+            <SelectItem key={choice.id} value={choice.id}>
+              {labelOf(choice)}
+            </SelectItem>
+          ))}
+        </SelectPopup>
+      </Select>
+    </>
   );
 });
 
