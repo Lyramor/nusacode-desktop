@@ -27,8 +27,9 @@ import {
 import { resolveSpawnCommand } from "@t3tools/shared/shell";
 
 export const NUSACODE_ENGINE_DEFAULT_SOURCE = "https://github.com/Lyramor/nusacode.git";
-// feat/acp plus https://github.com/Lyramor/nusacode/pull/1. Go back to "feat/acp" once that is merged.
-export const NUSACODE_ENGINE_DEFAULT_REF = "d7cdca823e370e5b4070860d0637a041cd74ba71";
+// feat/acp plus https://github.com/Lyramor/nusacode/pull/1 and thinking levels for GPT models, from
+// RafiAkem/nusacode's fix/gpt-thinking-levels. Go back to "feat/acp" once both are merged there.
+export const NUSACODE_ENGINE_DEFAULT_REF = "93c8accb928cd3e69248a765337e0308b87581cd";
 /** Where CI puts the engine it built once, so every platform job ships the same one. */
 export const NUSACODE_ENGINE_PREBUILT_DIR = "apps/desktop/dist-engine";
 /** The engine's folder under the app's resources; the desktop points the server at it. */
